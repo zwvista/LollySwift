@@ -258,7 +258,7 @@ class SettingsViewModel: NSObject {
                     selectedDictTranslationIndex = arrDictsTranslation.firstIndex { $0.DICTID == USDICTTRANSLATION } ?? 0
                     selectedTextbookIndex = arrTextbooks.firstIndex { $0.ID == USTEXTBOOK } ?? 0
                     arrTextbookFilters.append(contentsOf: arrTextbooks.map { MSelectItem(value: $0.ID, label: $0.TEXTBOOKNAME) })
-                    arrOnlineTextbookFilters.append(contentsOf: arrTextbooks.filter { $0.ONLINE == 1 }.map { MSelectItem(value: $0.ID, label: $0.TEXTBOOKNAME) })
+                    arrOnlineTextbookFilters.append(contentsOf: arrTextbooks.filter { $0.ONLINE }.map { MSelectItem(value: $0.ID, label: $0.TEXTBOOKNAME) })
                     return !dirty ? Single.just(()) : MUserSetting.update(info: INFO_USLANG, intValue: USLANG)
                 }
         }

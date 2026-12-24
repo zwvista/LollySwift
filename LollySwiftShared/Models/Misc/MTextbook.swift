@@ -17,7 +17,7 @@ class MTextbook: NSObject, Codable {
     dynamic var TEXTBOOKNAME = ""
     dynamic var UNITS = ""
     dynamic var PARTS = ""
-    dynamic var ONLINE = 0
+    dynamic var ONLINE = false
 
     enum CodingKeys : String, CodingKey {
         case ID
