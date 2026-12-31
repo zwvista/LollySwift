@@ -15,7 +15,7 @@ struct OnlineTextbooksWebPageView: View {
             Spacer()
             Picker("", selection: $vm.selectedOnlineTextbookIndex) {
                 ForEach(vm.arrOnlineTextbooks.indices, id: \.self) {
-                    Text(vm.arrOnlineTextbooks[$0].TITLE)
+                    Text(vm.arrOnlineTextbooks[$0].title)
                 }
             }
             .modifier(PickerModifier(backgroundColor: Color.color3))
@@ -44,8 +44,8 @@ struct OnlineTextbooksWebPageView: View {
     }
 
     private func selectedOnlineTextbookChanged() {
-        AppDelegate.speak(string: vm.selectedOnlineTextbook.TITLE)
-        webViewStore.webView.load(URLRequest(url: URL(string: vm.selectedOnlineTextbook.URL)!))
+        AppDelegate.speak(string: vm.selectedOnlineTextbook.title)
+        webViewStore.webView.load(URLRequest(url: url(string: vm.selectedOnlineTextbook.url)!))
     }
 
     private func swipe(_ delta: Int) {

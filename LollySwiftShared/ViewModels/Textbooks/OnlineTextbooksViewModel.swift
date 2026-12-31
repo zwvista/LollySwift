@@ -31,11 +31,11 @@ class OnlineTextbooksViewModel: NSObject, ObservableObject {
             indexOnlineTextbookFilter = vmSettings.arrOnlineTextbookFilters.firstIndex { $0.label == s }!
         } ~ subscriptions
         $arrOnlineTextbooksAll.didSet.combineLatest($indexOnlineTextbookFilter.didSet).sink { [unowned self] _ in
-            arrOnlineTextbooks = onlineTextbookFilter == 0 ? arrOnlineTextbooksAll : arrOnlineTextbooksAll.filter { $0.TEXTBOOKID == onlineTextbookFilter }
+            arrOnlineTextbooks = onlineTextbookFilter == 0 ? arrOnlineTextbooksAll : arrOnlineTextbooksAll.filter { $0.textbookid == onlineTextbookFilter }
         } ~ subscriptions
     }
 
     func reload() async {
-        arrOnlineTextbooksAll = await MOnlineTextbook.getDataByLang(vmSettings.selectedLang.ID)
+        arrOnlineTextbooksAll = await MOnlineTextbook.getDataByLang(vmSettings.selectedLang.id)
     }
 }

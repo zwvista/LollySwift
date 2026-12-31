@@ -25,11 +25,11 @@ class TextbooksDetailViewController: NSViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.stringValue = itemEdit.ID
-        tfLang.stringValue = vmSettings.selectedLang.LANGNAME
-        _ = itemEdit.$TEXTBOOKNAME <~> tfTextbookName.textProperty ~ subscriptions
-        _ = itemEdit.$UNITS <~> tvUnits.textProperty ~ subscriptions
-        _ = itemEdit.$PARTS <~> tfParts.textProperty ~ subscriptions
+        tfID.stringValue = itemEdit.id
+        tfLang.stringValue = vmSettings.selectedLang.langname
+        _ = itemEdit.$textbookname <~> tfTextbookName.textProperty ~ subscriptions
+        _ = itemEdit.$units <~> tvUnits.textProperty ~ subscriptions
+        _ = itemEdit.$parts <~> tfParts.textProperty ~ subscriptions
         _ = vmEdit.$isOKEnabled ~> (btnOK, \.isEnabled) ~ subscriptions
 
         btnOK.tapPublisher.sink { [unowned self] in
@@ -45,7 +45,7 @@ class TextbooksDetailViewController: NSViewController {
     override func viewDidAppear() {
         super.viewDidAppear()
         (vmEdit.isAdd ? tfID : tfTextbookName).becomeFirstResponder()
-        view.window?.title = vmEdit.isAdd ? "New Textbook" : vmEdit.item.TEXTBOOKNAME
+        view.window?.title = vmEdit.isAdd ? "New Textbook" : vmEdit.item.textbookname
     }
 
     deinit {

@@ -43,7 +43,7 @@ class CommonApi {
             var i = 1
             s = ms.reduce("", { (acc, m) in
                 let s2 = m.0
-//                print("[TRANSFORM\(i)]\(s2)[/TRANSFORM\(i)]")
+//                print("[transform\(i)]\(s2)[/transform\(i)]")
                 i += 1
                 return acc + s2
             })
@@ -83,8 +83,8 @@ class CommonApi {
         return text
     }
 
-    static func getAccuracy(CORRECT: Int, TOTAL: Int) -> String {
-        TOTAL == 0 ? "N/A" : "\(floor(Double(CORRECT) / Double(TOTAL) * 1000) / 10)%"
+    static func getAccuracy(correct: Int, total: Int) -> String {
+        total == 0 ? "N/A" : "\(floor(Double(correct) / Double(total) * 1000) / 10)%"
     }
 
     static func toHtml(text: String) -> String {

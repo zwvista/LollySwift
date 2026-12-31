@@ -16,8 +16,8 @@ class PatternsViewModel: NSObject, ObservableObject {
     @Published var arrPatternsAll = [MPattern]()
     @Published var arrPatterns = [MPattern]()
     var selectedPatternItem: MPattern?
-    var selectedPattern: String { selectedPatternItem?.PATTERN ?? "" }
-    var selectedPatternID: Int { selectedPatternItem?.ID ?? 0 }
+    var selectedPattern: String { selectedPatternItem?.pattern ?? "" }
+    var selectedPatternID: Int { selectedPatternItem?.id ?? 0 }
     @Published var textFilter = ""
     @Published var scopeFilter = SettingsViewModel.arrScopePatternFilters[0]
     var hasFilter: Bool { !textFilter.isEmpty }
@@ -29,12 +29,12 @@ class PatternsViewModel: NSObject, ObservableObject {
         $arrPatternsAll.didSet.combineLatest($textFilter.didSet, $scopeFilter.didSet).sink { [unowned self] _ in
             arrPatterns = arrPatternsAll
             if !textFilter.isEmpty {
-                arrPatterns = arrPatterns.filter { (scopeFilter == "Pattern" ? $0.PATTERN : $0.TAGS).lowercased().contains(textFilter.lowercased()) }
+                arrPatterns = arrPatterns.filter { (scopeFilter == "Pattern" ? $0.pattern : $0.tags).lowercased().contains(textFilter.lowercased()) }
             }
         } ~ subscriptions
     }
 
     func reload() async {
-        arrPatternsAll = await MPattern.getDataByLang(vmSettings.selectedLang.ID)
+        arrPatternsAll = await MPattern.getDataByLang(vmSettings.selectedLang.id)
     }
 }

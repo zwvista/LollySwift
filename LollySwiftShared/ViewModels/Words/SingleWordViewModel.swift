@@ -16,7 +16,7 @@ class SingleWordViewModel: NSObject {
     init(word: String) {
         super.init()
         Task {
-            arrWords = await MUnitWord.getDataByLangWord(langid: vmSettings.selectedLang.ID, word: word, arrTextbooks: vmSettings.arrTextbooks)
+            arrWords = await MUnitWord.getDataByLangWord(langid: vmSettings.selectedLang.id, word: word, arrTextbooks: vmSettings.arrTextbooks)
         }
     }
 }

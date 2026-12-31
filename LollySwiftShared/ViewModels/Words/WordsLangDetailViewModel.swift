@@ -21,15 +21,15 @@ class WordsLangDetailViewModel: NSObject, ObservableObject {
         self.vm = vm
         self.item = item
         itemEdit = MLangWordEdit(x: item)
-        isAdd = item.ID == 0
-        vmSingle = SingleWordViewModel(word: isAdd ? "" : item.WORD)
+        isAdd = item.id == 0
+        vmSingle = SingleWordViewModel(word: isAdd ? "" : item.word)
         super.init()
-        itemEdit.$WORD.map { !$0.isEmpty }.eraseToAnyPublisher() ~> $isOKEnabled
+        itemEdit.$word.map { !$0.isEmpty }.eraseToAnyPublisher() ~> $isOKEnabled
     }
 
     func onOK() async {
         itemEdit.save(to: item)
-        item.WORD = vmSettings.autoCorrectInput(text: item.WORD)
+        item.word = vmSettings.autoCorrectInput(text: item.word)
         if isAdd {
             vm.arrWordsAll.append(item)
             await WordsLangViewModel.create(item: item)

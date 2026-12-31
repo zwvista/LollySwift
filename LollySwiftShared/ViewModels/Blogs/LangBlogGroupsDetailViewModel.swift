@@ -20,9 +20,9 @@ class LangBlogGroupsDetailViewModel: NSObject {
         self.vm = vm
         self.item = item
         itemEdit = MLangBlogGroupEdit(x: item)
-        isAdd = item.ID == 0
+        isAdd = item.id == 0
         super.init()
-        _ = itemEdit.$GROUPNAME.map { !$0.isEmpty }.eraseToAnyPublisher() ~> $isOKEnabled
+        _ = itemEdit.$groupname.map { !$0.isEmpty }.eraseToAnyPublisher() ~> $isOKEnabled
     }
 
     func onOK() async {

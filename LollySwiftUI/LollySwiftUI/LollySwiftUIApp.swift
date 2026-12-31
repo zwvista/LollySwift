@@ -33,7 +33,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     private static let synth = AVSpeechSynthesizer()
     static func speak(string: String) {
         let utterance = AVSpeechUtterance(string: string)
-        utterance.voice = AVSpeechSynthesisVoice(identifier: vmSettings.selectediOSVoice.VOICENAME)
+        utterance.voice = AVSpeechSynthesisVoice(identifier: vmSettings.selectediOSVoice.voicename)
         synth.speak(utterance)
     }
 }

@@ -16,16 +16,16 @@ class MAutoCorrects: HasRecords, @unchecked Sendable {
 
 @objcMembers
 class MAutoCorrect: Codable, @unchecked Sendable {
-    dynamic var ID = 0
-    dynamic var LANGID = 0
-    dynamic var SEQNUM = 0
-    dynamic var INPUT = ""
-    dynamic var EXTENDED = ""
-    dynamic var BASIC = ""
+    dynamic var id = 0
+    dynamic var langid = 0
+    dynamic var seqnum = 0
+    dynamic var input = ""
+    dynamic var extended = ""
+    dynamic var basic = ""
 
     static func getDataByLang(_ langid: Int) async -> [MAutoCorrect] {
-        // SQL: SELECT * FROM AUTOCORRECT WHERE LANGID=?
-        let url = "\(CommonApi.urlAPI)AUTOCORRECT?filter=LANGID,eq,\(langid)"
+        // SQL: SELECT * FROM autocorrect WHERE langid=?
+        let url = "\(CommonApi.urlAPI)autocorrect?filter=langid,eq,\(langid)"
         return await RestApi.getRecords(MAutoCorrects.self, url: url)
     }
 

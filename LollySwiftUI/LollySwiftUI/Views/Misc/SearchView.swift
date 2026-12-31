@@ -22,13 +22,13 @@ struct SearchView: View {
             HStack(spacing: 0) {
                 Picker("", selection: $vm.selectedLangIndex) {
                     ForEach(vm.arrLanguages.indices, id: \.self) {
-                        Text(vm.arrLanguages[$0].LANGNAME)
+                        Text(vm.arrLanguages[$0].langname)
                     }
                 }
                 .modifier(PickerModifier(backgroundColor: Color.color3))
                 Picker("", selection: $vm.selectedDictReferenceIndex) {
                     ForEach(vm.arrDictsReference.indices, id: \.self) {
-                        Text(vm.arrDictsReference[$0].DICTNAME)
+                        Text(vm.arrDictsReference[$0].dictname)
                     }
                 }
                 .modifier(PickerModifier(backgroundColor: Color.color2))

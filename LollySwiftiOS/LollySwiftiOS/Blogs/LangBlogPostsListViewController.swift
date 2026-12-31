@@ -51,7 +51,7 @@ class LangBlogPostsListViewController: UIViewController, UITableViewDelegate, UI
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "LangBlogPostsListCell", for: indexPath) as! LangBlogPostsListCell
         let item = arrPosts[indexPath.row]
-        cell.lblTitle.text = item.TITLE
+        cell.lblTitle.text = item.title
         cell.cardView.createCardEffect()
         return cell
     }
@@ -61,7 +61,7 @@ class LangBlogPostsListViewController: UIViewController, UITableViewDelegate, UI
         if tableView.isEditing {
             performSegue(withIdentifier: "edit", sender: item)
         } else {
-            AppDelegate.speak(string: item.TITLE)
+            AppDelegate.speak(string: item.title)
         }
     }
 
@@ -74,7 +74,7 @@ class LangBlogPostsListViewController: UIViewController, UITableViewDelegate, UI
         let editAction = UIContextualAction(style: .normal, title: "Edit") { _,_,_ in edit() }
         editAction.backgroundColor = .blue
         let moreAction = UIContextualAction(style: .normal, title: "More") { [unowned self] _,_,_ in
-            let alertController = UIAlertController(title: "Language Blog Posts", message: item.TITLE, preferredStyle: .alert)
+            let alertController = UIAlertController(title: "Language Blog Posts", message: item.title, preferredStyle: .alert)
             let editAction2 = UIAlertAction(title: "Edit", style: .default) { _ in edit() }
             alertController.addAction(editAction2)
             let browseContentAction = UIAlertAction(title: "Content", style: .default) { [unowned self] _ in

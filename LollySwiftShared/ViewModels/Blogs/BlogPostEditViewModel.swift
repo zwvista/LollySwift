@@ -16,7 +16,7 @@ class BlogPostEditViewModel: NSObject {
     let title: String
     init(item: MLangBlogPostContent?) {
         itemPost = item
-        title = item == nil ? vmSettings.BLOGUNITINFO : itemPost!.TITLE
+        title = item == nil ? vmSettings.blogunitinfo : itemPost!.title
     }
 
     private static func html1With(_ s: String) -> String {
@@ -155,14 +155,14 @@ class BlogPostEditViewModel: NSObject {
 
     func loadBlog() async -> String {
         isUnitBlog ? await vmSettings.getBlogContent() :
-        (await MLangBlogPostContent.getDataById(itemPost!.ID))?.CONTENT ?? ""
+        (await MLangBlogPostContent.getDataById(itemPost!.id))?.content ?? ""
     }
 
     func saveBlog(content: String) async {
         if isUnitBlog {
             await vmSettings.saveBlogContent(content: content)
         } else {
-            itemPost!.CONTENT = content
+            itemPost!.content = content
             await MLangBlogPostContent.update(item: itemPost!)
         }
     }

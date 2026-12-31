@@ -27,18 +27,18 @@ class WordsLangDetailViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         vmEdit = WordsLangDetailViewModel(vm: vm, item: item)
-        tfID.text = itemEdit.ID
-        itemEdit.$WORD <~> tfWord.textProperty ~ subscriptions
-        itemEdit.$NOTE <~> tfNote.textProperty ~ subscriptions
-        tfFamiID.text = itemEdit.FAMIID
-        itemEdit.$ACCURACY ~> (tfAccuracy, \.text2) ~ subscriptions
+        tfID.text = itemEdit.id
+        itemEdit.$word <~> tfWord.textProperty ~ subscriptions
+        itemEdit.$note <~> tfNote.textProperty ~ subscriptions
+        tfFamiID.text = itemEdit.famiid
+        itemEdit.$accuracy ~> (tfAccuracy, \.text2) ~ subscriptions
         vmEdit.$isOKEnabled ~> (btnDone, \.isEnabled) ~ subscriptions
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         // https://stackoverflow.com/questions/7525437/how-to-set-focus-to-a-textfield-in-iphone
-        (item.WORD.isEmpty ? tfWord : tfNote).becomeFirstResponder()
+        (item.word.isEmpty ? tfWord : tfNote).becomeFirstResponder()
     }
 
     deinit {

@@ -118,6 +118,6 @@ class WordsReviewViewController: WordsBaseViewController, NSTextFieldDelegate {
     }
 
     override func updateStatusText() {
-        tfStatusText.stringValue = "\(vm.arrWords.count) Words in \(vmSettings.UNITPARTINFO)"
+        tfStatusText.stringValue = "\(vm.arrWords.count) Words in \(vmSettings.unitpartinfo)"
     }
 }

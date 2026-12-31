@@ -71,7 +71,7 @@ class PhrasesReviewViewModel: NSObject, ObservableObject {
             arrPhrases = Array(arr.shuffled()[0..<cnt])
             f()
         } else {
-            arrPhrases = await MUnitPhrase.getDataByTextbook(vmSettings.selectedTextbook, unitPartFrom: vmSettings.USUNITPARTFROM, unitPartTo: vmSettings.USUNITPARTTO)
+            arrPhrases = await MUnitPhrase.getDataByTextbook(vmSettings.selectedTextbook, unitPartFrom: vmSettings.usunitpartfrom, unitPartTo: vmSettings.usunitpartto)
             let from = count * (options.groupSelected - 1) / options.groupCount
             let to = count * options.groupSelected / options.groupCount
             arrPhrases = [MUnitPhrase](arrPhrases[from..<to])
@@ -99,7 +99,7 @@ class PhrasesReviewViewModel: NSObject, ObservableObject {
             checkOnRepeat()
             if isTestMode && !hasCurrent {
                 index = 0
-                arrPhrases = arrPhrases.filter { !arrCorrectIDs.contains($0.ID) }
+                arrPhrases = arrPhrases.filter { !arrCorrectIDs.contains($0.id) }
             }
         } else {
             index -= 1
@@ -108,7 +108,7 @@ class PhrasesReviewViewModel: NSObject, ObservableObject {
     }
 
     var currentItem: MUnitPhrase? { hasCurrent ? arrPhrases[index] : nil }
-    var currentPhrase: String { hasCurrent ? arrPhrases[index].PHRASE : "" }
+    var currentPhrase: String { hasCurrent ? arrPhrases[index].phrase : "" }
 
     func check(toNext: Bool) {
         if !isTestMode {
@@ -133,8 +133,8 @@ class PhrasesReviewViewModel: NSObject, ObservableObject {
             checkPrevTitle = "Prev"
             guard hasCurrent else {return}
             let o = arrPhrases[index]
-            let isCorrect = o.PHRASE == phraseInputString
-            if isCorrect { arrCorrectIDs.append(o.ID) }
+            let isCorrect = o.phrase == phraseInputString
+            if isCorrect { arrCorrectIDs.append(o.id) }
         } else {
             move(toNext: toNext)
             doTest()
@@ -150,7 +150,7 @@ class PhrasesReviewViewModel: NSObject, ObservableObject {
         checkNextEnabled = hasCurrent
         checkPrevEnabled = hasCurrent
         phraseTargetString = currentPhrase
-        translationString = currentItem?.TRANSLATION ?? ""
+        translationString = currentItem?.translation ?? ""
         phraseTargetHidden = isTestMode
         phraseInputString = ""
         doTestAction?(self)

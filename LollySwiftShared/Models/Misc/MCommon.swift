@@ -32,17 +32,17 @@ class MCodes: HasRecords, @unchecked Sendable {
 
 @objcMembers
 class MCode: NSObject, Codable, @unchecked Sendable {
-    var CODE = 0
-    var NAME = ""
+    var code = 0
+    var name = ""
     static func getData() async -> [MCode] {
-        // SQL: SELECT * FROM CODES WHERE KIND = 1
-        let url = "\(CommonApi.urlAPI)CODES?filter=KIND,eq,1"
+        // SQL: SELECT * FROM codes WHERE kind = 1
+        let url = "\(CommonApi.urlAPI)codes?filter=kind,eq,1"
         return await RestApi.getRecords(MCodes.self, url: url)
     }
 }
 
 class MSPResult: NSObject, Codable, @unchecked Sendable {
-    var NEW_ID: String?
+    var new_id: String?
     var result = ""
 
     override var description: String { try! toJSONString() ?? "" }

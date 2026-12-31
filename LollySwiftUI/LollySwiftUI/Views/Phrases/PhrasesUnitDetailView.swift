@@ -14,12 +14,12 @@ struct PhrasesUnitDetailView: View {
         NavigationStack {
             Form {
                 HStack {
-                    Text("ID:")
+                    Text("id:")
                     Spacer()
-                    Text(vmEdit.itemEdit.ID)
+                    Text(vmEdit.itemEdit.id)
                 }
                 HStack {
-                    Text("UNIT:")
+                    Text("unit:")
                     Spacer()
                     Picker("", selection: $vmEdit.itemEdit.indexUNIT) {
                         ForEach(vmSettings.arrUnits.indices, id: \.self) {
@@ -28,7 +28,7 @@ struct PhrasesUnitDetailView: View {
                     }
                 }
                 HStack {
-                    Text("PART:")
+                    Text("part:")
                     Spacer()
                     Picker("", selection: $vmEdit.itemEdit.indexPART) {
                         ForEach(vmSettings.arrParts.indices, id: \.self) {
@@ -37,24 +37,24 @@ struct PhrasesUnitDetailView: View {
                     }
                 }
                 HStack {
-                    Text("SEQNUM:")
+                    Text("seqnum:")
                     Spacer()
-                    TextField("SEQNUM", text: $vmEdit.itemEdit.SEQNUM)
+                    TextField("seqnum", text: $vmEdit.itemEdit.seqnum)
                 }
                 HStack{
-                    Text("PHRASEID:")
+                    Text("phraseid:")
                     Spacer()
-                    Text(vmEdit.itemEdit.PHRASEID)
+                    Text(vmEdit.itemEdit.phraseid)
                 }
                 HStack {
-                    Text("PHRASE:")
+                    Text("phrase:")
                     Spacer()
-                    TextField("", text: $vmEdit.itemEdit.PHRASE)
+                    TextField("", text: $vmEdit.itemEdit.phrase)
                 }
                 HStack {
-                    Text("TRANSLATION:")
+                    Text("translation:")
                     Spacer()
-                    TextField("", text: $vmEdit.itemEdit.TRANSLATION)
+                    TextField("", text: $vmEdit.itemEdit.translation)
                 }
             }
             .navigationTitle("Phrases in Unit (Edit)")

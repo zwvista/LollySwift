@@ -28,13 +28,13 @@ struct PhrasesLangView: View {
                 .tint(.white)
             }
             List {
-                ForEach(vm.arrPhrases, id: \.ID) { item in
+                ForEach(vm.arrPhrases, id: \.id) { item in
                     HStack {
                         VStack(alignment: .leading) {
-                            Text(item.PHRASE)
+                            Text(item.phrase)
                                 .font(.title)
                                 .foregroundColor(Color.color2)
-                            Text(item.TRANSLATION)
+                            Text(item.translation)
                                 .foregroundColor(Color.color3)
                         }
                         Spacer()
@@ -42,7 +42,7 @@ struct PhrasesLangView: View {
                     .contentShape(Rectangle())
                     .frame(maxWidth: .infinity)
                     .onTapGesture {
-                        AppDelegate.speak(string: item.PHRASE)
+                        AppDelegate.speak(string: item.phrase)
                     }
                     .swipeActions(allowsFullSwipe: false) {
                         Button("More") {
@@ -68,7 +68,7 @@ struct PhrasesLangView: View {
                     
                 }
             }, message: {
-                Text(selectedItem.PHRASE)
+                Text(selectedItem.phrase)
             })
             .alert(Text("Phrase"), isPresented: $showItemMore, actions: {
                 Button("Delete", role: .destructive) {
@@ -78,13 +78,13 @@ struct PhrasesLangView: View {
                     showDetailEdit.toggle()
                 }
                 Button("Copy Phrase") {
-                    iOSApi.copyText(selectedItem.PHRASE)
+                    iOSApi.copyText(selectedItem.phrase)
                 }
                 Button("Google Phrase") {
-                    iOSApi.googleString(selectedItem.PHRASE)
+                    iOSApi.googleString(selectedItem.phrase)
                 }
             }, message: {
-                Text(selectedItem.PHRASE)
+                Text(selectedItem.phrase)
             })
             .toolbar {
                 ToolbarItemGroup {

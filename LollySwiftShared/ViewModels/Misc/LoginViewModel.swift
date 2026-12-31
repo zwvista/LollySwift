@@ -16,6 +16,6 @@ class LoginViewModel: NSObject, ObservableObject {
 
     func login(username: String, password: String) async -> String {
         let arr = await MUser.getData(username: username, password: password)
-        return arr.isEmpty ? "" : arr[0].USERID
+        return arr.isEmpty ? "" : arr[0].userid
     }
 }

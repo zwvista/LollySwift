@@ -33,14 +33,14 @@ class LangBlogViewModel: NSObject, ObservableObject {
         super.init()
 
         $arrGroupsAll.didSet.combineLatest($groupFilter.didSet).sink { [unowned self] _ in
-            arrGroups = !hasGroupFilter ? arrGroupsAll : arrGroupsAll.filter { $0.GROUPNAME.lowercased().contains(groupFilter.lowercased()) }
+            arrGroups = !hasGroupFilter ? arrGroupsAll : arrGroupsAll.filter { $0.groupname.lowercased().contains(groupFilter.lowercased()) }
         } ~ subscriptions
         $arrPostsAll.didSet.combineLatest($postFilter.didSet).sink { [unowned self] _ in
-            arrPosts = !hasPostFilter ? arrPostsAll : arrPostsAll.filter { $0.TITLE.lowercased().contains(postFilter.lowercased()) }
+            arrPosts = !hasPostFilter ? arrPostsAll : arrPostsAll.filter { $0.title.lowercased().contains(postFilter.lowercased()) }
         } ~ subscriptions
         $selectedPost.didSet.sink { [unowned self] post in
             Task {
-                let str = (await MLangBlogPostContent.getDataById(post?.ID ?? 0))?.CONTENT ?? ""
+                let str = (await MLangBlogPostContent.getDataById(post?.id ?? 0))?.content ?? ""
                 postHtml = BlogPostEditViewModel.markedToHtml(text: str)
             }
         } ~ subscriptions
@@ -56,7 +56,7 @@ class LangBlogViewModel: NSObject, ObservableObject {
 
     func newGroup() -> MLangBlogGroup {
         MLangBlogGroup().then {
-            $0.LANGID = vmSettings.selectedLang.ID
+            $0.langid = vmSettings.selectedLang.id
         }
     }
 
@@ -70,7 +70,7 @@ class LangBlogViewModel: NSObject, ObservableObject {
 
     func newPost() -> MLangBlogPost {
         MLangBlogPost().then {
-            $0.LANGID = vmSettings.selectedLang.ID
+            $0.langid = vmSettings.selectedLang.id
         }
     }
 }

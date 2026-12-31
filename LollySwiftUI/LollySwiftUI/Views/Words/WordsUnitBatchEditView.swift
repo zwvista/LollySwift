@@ -13,7 +13,7 @@ struct WordsUnitBatchEditView: View {
     var body: some View {
         Form {
             HStack {
-                Text("UNIT:")
+                Text("unit:")
                 Spacer()
 //                Picker("", selection: $vmEdit.itemEdit.indexUNIT) {
 //                    ForEach(vmSettings.arrUnits.indices, id: \.self) {
@@ -22,7 +22,7 @@ struct WordsUnitBatchEditView: View {
 //                }
             }
             HStack {
-                Text("PART:")
+                Text("part:")
                 Spacer()
 //                Picker("", selection: $vmEdit.itemEdit.indexPART) {
 //                    ForEach(vmSettings.arrParts.indices, id: \.self) {
@@ -31,9 +31,9 @@ struct WordsUnitBatchEditView: View {
 //                }
             }
             HStack {
-                Text("SEQNUM:")
+                Text("seqnum:")
                 Spacer()
-//                TextField("SEQNUM", text: $vmEdit.itemEdit.SEQNUM)
+//                TextField("seqnum", text: $vmEdit.itemEdit.seqnum)
             }
         }
         .navigationTitle("Words in Unit (Batch)")

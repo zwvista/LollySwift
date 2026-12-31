@@ -14,29 +14,29 @@ struct PatternsDetailView: View {
         NavigationStack {
             Form {
                 HStack {
-                    Text("ID:")
+                    Text("id:")
                     Spacer()
-                    Text("\(item.ID)")
+                    Text("\(item.id)")
                 }
                 HStack {
-                    Text("PATTERN:")
+                    Text("pattern:")
                     Spacer()
-                    TextField("PATTERN", text: $item.PATTERN)
+                    TextField("pattern", text: $item.pattern)
                 }
                 HStack {
-                    Text("TAGS:")
+                    Text("tags:")
                     Spacer()
-                    TextField("TAGS", text: $item.TAGS)
+                    TextField("tags", text: $item.tags)
                 }
                 HStack {
-                    Text("TITLE:")
+                    Text("title:")
                     Spacer()
-                    TextField("NOTE", text: $item.TITLE)
+                    TextField("note", text: $item.title)
                 }
                 HStack {
-                    Text("URL:")
+                    Text("url:")
                     Spacer()
-                    TextField("NOTE", text: $item.URL)
+                    TextField("note", text: $item.url)
                 }
             }
             .navigationTitle("Patterns in Language (Edit)")

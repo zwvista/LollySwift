@@ -36,7 +36,7 @@ class WordsUnitDetailViewController: UITableViewController {
             btnUnit.menu = UIMenu(title: "", options: .displayInline, children: vmSettings.arrUnits.map(\.label).enumerated().map { index, item in
                 UIAction(title: item, state: index == itemEdit.indexUNIT ? .on : .off) { [unowned self] _ in
                     itemEdit.indexUNIT = index
-                    itemEdit.UNITSTR = item
+                    itemEdit.unitstr = item
                     configMenuUnit()
                 }
             })
@@ -48,7 +48,7 @@ class WordsUnitDetailViewController: UITableViewController {
             btnPart.menu = UIMenu(title: "", options: .displayInline, children: vmSettings.arrParts.map(\.label).enumerated().map { index, item in
                 UIAction(title: item, state: index == itemEdit.indexPART ? .on : .off) { [unowned self] _ in
                     itemEdit.indexPART = index
-                    itemEdit.PARTSTR = item
+                    itemEdit.partstr = item
                     configMenuPart()
                 }
             })
@@ -56,15 +56,15 @@ class WordsUnitDetailViewController: UITableViewController {
         }
         configMenuPart()
 
-        tfID.text = itemEdit.ID
-        itemEdit.$UNITSTR <~> tfUnit.textProperty ~ subscriptions
-        itemEdit.$PARTSTR <~> tfPart.textProperty ~ subscriptions
-        itemEdit.$SEQNUM <~> tfSeqNum.textProperty ~ subscriptions
-        tfWordID.text = itemEdit.WORDID
-        itemEdit.$WORD <~> tfWord.textProperty ~ subscriptions
-        itemEdit.$NOTE <~> tfNote.textProperty ~ subscriptions
-        tfFamiID.text = itemEdit.FAMIID
-        itemEdit.$ACCURACY ~> (tfAccuracy, \.text2) ~ subscriptions
+        tfID.text = itemEdit.id
+        itemEdit.$unitstr <~> tfUnit.textProperty ~ subscriptions
+        itemEdit.$partstr <~> tfPart.textProperty ~ subscriptions
+        itemEdit.$seqnum <~> tfSeqNum.textProperty ~ subscriptions
+        tfWordID.text = itemEdit.wordid
+        itemEdit.$word <~> tfWord.textProperty ~ subscriptions
+        itemEdit.$note <~> tfNote.textProperty ~ subscriptions
+        tfFamiID.text = itemEdit.famiid
+        itemEdit.$accuracy ~> (tfAccuracy, \.text2) ~ subscriptions
         vmEdit.$isOKEnabled ~> (btnDone, \.isEnabled) ~ subscriptions
     }
 

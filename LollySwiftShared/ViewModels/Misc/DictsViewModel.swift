@@ -23,11 +23,11 @@ class DictsViewModel: NSObject {
 
     func newDict() -> MDictionary {
         let item = MDictionary()
-        item.LANGIDFROM = vmSettings.selectedLang.ID
+        item.langidfrom = vmSettings.selectedLang.id
         return item
     }
 
     func reload() async {
-        arrDicts = await MDictionary.getDictsByLang(vmSettings.selectedLang.ID)
+        arrDicts = await MDictionary.getDictsByLang(vmSettings.selectedLang.id)
     }
 }

@@ -33,14 +33,14 @@ class SearchViewController: UIViewController, WKNavigationDelegate, UISearchBarD
         super.viewDidLoad()
 
         vmSettings.$selectedLangIndex.didSet.filter { $0 != -1 }.sink { [unowned self] _ in
-            btnLang.menu = UIMenu(title: "", options: .displayInline, children: vmSettings.arrLanguages.map(\.LANGNAME).enumerated().map { index, item in
+            btnLang.menu = UIMenu(title: "", options: .displayInline, children: vmSettings.arrLanguages.map(\.langname).enumerated().map { index, item in
                 UIAction(title: item, state: index == vmSettings.selectedLangIndex ? .on : .off) { _ in
                     guard index != vmSettings.selectedLangIndex else {return}
                     vmSettings.selectedLangIndex = index
                 }
             })
             btnLang.showsMenuAsPrimaryAction = true
-            btnLang.setTitle(vmSettings.selectedLang.LANGNAME, for: .normal)
+            btnLang.setTitle(vmSettings.selectedLang.langname, for: .normal)
         } ~ subscriptions
 
         globalUser.load()
@@ -51,14 +51,14 @@ class SearchViewController: UIViewController, WKNavigationDelegate, UISearchBarD
         }
 
         vmSettings.$selectedDictReferenceIndex.didSet.filter { $0 != -1 }.sink { [unowned self] _ in
-            btnDict.menu = UIMenu(title: "", options: .displayInline, children: vmSettings.arrDictsReference.map(\.DICTNAME).enumerated().map { index, item in
+            btnDict.menu = UIMenu(title: "", options: .displayInline, children: vmSettings.arrDictsReference.map(\.dictname).enumerated().map { index, item in
                 UIAction(title: item, state: index == vmSettings.selectedDictReferenceIndex ? .on : .off) { _ in
                     guard index != vmSettings.selectedDictReferenceIndex else {return}
                     vmSettings.selectedDictReferenceIndex = index
                 }
             })
             btnDict.showsMenuAsPrimaryAction = true
-            btnDict.setTitle(vmSettings.selectedDictReference.DICTNAME, for: .normal)
+            btnDict.setTitle(vmSettings.selectedDictReference.dictname, for: .normal)
             dictStore.dict = vmSettings.selectedDictReference
             dictStore.searchDict()
         } ~ subscriptions

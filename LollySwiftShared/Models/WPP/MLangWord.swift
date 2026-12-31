@@ -16,93 +16,93 @@ class MLangWords: HasRecords, @unchecked Sendable {
 
 @objcMembers
 class MLangWord: NSObject, Codable, MWordProtocol, @unchecked Sendable {
-    dynamic var ID = 0
-    dynamic var LANGID = 0
-    dynamic var WORDID: Int { ID }
-    dynamic var WORD = ""
-    dynamic var NOTE = ""
-    dynamic var FAMIID = 0
-    dynamic var CORRECT = 0
-    dynamic var TOTAL = 0
+    dynamic var id = 0
+    dynamic var langid = 0
+    dynamic var wordid: Int { id }
+    dynamic var word = ""
+    dynamic var note = ""
+    dynamic var famiid = 0
+    dynamic var correct = 0
+    dynamic var total = 0
 
-    var WORDNOTE: String { WORD + (NOTE.isEmpty ? "" : "(\(NOTE))") }
-    var ACCURACY: String { TOTAL == 0 ? "N/A" : "\(floor(Double(CORRECT) / Double(TOTAL) * 1000) / 10)%" }
+    var wordnote: String { word + (note.isEmpty ? "" : "(\(note))") }
+    var accuracy: String { total == 0 ? "N/A" : "\(floor(Double(correct) / Double(total) * 1000) / 10)%" }
 
     override init() {
     }
 
     init(unititem: MUnitWord) {
-        ID = unititem.WORDID
-        LANGID = unititem.LANGID
-        WORD = unititem.WORD
-        NOTE = unititem.NOTE
+        id = unititem.wordid
+        langid = unititem.langid
+        word = unititem.word
+        note = unititem.note
         super.init()
     }
 
     static func getDataByLang(_ langid: Int) async -> [MLangWord] {
-        // SQL: SELECT * FROM LANGWORDS WHERE LANGID=?
-        let url = "\(CommonApi.urlAPI)VLANGWORDS?filter=LANGID,eq,\(langid)&order=WORD"
+        // SQL: SELECT * FROM langwords WHERE langid=?
+        let url = "\(CommonApi.urlAPI)vlangwords?filter=langid,eq,\(langid)&order=word"
         return await RestApi.getRecords(MLangWords.self, url: url)
     }
 
     static func update(_ id: Int, note: String) async {
-        // SQL: UPDATE LANGWORDS SET NOTE=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGWORDS/\(id)"
-        let body = ["NOTE": note]
+        // SQL: UPDATE langwords SET note=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)langwords/\(id)"
+        let body = ["note": note]
         print(await RestApi.update(url: url, body: body))
     }
 
     static func update(item: MLangWord) async {
-        // SQL: UPDATE LANGWORDS SET WORD=?, NOTE=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGWORDS/\(item.ID)"
+        // SQL: UPDATE langwords SET word=?, note=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)langwords/\(item.id)"
         print(await RestApi.update(url: url, body: item.toParameters(isSP: false)))
     }
 
     static func create(item: MLangWord) async -> Int {
-        // SQL: INSERT INTO LANGWORDS (LANGID, WORD) VALUES (?,?)
-        let url = "\(CommonApi.urlAPI)LANGWORDS"
+        // SQL: INSERT INTO langwords (langid, word) VALUES (?,?)
+        let url = "\(CommonApi.urlAPI)langwords"
         let id = Int(await RestApi.create(url: url, body: item.toParameters(isSP: false)))!
         print(id)
         return id
     }
 
     static func delete(item: MLangWord) async {
-        // SQL: CALL LANGWORDS_DELETE
-        let url = "\(CommonApi.urlSP)LANGWORDS_DELETE"
+        // SQL: CALL langwords_delete
+        let url = "\(CommonApi.urlSP)langwords_delete"
         let parameters = item.toParameters(isSP: true)
         print(await RestApi.callSP(url: url, parameters: parameters))
     }
 }
 
 class MLangWordEdit: ObservableObject {
-    let ID: String
-    @Published var WORD: String
-    @Published var NOTE: String
-    let FAMIID: String
-    var CORRECT: Int
-    var TOTAL: Int
-    @Published var ACCURACY: String
+    let id: String
+    @Published var word: String
+    @Published var note: String
+    let famiid: String
+    var correct: Int
+    var total: Int
+    @Published var accuracy: String
 
     init(x: MLangWord) {
-        ID = "\"(x.ID)"
-        WORD = x.WORD
-        NOTE = x.NOTE
-        FAMIID = "\(x.FAMIID)"
-        CORRECT = x.CORRECT
-        TOTAL = x.TOTAL
-        ACCURACY = x.ACCURACY
+        id = "\"(x.id)"
+        word = x.word
+        note = x.note
+        famiid = "\(x.famiid)"
+        correct = x.correct
+        total = x.total
+        accuracy = x.accuracy
     }
 
     func clearAccuracy() {
-        CORRECT = 0
-        TOTAL = 0
-        ACCURACY = CommonApi.getAccuracy(CORRECT: CORRECT, TOTAL: TOTAL)
+        correct = 0
+        total = 0
+        accuracy = CommonApi.getAccuracy(correct: correct, total: total)
     }
 
     func save(to x: MLangWord) {
-        x.WORD = WORD
-        x.NOTE = NOTE
-        x.CORRECT = CORRECT
-        x.TOTAL = TOTAL
+        x.word = word
+        x.note = note
+        x.correct = correct
+        x.total = total
     }
 }

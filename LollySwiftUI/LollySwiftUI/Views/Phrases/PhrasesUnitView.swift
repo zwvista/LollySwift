@@ -32,20 +32,20 @@ struct PhrasesUnitView: View {
                 .tint(.white)
             }
             List {
-                ForEach(vm.arrPhrases, id: \.ID) { item in
+                ForEach(vm.arrPhrases, id: \.id) { item in
                     HStack {
                         VStack {
-                            Text(item.UNITSTR)
-                            Text(item.PARTSTR)
-                            Text("\(item.SEQNUM)")
+                            Text(item.unitstr)
+                            Text(item.partstr)
+                            Text("\(item.seqnum)")
                         }
                         .font(.caption)
                         .foregroundColor(Color.color1)
                         VStack(alignment: .leading) {
-                            Text(item.PHRASE)
+                            Text(item.phrase)
                                 .font(.title)
                                 .foregroundColor(Color.color2)
-                            Text(item.TRANSLATION)
+                            Text(item.translation)
                                 .foregroundColor(Color.color3)
                         }
                         Spacer()
@@ -57,7 +57,7 @@ struct PhrasesUnitView: View {
                             selectedItem = item
                             showDetailEdit.toggle()
                         } else {
-                            AppDelegate.speak(string: item.PHRASE)
+                            AppDelegate.speak(string: item.phrase)
                         }
                     }
                     .swipeActions(allowsFullSwipe: false) {
@@ -90,7 +90,7 @@ struct PhrasesUnitView: View {
                     
                 }
             }, message: {
-                Text(selectedItem.PHRASE)
+                Text(selectedItem.phrase)
             })
             .alert(Text("Phrase"), isPresented: $showItemMore, actions: {
                 Button("Delete", role: .destructive) {
@@ -100,13 +100,13 @@ struct PhrasesUnitView: View {
                     showDetailEdit.toggle()
                 }
                 Button("Copy Phrase") {
-                    iOSApi.copyText(selectedItem.PHRASE)
+                    iOSApi.copyText(selectedItem.phrase)
                 }
                 Button("Google Phrase") {
-                    iOSApi.googleString(selectedItem.PHRASE)
+                    iOSApi.googleString(selectedItem.phrase)
                 }
             }, message: {
-                Text(selectedItem.PHRASE)
+                Text(selectedItem.phrase)
             })
             .toolbar {
                 ToolbarItemGroup {

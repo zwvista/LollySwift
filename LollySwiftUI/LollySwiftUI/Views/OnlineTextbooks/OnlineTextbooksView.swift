@@ -24,13 +24,13 @@ struct OnlineTextbooksView: View {
             }
             .modifier(PickerModifier(backgroundColor: Color.color3))
             List {
-                ForEach(vm.arrOnlineTextbooks, id: \.ID) { item in
+                ForEach(vm.arrOnlineTextbooks, id: \.id) { item in
                     HStack {
                         VStack(alignment: .leading) {
-                            Text(item.TEXTBOOKNAME)
+                            Text(item.textbookname)
                                 .font(.title)
                                 .foregroundColor(Color.color2)
-                            Text(item.TITLE)
+                            Text(item.title)
                                 .foregroundColor(Color.color3)
                         }
                         Spacer()
@@ -44,7 +44,7 @@ struct OnlineTextbooksView: View {
                     .contentShape(Rectangle())
                     .frame(maxWidth: .infinity)
                     .onTapGesture {
-                        AppDelegate.speak(string: item.TITLE)
+                        AppDelegate.speak(string: item.title)
                     }
                     .swipeActions(allowsFullSwipe: false) {
                         Button("More") {
@@ -68,7 +68,7 @@ struct OnlineTextbooksView: View {
                     navPath.append(selectedItem)
                 }
             }, message: {
-                Text(selectedItem.TITLE)
+                Text(selectedItem.title)
             })
             .navigationDestination(for: MOnlineTextbook.self) { item in
                 let index = vm.arrOnlineTextbooks.firstIndex(of: item)!

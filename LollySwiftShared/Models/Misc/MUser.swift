@@ -16,14 +16,14 @@ class MUsers: HasRecords, @unchecked Sendable {
 
 @objcMembers
 class MUser: NSObject, Codable, @unchecked Sendable {
-    dynamic var ID = 0
-    dynamic var USERID = ""
-    dynamic var USERNAME = ""
-    dynamic var PASSWORD = ""
+    dynamic var id = 0
+    dynamic var userid = ""
+    dynamic var username = ""
+    dynamic var password = ""
 
     static func getData(username: String, password: String) async -> [MUser] {
-        // SQL: SELECT * FROM USERSETTINGS WHERE USERNAME=? AND PASSWORD=?
-        let url = "\(CommonApi.urlAPI)USERS?filter=USERNAME,eq,\(username)&filter=PASSWORD,eq,\(password)"
+        // SQL: SELECT * FROM usersettings WHERE username=? AND password=?
+        let url = "\(CommonApi.urlAPI)users?filter=username,eq,\(username)&filter=password,eq,\(password)"
         return await RestApi.getRecords(MUsers.self, url: url)
     }
 }

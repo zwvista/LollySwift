@@ -27,13 +27,13 @@ struct PatternsView: View {
                 .tint(.white)
             }
             List {
-                ForEach(vm.arrPatterns, id: \.ID) { item in
+                ForEach(vm.arrPatterns, id: \.id) { item in
                     HStack {
                         VStack(alignment: .leading) {
-                            Text(item.PATTERN)
+                            Text(item.pattern)
                                 .font(.title)
                                 .foregroundColor(Color.color2)
-                            Text(item.TAGS)
+                            Text(item.tags)
                                 .foregroundColor(Color.color3)
                         }
                         Spacer()
@@ -47,7 +47,7 @@ struct PatternsView: View {
                     .contentShape(Rectangle())
                     .frame(maxWidth: .infinity)
                     .onTapGesture {
-                        AppDelegate.speak(string: item.PATTERN)
+                        AppDelegate.speak(string: item.pattern)
                     }
                     .swipeActions(allowsFullSwipe: false) {
                         Button("More") {
@@ -71,13 +71,13 @@ struct PatternsView: View {
                     navPath.append(selectedItem)
                 }
                 Button("Copy Pattern") {
-                    iOSApi.copyText(selectedItem.PATTERN)
+                    iOSApi.copyText(selectedItem.pattern)
                 }
                 Button("Google Pattern") {
-                    iOSApi.googleString(selectedItem.PATTERN)
+                    iOSApi.googleString(selectedItem.pattern)
                 }
             }, message: {
-                Text(selectedItem.PATTERN)
+                Text(selectedItem.pattern)
             })
             .navigationDestination(for: MPattern.self) { item in
                 let index = vm.arrPatterns.firstIndex(of: item)!

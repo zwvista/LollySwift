@@ -161,7 +161,7 @@ struct WebView_Previews: PreviewProvider {
             WebView(webView: webViewStore.webView, onNavigationFinished: {})
         }
         .onAppear {
-            webViewStore.webView.load(URLRequest(url: URL(string: "https://apple.com")!))
+            webViewStore.webView.load(URLRequest(url: url(string: "https://apple.com")!))
         }
     }
 }

@@ -31,7 +31,7 @@ class WordsUnitBatchAddViewController: NSViewController {
         acParts.content = item.textbook.arrParts
         itemEdit.$indexUNIT <~> pubUnit.selectedItemIndexProperty ~ subscriptions
         itemEdit.$indexPART <~> pubPart.selectedItemIndexProperty ~ subscriptions
-        itemEdit.$WORDS <~> tvWords.textProperty ~ subscriptions
+        itemEdit.$words <~> tvWords.textProperty ~ subscriptions
         btnOK.tapPublisher.sink { [unowned self] in
             Task {
                 await vmEdit.onOK()

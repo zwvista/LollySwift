@@ -38,7 +38,7 @@ class PhrasesReviewViewController: NSViewController, LollyProtocol, NSTextFieldD
                 dialogue.voice = AVSpeechSynthesisVoice(identifier: vmSettings.macVoiceName)
                 synth.speak(dialogue)
             }
-            tfStatusText.stringValue = "\(vm.arrPhrases.count) Phrases in \(vmSettings.UNITPARTINFO)"
+            tfStatusText.stringValue = "\(vm.arrPhrases.count) Phrases in \(vmSettings.unitpartinfo)"
         }
 
         vm.$indexString ~> (tfIndex, \.stringValue) ~ subscriptions

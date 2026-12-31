@@ -16,49 +16,49 @@ class MLangBlogPosts: HasRecords, @unchecked Sendable {
 
 @objcMembers
 class MLangBlogPost: NSObject, Codable, @unchecked Sendable {
-    dynamic var ID = 0
-    dynamic var LANGID = 0
-    dynamic var TITLE = ""
-    dynamic var URL = ""
-    dynamic var GPID = 0
+    dynamic var id = 0
+    dynamic var langid = 0
+    dynamic var title = ""
+    dynamic var url = ""
+    dynamic var gpid = 0
 
     enum CodingKeys : String, CodingKey {
-        case ID
-        case LANGID
-        case TITLE
-        case URL
+        case id
+        case langid
+        case title
+        case url
     }
 
     static func getDataByLang(_ langid: Int) async -> [MLangBlogPost] {
-        // SQL: SELECT * FROM LANGBLOGPOSTS WHERE LANGID=?
-        let url = "\(CommonApi.urlAPI)LANGBLOGPOSTS?filter=LANGID,eq,\(langid)&order=TITLE"
+        // SQL: SELECT * FROM langblogposts WHERE langid=?
+        let url = "\(CommonApi.urlAPI)langblogposts?filter=langid,eq,\(langid)&order=title"
         return await RestApi.getRecords(MLangBlogPosts.self, url: url)
     }
 
     static func getDataByLangGroup(langid: Int, groupid: Int) async -> [MLangBlogPost] {
-        // SQL: SELECT * FROM VLANGBLOGGP WHERE LANGID=? AND GROUPID=?
-        let url = "\(CommonApi.urlAPI)VLANGBLOGGP?filter=LANGID,eq,\(langid)&filter=GROUPID,eq,\(groupid)&order=TITLE"
+        // SQL: SELECT * FROM vlangbloggp WHERE langid=? AND groupid=?
+        let url = "\(CommonApi.urlAPI)vlangbloggp?filter=langid,eq,\(langid)&filter=groupid,eq,\(groupid)&order=title"
         let gps = await RestApi.getRecords(MLangBlogGPs.self, url: url)
         return gps.map { o in
             MLangBlogPost().then {
-                $0.ID = o.POSTID
-                $0.LANGID = langid
-                $0.TITLE = o.TITLE
-                $0.URL = o.URL
-                $0.GPID = o.ID
+                $0.id = o.postid
+                $0.langid = langid
+                $0.title = o.title
+                $0.url = o.url
+                $0.gpid = o.id
             }
         }
     }
 
     static func update(item: MLangBlogPost) async {
-        // SQL: UPDATE LANGBLOGPOSTS SET LANGID=?, TITLE=?, URL=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGBLOGPOSTS/\(item.ID)"
+        // SQL: UPDATE langblogposts SET langid=?, title=?, url=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)langblogposts/\(item.id)"
         print(await RestApi.update(url: url, body: item.toParameters(isSP: false)))
     }
 
     static func create(item: MLangBlogPost) async -> Int {
-        // SQL: INSERT INTO LANGBLOGPOSTS (LANGID, TITLE, URL) VALUES (?,?,?)
-        let url = "\(CommonApi.urlAPI)LANGBLOGPOSTS"
+        // SQL: INSERT INTO langblogposts (langid, title, url) VALUES (?,?,?)
+        let url = "\(CommonApi.urlAPI)langblogposts"
         let id = Int(await RestApi.create(url: url, body: item.toParameters(isSP: false)))!
         print(id)
         return id
@@ -66,18 +66,18 @@ class MLangBlogPost: NSObject, Codable, @unchecked Sendable {
 }
 
 class MLangBlogPostEdit {
-    let ID: String
-    @Published var TITLE: String
-    @Published var URL: String
+    let id: String
+    @Published var title: String
+    @Published var url: String
 
     init(x: MLangBlogPost) {
-        ID = "\(x.ID)"
-        TITLE = x.TITLE
-        URL = x.URL
+        id = "\(x.id)"
+        title = x.title
+        url = x.url
     }
 
     func save(to x: MLangBlogPost) {
-        x.TITLE = TITLE
-        x.URL = URL
+        x.title = title
+        x.url = url
     }
 }

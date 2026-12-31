@@ -9,18 +9,18 @@
 import Foundation
 
 protocol MWordProtocol {
-    var LANGID: Int { get set }
-    var WORDID: Int { get }
-    var WORD: String { get set }
-    var NOTE: String { get set }
-    var FAMIID: Int { get set }
+    var langid: Int { get set }
+    var wordid: Int { get }
+    var word: String { get set }
+    var note: String { get set }
+    var famiid: Int { get set }
 }
 
 protocol MPhraseProtocol {
-    var LANGID: Int { get set }
-    var PHRASEID: Int { get }
-    var PHRASE: String { get set }
-    var TRANSLATION: String { get set }
+    var langid: Int { get set }
+    var phraseid: Int { get }
+    var phrase: String { get set }
+    var translation: String { get set }
 }
 
 @objcMembers
@@ -31,46 +31,46 @@ class MWordPhrases: HasRecords, @unchecked Sendable {
 
 @objcMembers
 class MWordPhrase: NSObject, Codable, @unchecked Sendable {
-    dynamic var ID = 0
-    dynamic var WORDID = 0
-    dynamic var PHRASEID = 0
+    dynamic var id = 0
+    dynamic var wordid = 0
+    dynamic var phraseid = 0
 
     private static func getDataByWordPhrase(wordid: Int, phraseid: Int) async -> [MWordPhrase] {
-        // SQL: SELECT * FROM WORDSPHRASES WHERE WORDID=? AND PHRASEID=?
-        let url = "\(CommonApi.urlAPI)WORDSPHRASES?filter=WORDID,eq,\(wordid)&filter=PHRASEID,eq,\(phraseid)"
+        // SQL: SELECT * FROM wordsphrases WHERE wordid=? AND phraseid=?
+        let url = "\(CommonApi.urlAPI)wordsphrases?filter=wordid,eq,\(wordid)&filter=phraseid,eq,\(phraseid)"
         return await RestApi.getRecords(MWordPhrases.self, url: url)
     }
 
     private static func create(item: MWordPhrase) async -> Int {
-        // SQL: INSERT INTO WORDSPHRASES (WORDID, PHRASEID) VALUES (?,?)
-        let url = "\(CommonApi.urlAPI)WORDSPHRASES"
+        // SQL: INSERT INTO wordsphrases (wordid, phraseid) VALUES (?,?)
+        let url = "\(CommonApi.urlAPI)wordsphrases"
         let id = Int(await RestApi.create(url: url, body: item.toParameters(isSP: false)))!
         print(id)
         return id
     }
 
     private static func delete(_ id: Int) async {
-        // SQL: DELETE WORDSPHRASES WHERE ID=?
-        let url = "\(CommonApi.urlAPI)WORDSPHRASES/\(id)"
+        // SQL: DELETE wordsphrases WHERE id=?
+        let url = "\(CommonApi.urlAPI)wordsphrases/\(id)"
         print(await RestApi.delete(url: url))
     }
 
     static func deleteByWordId(_ wordid: Int) async {
-        // SQL: DELETE WORDSPHRASES WHERE WORDID=?
+        // SQL: DELETE wordsphrases WHERE wordid=?
         let arr = await getPhrasesByWordId(wordid)
         if !arr.isEmpty {
-            let ids = arr.map { String($0.ID) }.joined(separator: ",")
-            let url = "\(CommonApi.urlAPI)WORDSPHRASES/\(ids)"
+            let ids = arr.map { String($0.id) }.joined(separator: ",")
+            let url = "\(CommonApi.urlAPI)wordsphrases/\(ids)"
             print(await RestApi.delete(url: url))
         }
     }
 
     static func deleteByPhraseId(_ phraseid: Int) async {
-        // SQL: DELETE WORDSPHRASES WHERE PHRASEID=?
+        // SQL: DELETE wordsphrases WHERE phraseid=?
         let arr = await getWordsByPhraseId(phraseid)
         if !arr.isEmpty {
-            let ids = arr.map { String($0.ID) }.joined(separator: ",")
-            let url = "\(CommonApi.urlAPI)WORDSPHRASES/\(ids)"
+            let ids = arr.map { String($0.id) }.joined(separator: ",")
+            let url = "\(CommonApi.urlAPI)wordsphrases/\(ids)"
             print(await RestApi.delete(url: url))
         }
     }
@@ -79,8 +79,8 @@ class MWordPhrase: NSObject, Codable, @unchecked Sendable {
         let arr = await getDataByWordPhrase(wordid: wordid, phraseid: phraseid)
         if arr.isEmpty {
             let item = MWordPhrase()
-            item.WORDID = wordid
-            item.PHRASEID = phraseid
+            item.wordid = wordid
+            item.phraseid = phraseid
             print(await create(item: item))
         }
     }
@@ -88,19 +88,19 @@ class MWordPhrase: NSObject, Codable, @unchecked Sendable {
     static func dissociate(wordid: Int, phraseid: Int) async {
         let arr = await getDataByWordPhrase(wordid: wordid, phraseid: phraseid)
         for v in arr {
-            await delete(v.ID)
+            await delete(v.id)
         }
     }
 
     static func getPhrasesByWordId(_ wordid: Int) async -> [MLangPhrase] {
-        // SQL: SELECT * FROM VPHRASESWORD WHERE WORDID=?
-        let url = "\(CommonApi.urlAPI)VPHRASESWORD?filter=WORDID,eq,\(wordid)"
+        // SQL: SELECT * FROM vphrasesword WHERE wordid=?
+        let url = "\(CommonApi.urlAPI)vphrasesword?filter=wordid,eq,\(wordid)"
         return await RestApi.getRecords(MLangPhrases.self, url: url)
     }
 
     static func getWordsByPhraseId(_ phraseid: Int) async -> [MLangWord] {
-        // SQL: SELECT * FROM VWORDSPHRASE WHERE PHRASEID=?
-        let url = "\(CommonApi.urlAPI)VWORDSPHRASE?filter=PHRASEID,eq,\(phraseid)"
+        // SQL: SELECT * FROM vwordsphrase WHERE phraseid=?
+        let url = "\(CommonApi.urlAPI)vwordsphrase?filter=phraseid,eq,\(phraseid)"
         return await RestApi.getRecords(MLangWords.self, url: url)
     }
 }

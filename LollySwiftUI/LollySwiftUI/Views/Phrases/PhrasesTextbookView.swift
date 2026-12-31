@@ -32,20 +32,20 @@ struct PhrasesTextbookView: View {
                 .modifier(PickerModifier(backgroundColor: Color.color2))
             }
             List {
-                ForEach(vm.arrPhrases, id: \.ID) { item in
+                ForEach(vm.arrPhrases, id: \.id) { item in
                     HStack {
                         VStack {
-                            Text(item.UNITSTR)
-                            Text(item.PARTSTR)
-                            Text("\(item.SEQNUM)")
+                            Text(item.unitstr)
+                            Text(item.partstr)
+                            Text("\(item.seqnum)")
                         }
                         .font(.caption)
                         .foregroundColor(Color.color1)
                         VStack(alignment: .leading) {
-                            Text(item.PHRASE)
+                            Text(item.phrase)
                                 .font(.title)
                                 .foregroundColor(Color.color2)
-                            Text(item.TRANSLATION)
+                            Text(item.translation)
                                 .foregroundColor(Color.color3)
                         }
                         Spacer()
@@ -53,7 +53,7 @@ struct PhrasesTextbookView: View {
                     .contentShape(Rectangle())
                     .frame(maxWidth: .infinity)
                     .onTapGesture {
-                        AppDelegate.speak(string: item.PHRASE)
+                        AppDelegate.speak(string: item.phrase)
                     }
                     .swipeActions(allowsFullSwipe: false) {
                         Button("More") {
@@ -79,7 +79,7 @@ struct PhrasesTextbookView: View {
                     
                 }
             }, message: {
-                Text(selectedItem.PHRASE)
+                Text(selectedItem.phrase)
             })
             .alert(Text("Phrase"), isPresented: $showItemMore, actions: {
                 Button("Delete", role: .destructive) {
@@ -89,13 +89,13 @@ struct PhrasesTextbookView: View {
                     showDetailEdit.toggle()
                 }
                 Button("Copy Phrase") {
-                    iOSApi.copyText(selectedItem.PHRASE)
+                    iOSApi.copyText(selectedItem.phrase)
                 }
                 Button("Google Phrase") {
-                    iOSApi.googleString(selectedItem.PHRASE)
+                    iOSApi.googleString(selectedItem.phrase)
                 }
             }, message: {
-                Text(selectedItem.PHRASE)
+                Text(selectedItem.phrase)
             })
             .sheet(isPresented: $showDetailEdit) {
                 PhrasesTextbookDetailView(vmEdit: PhrasesUnitDetailViewModel(vm: vm, item: selectedItem, wordid: 0), showDetail: $showDetailEdit)

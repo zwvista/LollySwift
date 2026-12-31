@@ -29,13 +29,13 @@ struct WordsLangView: View {
                 .tint(.white)
             }
             List {
-                ForEach(vm.arrWords, id: \.ID) { item in
+                ForEach(vm.arrWords, id: \.id) { item in
                     HStack {
                         VStack(alignment: .leading) {
-                            Text(item.WORD)
+                            Text(item.word)
                                 .font(.title)
                                 .foregroundColor(Color.color2)
-                            Text(item.NOTE)
+                            Text(item.note)
                                 .foregroundColor(Color.color3)
                         }
                         Spacer()
@@ -48,7 +48,7 @@ struct WordsLangView: View {
                     .contentShape(Rectangle())
                     .frame(maxWidth: .infinity)
                     .onTapGesture {
-                        AppDelegate.speak(string: item.WORD)
+                        AppDelegate.speak(string: item.word)
                     }
                     .swipeActions(allowsFullSwipe: false) {
                         Button("More") {
@@ -74,7 +74,7 @@ struct WordsLangView: View {
                     
                 }
             }, message: {
-                Text(selectedItem.WORDNOTE)
+                Text(selectedItem.wordnote)
             })
             .alert(Text("Word"), isPresented: $showItemMore, actions: {
                 Button("Delete", role: .destructive) {
@@ -84,18 +84,18 @@ struct WordsLangView: View {
                     showDetailEdit.toggle()
                 }
                 Button("Copy Word") {
-                    iOSApi.copyText(selectedItem.WORD)
+                    iOSApi.copyText(selectedItem.word)
                 }
                 Button("Google Word") {
-                    iOSApi.googleString(selectedItem.WORD)
+                    iOSApi.googleString(selectedItem.word)
                 }
                 Button("Online Dictionary") {
-                    let itemDict = vmSettings.arrDictsReference.first { $0.DICTNAME == vmSettings.selectedDictReference.DICTNAME }!
-                    let url = itemDict.urlString(word: selectedItem.WORD, arrAutoCorrect: vmSettings.arrAutoCorrect)
-                    UIApplication.shared.open(URL(string: url)!)
+                    let itemDict = vmSettings.arrDictsReference.first { $0.dictname == vmSettings.selectedDictReference.dictname }!
+                    let url = itemDict.urlString(word: selectedItem.word, arrAutoCorrect: vmSettings.arrAutoCorrect)
+                    UIApplication.shared.open(url(string: url)!)
                 }
             }, message: {
-                Text(selectedItem.WORDNOTE)
+                Text(selectedItem.wordnote)
             })
             .toolbar {
                 ToolbarItemGroup {
@@ -107,7 +107,7 @@ struct WordsLangView: View {
             .navigationDestination(for: MLangWord.self) { item in
                 let index = vm.arrWords.firstIndex(of: item)!
                 let (start, end) = getPreferredRangeFromArray(index: index, length: vm.arrWords.count, preferredLength: 50)
-                WordsDictView(vm: WordsDictViewModel(arrWords: vm.arrWords[start ..< end].map(\.WORD), selectedWordIndex: index))
+                WordsDictView(vm: WordsDictViewModel(arrWords: vm.arrWords[start ..< end].map(\.word), selectedWordIndex: index))
             }
             .sheet(isPresented: $showDetailEdit) {
                 WordsLangDetailView(vmEdit: WordsLangDetailViewModel(vm: vm, item: selectedItem), showDetail: $showDetailEdit)

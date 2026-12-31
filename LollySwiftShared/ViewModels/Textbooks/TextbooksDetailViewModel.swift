@@ -20,9 +20,9 @@ class TextbooksDetailViewModel: NSObject, ObservableObject {
         self.vm = vm
         self.item = item
         itemEdit = MTextbookEdit(x: item)
-        isAdd = item.ID == 0
+        isAdd = item.id == 0
         super.init()
-        _ = itemEdit.$TEXTBOOKNAME.map { !$0.isEmpty }.eraseToAnyPublisher() ~> $isOKEnabled
+        _ = itemEdit.$textbookname.map { !$0.isEmpty }.eraseToAnyPublisher() ~> $isOKEnabled
     }
 
     func onOK() async {

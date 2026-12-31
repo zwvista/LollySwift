@@ -100,7 +100,7 @@ class PhrasesUnitViewController: PhrasesBaseViewController, NSToolbarItemValidat
             }
         }
         tableView.endUpdates()
-        let col = tableView.tableColumns.firstIndex { $0.identifier.rawValue == "SEQNUM" }!
+        let col = tableView.tableColumns.firstIndex { $0.identifier.rawValue == "seqnum" }!
         Task {
             await vm.reindex {
                 tableView.reloadData(forRowIndexes: [$0], columnIndexes: [col])
@@ -133,7 +133,7 @@ class PhrasesUnitViewController: PhrasesBaseViewController, NSToolbarItemValidat
         let batchVC = storyboard!.instantiateController(withIdentifier: "PhrasesUnitBatchEditViewController") as! PhrasesUnitBatchEditViewController
         let i = tvPhrases.selectedRow
         let item = i == -1 ? nil : arrPhrases[tvPhrases.selectedRow]
-        batchVC.vmEdit = PhrasesUnitBatchEditViewModel(vm: vm, unit: item?.UNIT ?? vmSettings.USUNITTO, part: item?.PART ?? vmSettings.USPARTTO)
+        batchVC.vmEdit = PhrasesUnitBatchEditViewModel(vm: vm, unit: item?.unit ?? vmSettings.usunitto, part: item?.part ?? vmSettings.uspartto)
         batchVC.complete = { [unowned self] in doRefresh() }
         presentAsModalWindow(batchVC)
     }
@@ -187,7 +187,7 @@ class PhrasesUnitViewController: PhrasesBaseViewController, NSToolbarItemValidat
 
     @IBAction func toggleToType(_ sender: AnyObject) {
         let row = tvPhrases.selectedRow
-        let part = row == -1 ? vmSettings.arrParts[0].value : arrPhrases[row].PART
+        let part = row == -1 ? vmSettings.arrParts[0].value : arrPhrases[row].part
         Task {
             await vmSettings.toggleToType(part: part)
             await vm.reload()
@@ -195,7 +195,7 @@ class PhrasesUnitViewController: PhrasesBaseViewController, NSToolbarItemValidat
     }
 
     override func updateStatusText() {
-        tfStatusText.stringValue = "\(tvPhrases.numberOfRows) Phrases in \(vmSettings.UNITPARTINFO)"
+        tfStatusText.stringValue = "\(tvPhrases.numberOfRows) Phrases in \(vmSettings.unitpartinfo)"
     }
 
     @IBAction func associateNewWord(_ sender: AnyObject) {

@@ -41,12 +41,12 @@ class LangBlogPostsContentViewController: UIViewController, WKUIDelegate, WKNavi
         }
         vm.$selectedPostIndex.didSet.sink { [unowned self] _ in
             btnLangBlogPost.menu = UIMenu(title: "", options: .displayInline, children: vm.arrPosts.enumerated().map { index, item in
-                UIAction(title: item.TITLE, state: index == vm.selectedPostIndex ? .on : .off) { [unowned self] _ in
+                UIAction(title: item.title, state: index == vm.selectedPostIndex ? .on : .off) { [unowned self] _ in
                     vm.selectedPostIndex = index
                 }
             })
             btnLangBlogPost.showsMenuAsPrimaryAction = true
-            btnLangBlogPost.setTitle(String(vm.selectedPost.TITLE), for: .normal)
+            btnLangBlogPost.setTitle(String(vm.selectedPost.title), for: .normal)
         } ~ subscriptions
         vm.vmGroups.$postHtml.didSet.sink { [unowned self] in
             wvBlogPost.loadHTMLStringWithMagic(content: $0, baseURL: nil)

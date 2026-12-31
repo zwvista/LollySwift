@@ -23,13 +23,13 @@ class WordsUnitBatchAddViewModel: NSObject, ObservableObject {
 
     func onOK() async {
         itemEdit.save(to: item)
-        let words = itemEdit.WORDS.split(separator: "\n")
+        let words = itemEdit.words.split(separator: "\n")
         for s in words {
             let item2 = MUnitWord()
             copyProperties(from: item, to: item2)
-            item2.WORD = vmSettings.autoCorrectInput(text: String(s))
+            item2.word = vmSettings.autoCorrectInput(text: String(s))
             await vm.create(item: item2)
-            item.SEQNUM += 1
+            item.seqnum += 1
         }
     }
 }

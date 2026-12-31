@@ -23,9 +23,9 @@ class LangBlogGroupsDetailViewController: NSViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.stringValue = itemEdit.ID
-        tfLang.stringValue = vmSettings.selectedLang.LANGNAME
-        _ = itemEdit.$GROUPNAME <~> tfGroupName.textProperty ~ subscriptions
+        tfID.stringValue = itemEdit.id
+        tfLang.stringValue = vmSettings.selectedLang.langname
+        _ = itemEdit.$groupname <~> tfGroupName.textProperty ~ subscriptions
         _ = vmEdit.$isOKEnabled ~> (btnOK, \.isEnabled) ~ subscriptions
 
         btnOK.tapPublisher.sink { [unowned self] in
@@ -41,7 +41,7 @@ class LangBlogGroupsDetailViewController: NSViewController {
     override func viewDidAppear() {
         super.viewDidAppear()
         (vmEdit.isAdd ? tfID : tfGroupName).becomeFirstResponder()
-        view.window?.title = vmEdit.isAdd ? "New Language Blog Group" : vmEdit.item.GROUPNAME
+        view.window?.title = vmEdit.isAdd ? "New Language Blog Group" : vmEdit.item.groupname
     }
 
     deinit {

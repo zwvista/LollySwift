@@ -30,7 +30,7 @@ struct WordsDictView: View {
                 }
                 Picker("", selection: $vmS.selectedDictReferenceIndex) {
                     ForEach(vmS.arrDictsReference.indices, id: \.self) {
-                        Text(vmS.arrDictsReference[$0].DICTNAME)
+                        Text(vmS.arrDictsReference[$0].dictname)
                     }
                 }
                 .modifier(PickerModifier(backgroundColor: Color.color2))

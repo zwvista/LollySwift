@@ -61,8 +61,8 @@ class OnlineTextbooksViewController: UIViewController, UITableViewDelegate, UITa
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "OnlineTextbooksCell", for: indexPath) as! OnlineTextbooksCell
         let item = arrOnlineTextbooks[indexPath.row]
-        cell.lblOnlineTextbook.text = item.TEXTBOOKNAME
-        cell.lblTitle.text = item.TITLE
+        cell.lblOnlineTextbook.text = item.textbookname
+        cell.lblTitle.text = item.title
         cell.cardView.createCardEffect()
         return cell
     }
@@ -72,7 +72,7 @@ class OnlineTextbooksViewController: UIViewController, UITableViewDelegate, UITa
         if tableView.isEditing {
             performSegue(withIdentifier: "edit", sender: item)
         } else {
-            AppDelegate.speak(string: item.TITLE)
+            AppDelegate.speak(string: item.title)
         }
     }
 
@@ -85,7 +85,7 @@ class OnlineTextbooksViewController: UIViewController, UITableViewDelegate, UITa
         let editAction = UIContextualAction(style: .normal, title: "Edit") { _,_,_ in edit() }
         editAction.backgroundColor = .blue
         let moreAction = UIContextualAction(style: .normal, title: "More") { [unowned self] _,_,_ in
-            let alertController = UIAlertController(title: "Online Textbooks", message: item.TEXTBOOKNAME, preferredStyle: .alert)
+            let alertController = UIAlertController(title: "Online Textbooks", message: item.textbookname, preferredStyle: .alert)
             let editAction2 = UIAlertAction(title: "Edit", style: .default) { _ in edit() }
             alertController.addAction(editAction2)
             let browseWebPageAction = UIAlertAction(title: "Browse Web Page", style: .default) { [unowned self] _ in

@@ -20,11 +20,11 @@ class OnlineTextbooksDetailViewController: UITableViewController, UITextFieldDel
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.text = "\(item.ID)"
-        tfOnlineTextbook.text = item.TEXTBOOKNAME
-        tfUnit.text = "\(item.UNIT)"
-        tfTitle.text = item.TITLE
-        tfURL.text = item.URL
+        tfID.text = "\(item.id)"
+        tfOnlineTextbook.text = item.textbookname
+        tfUnit.text = "\(item.unit)"
+        tfTitle.text = item.title
+        tfURL.text = item.url
     }
 
     // https://stackoverflow.com/questions/21893649/how-to-make-a-uitextfield-selectable-but-not-editable

@@ -16,17 +16,17 @@ class MOnlineTextbooks: HasRecords, @unchecked Sendable {
 
 @objcMembers
 class MOnlineTextbook: NSObject, Codable, @unchecked Sendable {
-    dynamic var ID = 0
-    dynamic var LANGID = 0
-    dynamic var TEXTBOOKID = 0
-    dynamic var TEXTBOOKNAME = ""
-    dynamic var UNIT = 0
-    dynamic var TITLE = ""
-    dynamic var URL = ""
+    dynamic var id = 0
+    dynamic var langid = 0
+    dynamic var textbookid = 0
+    dynamic var textbookname = ""
+    dynamic var unit = 0
+    dynamic var title = ""
+    dynamic var url = ""
 
     static func getDataByLang(_ langid: Int) async -> [MOnlineTextbook] {
-        // SQL: SELECT * FROM VONLINETEXTBOOKS WHERE LANGID=?
-        let url = "\(CommonApi.urlAPI)VONLINETEXTBOOKS?filter=LANGID,eq,\(langid)"
+        // SQL: SELECT * FROM vonlinetextbooks WHERE langid=?
+        let url = "\(CommonApi.urlAPI)vonlinetextbooks?filter=langid,eq,\(langid)"
         return await RestApi.getRecords(MOnlineTextbooks.self, url: url)
     }
 }

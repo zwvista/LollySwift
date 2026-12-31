@@ -16,25 +16,25 @@ class MVoices: HasRecords, @unchecked Sendable {
 
 @objcMembers
 class MVoice: NSObject, Codable, @unchecked Sendable {
-    dynamic var ID = 0
-    dynamic var LANGID = 0
-    dynamic var VOICETYPEID = 0
-    dynamic var VOICELANG: String? = nil
-    dynamic var VOICENAME = ""
+    dynamic var id = 0
+    dynamic var langid = 0
+    dynamic var voicetypeid = 0
+    dynamic var voicelang: String? = nil
+    dynamic var voicename = ""
 
     enum CodingKeys : String, CodingKey {
-        case ID
-        case LANGID
-        case VOICETYPEID
-        case VOICELANG
-        case VOICENAME
+        case id
+        case langid
+        case voicetypeid
+        case voicelang
+        case voicename
     }
 
-    override var description: String { VOICENAME }
+    override var description: String { voicename }
 
     static func getDataByLang(_ langid: Int) async -> [MVoice] {
-        // SQL: SELECT * FROM VVOICES WHERE LANGID=?
-        let url = "\(CommonApi.urlAPI)VVOICES?filter=LANGID,eq,\(langid)&VOICETYPEID,eq,3"
+        // SQL: SELECT * FROM vvoices WHERE langid=?
+        let url = "\(CommonApi.urlAPI)vvoices?filter=langid,eq,\(langid)&voicetypeid,eq,3"
         return await RestApi.getRecords(MVoices.self, url: url)
     }
 }

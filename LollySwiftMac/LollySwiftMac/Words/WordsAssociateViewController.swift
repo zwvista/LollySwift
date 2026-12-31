@@ -76,7 +76,7 @@ class WordsAssociateViewController: NSViewController, NSTableViewDataSource, NST
                 guard (col as! LollyCheckCell).chk!.state == .on else {continue}
                 let item = arrWords[i]
                 if phraseid != 0 {
-                    await MWordPhrase.associate(wordid: item.WORDID, phraseid: phraseid)
+                    await MWordPhrase.associate(wordid: item.wordid, phraseid: phraseid)
                 }
             }
             complete?()

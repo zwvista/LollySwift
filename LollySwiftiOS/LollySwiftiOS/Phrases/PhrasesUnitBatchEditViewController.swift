@@ -41,9 +41,9 @@ class PhrasesUnitBatchEditViewController: UIViewController, UITableViewDelegate,
             guard cell.accessoryType == .checkmark else {continue}
             let item = vm.arrPhrases[i]
             if swUnit.isOn || swPart.isOn || swSeqNum.isOn {
-                if swUnit.isOn { item.UNIT = unit }
-                if swPart.isOn { item.PART = part }
-                if swSeqNum.isOn { item.SEQNUM += seqnum }
+                if swUnit.isOn { item.unit = unit }
+                if swPart.isOn { item.part = part }
+                if swSeqNum.isOn { item.seqnum += seqnum }
                 await vm.update(item: item)
             }
         }
@@ -64,7 +64,7 @@ class PhrasesUnitBatchEditViewController: UIViewController, UITableViewDelegate,
             switch indexPath.row {
             case 0:
                 tfUnit = cell.tf
-                tfUnit.text = vmSettings.arrUnits.first { $0.value == vmSettings.USUNITTO }!.label
+                tfUnit.text = vmSettings.arrUnits.first { $0.value == vmSettings.usunitto }!.label
                 btnUnit = cell.btn
                 swUnit = cell.sw
 
@@ -80,7 +80,7 @@ class PhrasesUnitBatchEditViewController: UIViewController, UITableViewDelegate,
                 configMenuUnit()
             case 1:
                 tfPart = cell.tf
-                tfPart.text = vmSettings.arrParts.first { $0.value == vmSettings.USPARTTO }!.label
+                tfPart.text = vmSettings.arrParts.first { $0.value == vmSettings.uspartto }!.label
                 btnPart = cell.btn
                 swPart = cell.sw
 
@@ -101,9 +101,9 @@ class PhrasesUnitBatchEditViewController: UIViewController, UITableViewDelegate,
             }
         } else {
             let item = vm.arrPhrases[indexPath.row]
-            cell.lblUnitPartSeqNum.text = item.UNITPARTSEQNUM
-            cell.lblPhrase!.text = item.PHRASE
-            cell.lblTranslation!.text = item.TRANSLATION
+            cell.lblUnitPartSeqNum.text = item.unitpartseqnum
+            cell.lblPhrase!.text = item.phrase
+            cell.lblTranslation!.text = item.translation
         }
         return cell
     }

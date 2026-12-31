@@ -63,7 +63,7 @@ class WordsUnitViewController: WordsBaseViewController {
         let i = indexPath.row
         let item = vm.arrWords[i]
         func delete() {
-            yesNoAction(title: "delete", message: "Do you really want to delete the word \"\(item.WORD)\"?", yesHandler: { [unowned self] (action) in
+            yesNoAction(title: "delete", message: "Do you really want to delete the word \"\(item.word)\"?", yesHandler: { [unowned self] (action) in
                 Task {
                     await WordsUnitViewModel.delete(item: item)
                 }
@@ -81,7 +81,7 @@ class WordsUnitViewController: WordsBaseViewController {
         let editAction = UIContextualAction(style: .normal, title: "Edit") { _,_,_ in edit() }
         editAction.backgroundColor = .blue
         let moreAction = UIContextualAction(style: .normal, title: "More") { [unowned self] _,_,_ in
-            let alertController = UIAlertController(title: "Word", message: item.WORDNOTE, preferredStyle: .alert)
+            let alertController = UIAlertController(title: "Word", message: item.wordnote, preferredStyle: .alert)
             let deleteAction2 = UIAlertAction(title: "Delete", style: .destructive) { _ in delete() }
             alertController.addAction(deleteAction2)
             let editAction2 = UIAlertAction(title: "Edit", style: .default) { _ in edit() }
@@ -102,14 +102,14 @@ class WordsUnitViewController: WordsBaseViewController {
                 }
                 alertController.addAction(clearNoteAction)
             }
-            let copyWordAction = UIAlertAction(title: "Copy Word", style: .default) { _ in iOSApi.copyText(item.WORD) }
+            let copyWordAction = UIAlertAction(title: "Copy Word", style: .default) { _ in iOSApi.copyText(item.word) }
             alertController.addAction(copyWordAction)
-            let googleWordAction = UIAlertAction(title: "Google Word", style: .default) { _ in iOSApi.googleString(item.WORD) }
+            let googleWordAction = UIAlertAction(title: "Google Word", style: .default) { _ in iOSApi.googleString(item.word) }
             alertController.addAction(googleWordAction)
             let openOnlineDictAction = UIAlertAction(title: "Online Dictionary", style: .default) { _ in
-                let itemDict = vmSettings.arrDictsReference.first { $0.DICTNAME == vmSettings.selectedDictReference.DICTNAME }!
-                let url = itemDict.urlString(word: item.WORD, arrAutoCorrect: vmSettings.arrAutoCorrect)
-                UIApplication.shared.open(URL(string: url)!)
+                let itemDict = vmSettings.arrDictsReference.first { $0.dictname == vmSettings.selectedDictReference.dictname }!
+                let url = itemDict.urlString(word: item.word, arrAutoCorrect: vmSettings.arrAutoCorrect)
+                UIApplication.shared.open(url(string: url)!)
             }
             alertController.addAction(openOnlineDictAction)
             let cancelAction = UIAlertAction(title: "Cancel", style: .cancel) { _ in }
@@ -126,7 +126,7 @@ class WordsUnitViewController: WordsBaseViewController {
             let item = segue.identifier == "add" ? vm.newUnitWord() : sender as! MUnitWord
             controller.vmEdit = WordsUnitDetailViewModel(vm: vm, item: item, phraseid: 0)
         } else if let controller = segue.destination as? WordsDictViewController {
-            controller.vm = WordsDictViewModel(arrWords: arrWords.map(\.WORD), selectedWordIndex: arrWords.firstIndex(of: sender as! MUnitWord)!)
+            controller.vm = WordsDictViewModel(arrWords: arrWords.map(\.word), selectedWordIndex: arrWords.firstIndex(of: sender as! MUnitWord)!)
         } else if let controller = (segue.destination as? UINavigationController)?.topViewController as? WordsUnitBatchEditViewController {
             controller.vm = vm
         }

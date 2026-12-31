@@ -63,8 +63,8 @@ class PatternsViewController: UIViewController, UITableViewDelegate, UITableView
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "PatternsCell", for: indexPath) as! PatternsCell
         let item = arrPatterns[indexPath.row]
-        cell.lblPattern.text = item.PATTERN
-        cell.lblTags.text = item.TAGS
+        cell.lblPattern.text = item.pattern
+        cell.lblTags.text = item.tags
         cell.cardView.createCardEffect()
         return cell
     }
@@ -74,7 +74,7 @@ class PatternsViewController: UIViewController, UITableViewDelegate, UITableView
         if tableView.isEditing {
             performSegue(withIdentifier: "edit", sender: item)
         } else {
-            AppDelegate.speak(string: item.PATTERN)
+            AppDelegate.speak(string: item.pattern)
         }
     }
 
@@ -87,7 +87,7 @@ class PatternsViewController: UIViewController, UITableViewDelegate, UITableView
         let editAction = UIContextualAction(style: .normal, title: "Edit") { _,_,_ in edit() }
         editAction.backgroundColor = .blue
         let moreAction = UIContextualAction(style: .normal, title: "More") { [unowned self] _,_,_ in
-            let alertController = UIAlertController(title: "Pattern", message: item.PATTERN, preferredStyle: .alert)
+            let alertController = UIAlertController(title: "Pattern", message: item.pattern, preferredStyle: .alert)
             let editAction2 = UIAlertAction(title: "Edit", style: .default) { _ in edit() }
             alertController.addAction(editAction2)
             let browseWebPageAction = UIAlertAction(title: "Browse Web Page", style: .default) { [unowned self] _ in
@@ -95,11 +95,11 @@ class PatternsViewController: UIViewController, UITableViewDelegate, UITableView
             }
             alertController.addAction(browseWebPageAction)
             let copyPatternAction = UIAlertAction(title: "Copy Pattern", style: .default) { _ in
-                iOSApi.copyText(item.PATTERN)
+                iOSApi.copyText(item.pattern)
             }
             alertController.addAction(copyPatternAction)
             let googlePatternAction = UIAlertAction(title: "Google Pattern", style: .default) { _ in
-                iOSApi.googleString(item.PATTERN)
+                iOSApi.googleString(item.pattern)
             }
             alertController.addAction(googlePatternAction)
             let cancelAction = UIAlertAction(title: "Cancel", style: .cancel) { _ in }

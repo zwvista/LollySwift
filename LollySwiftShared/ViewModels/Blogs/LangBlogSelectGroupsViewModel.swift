@@ -19,18 +19,18 @@ class LangBlogSelectGroupsViewModel: NSObject {
         self.itemPost = item
         super.init()
         Task {
-            groupsSelected = await MLangBlogGroup.getDataByLangPost(langid: item.LANGID, postid: item.ID)
+            groupsSelected = await MLangBlogGroup.getDataByLangPost(langid: item.langid, postid: item.id)
             groupsSelectedOriginal = groupsSelected
-            groupsAvailable = (await MLangBlogGroup.getDataByLang(item.LANGID)).filter { o in
-                groupsSelected.allSatisfy { $0.ID != o.ID }
+            groupsAvailable = (await MLangBlogGroup.getDataByLang(item.langid)).filter { o in
+                groupsSelected.allSatisfy { $0.id != o.id }
             }
             complete()
         }
     }
 
     func updateGroups() {
-        groupsAvailable.sort { $0.GROUPNAME < $1.GROUPNAME }
-        groupsSelected.sort { $0.GROUPNAME < $1.GROUPNAME }
+        groupsAvailable.sort { $0.groupname < $1.groupname }
+        groupsSelected.sort { $0.groupname < $1.groupname }
     }
     func addGroups(arr: [MLangBlogGroup]) {
         groupsAvailable.removeAll { o in arr.contains(o) }
@@ -49,18 +49,18 @@ class LangBlogSelectGroupsViewModel: NSObject {
     }
     func onOK() async {
         let groupsRemove = groupsSelectedOriginal.filter { o in
-            groupsSelected.allSatisfy { $0.ID != o.ID }
+            groupsSelected.allSatisfy { $0.id != o.id }
         }
         let groupsAdd = groupsSelected.filter { o in
-            groupsSelectedOriginal.allSatisfy { $0.ID != o.ID }
+            groupsSelectedOriginal.allSatisfy { $0.id != o.id }
         }
         for o in groupsRemove {
-            await MLangBlogGP.delete(o.GPID)
+            await MLangBlogGP.delete(o.gpid)
         }
         for o in groupsAdd {
             let item = MLangBlogGP().then {
-                $0.GROUPID = o.ID
-                $0.POSTID = itemPost.ID
+                $0.groupid = o.id
+                $0.postid = itemPost.id
             }
             _ = await MLangBlogGP.create(item: item)
         }

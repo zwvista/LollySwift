@@ -82,7 +82,7 @@ class PhrasesTextbookViewController: PhrasesBaseViewController {
     }
 
     override func updateStatusText() {
-        tfStatusText.stringValue = "\(tvPhrases.numberOfRows) Phrases in \(vmSettings.LANGINFO)"
+        tfStatusText.stringValue = "\(tvPhrases.numberOfRows) Phrases in \(vmSettings.langinfo)"
     }
 
     @IBAction func associateWords(_ sender: AnyObject) {

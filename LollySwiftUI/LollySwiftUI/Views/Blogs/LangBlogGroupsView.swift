@@ -18,10 +18,10 @@ struct LangBlogGroupsView: View {
         VStack {
             SearchBar(text: $vm.groupFilter, placeholder: "Filter") { _ in }
             List {
-                ForEach(vm.arrGroups, id: \.ID) { item in
+                ForEach(vm.arrGroups, id: \.id) { item in
                     HStack {
                         VStack(alignment: .leading) {
-                            Text(item.GROUPNAME)
+                            Text(item.groupname)
                                 .font(.title)
                                 .foregroundColor(Color.color2)
                         }
@@ -36,7 +36,7 @@ struct LangBlogGroupsView: View {
                     .contentShape(Rectangle())
                     .frame(maxWidth: .infinity)
                     .onTapGesture {
-                        AppDelegate.speak(string: item.GROUPNAME)
+                        AppDelegate.speak(string: item.groupname)
                     }
                     .swipeActions(allowsFullSwipe: false) {
                         Button("More") {
@@ -63,7 +63,7 @@ struct LangBlogGroupsView: View {
                 showPosts()
             }
         }, message: {
-            Text(selectedItem.GROUPNAME)
+            Text(selectedItem.groupname)
         })
         .navigationTitle("Language Blog Groups")
         .navigationDestination(for: MLangBlogGroup.self) { item in

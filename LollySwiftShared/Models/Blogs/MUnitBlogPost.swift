@@ -16,36 +16,36 @@ class MUnitBlogPosts: HasRecords, @unchecked Sendable {
 
 @objcMembers
 class MUnitBlogPost: NSObject, Codable, @unchecked Sendable {
-    dynamic var ID = 0
-    dynamic var TEXTBOOKID = 0
-    dynamic var UNIT = 0
-    dynamic var CONTENT = ""
+    dynamic var id = 0
+    dynamic var textbookid = 0
+    dynamic var unit = 0
+    dynamic var content = ""
 
     static func getDataByTextbook(_ textbookid: Int, unit: Int) async -> MUnitBlogPost? {
-        // SQL: SELECT * FROM UNITBLOGPOSTS WHERE TEXTBOOKID=? AND UNIT = ?
-        let url = "\(CommonApi.urlAPI)UNITBLOGPOSTS?filter=TEXTBOOKID,eq,\(textbookid)&filter=UNIT,eq,\(unit)"
+        // SQL: SELECT * FROM unitblogposts WHERE textbookid=? AND unit = ?
+        let url = "\(CommonApi.urlAPI)unitblogposts?filter=textbookid,eq,\(textbookid)&filter=unit,eq,\(unit)"
         let o = await RestApi.getRecords(MUnitBlogPosts.self, url: url)
         return o.isEmpty ? nil : o[0]
     }
 
     private static func create(item: MUnitBlogPost) async {
-        let url = "\(CommonApi.urlAPI)UNITBLOGPOSTS"
+        let url = "\(CommonApi.urlAPI)unitblogposts"
         print(await RestApi.create(url: url, body: item.toParameters(isSP: false)))
      }
 
     private static func update(item: MUnitBlogPost) async {
-        let url = "\(CommonApi.urlAPI)UNITBLOGPOSTS/\(item.ID)"
+        let url = "\(CommonApi.urlAPI)unitblogposts/\(item.id)"
         print(await RestApi.update(url: url, body: item.toParameters(isSP: false)))
      }
 
     static func update(_ textbookid: Int, unit: Int, content: String) async {
         let o = await MUnitBlogPost.getDataByTextbook(textbookid, unit: unit)
         let item = o ?? MUnitBlogPost()
-        if item.ID == 0 {
-            item.TEXTBOOKID = textbookid
-            item.UNIT = unit
+        if item.id == 0 {
+            item.textbookid = textbookid
+            item.unit = unit
         }
-        item.CONTENT = content
-        item.ID == 0 ? await create(item: item) : await update(item: item)
+        item.content = content
+        item.id == 0 ? await create(item: item) : await update(item: item)
     }
 }

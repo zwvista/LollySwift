@@ -15,7 +15,7 @@ class iOSApi {
     }
 
     @MainActor static func googleString(_ str: String) {
-        UIApplication.shared.open(URL(string: "https://www.google.com/search?q=\(str.urlEncoded())")!)
+        UIApplication.shared.open(url(string: "https://www.google.com/search?q=\(str.urlEncoded())")!)
     }
 }
 
@@ -27,7 +27,7 @@ extension WKWebView {
     //// - Parameters:
     ///   - content: HTML content which we need to load in the webview.
     ///   - baseURL: Content base url. It is optional.
-    func loadHTMLStringWithMagic(content:String,baseURL:URL?){
+    func loadHTMLStringWithMagic(content:String,baseURL:url?){
         let headerString = "<header><meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no'></header>"
         loadHTMLString(headerString + content, baseURL: baseURL)
     }

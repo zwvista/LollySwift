@@ -14,29 +14,29 @@ struct OnlineTextbooksDetailView: View {
         NavigationStack {
             Form {
                 HStack {
-                    Text("ID:")
+                    Text("id:")
                     Spacer()
-                    Text("\(item.ID)")
+                    Text("\(item.id)")
                 }
                 HStack {
-                    Text("TEXTBOOK:")
+                    Text("textbook:")
                     Spacer()
-                    Text(item.TEXTBOOKNAME)
+                    Text(item.textbookname)
                 }
                 HStack {
-                    Text("UNIT:")
+                    Text("unit:")
                     Spacer()
-//                    TextField("UNIT", text: $item.UNIT, formatter: NumberFormatter())
+//                    TextField("unit", text: $item.unit, formatter: NumberFormatter())
                 }
                 HStack {
-                    Text("TITLE:")
+                    Text("title:")
                     Spacer()
-                    TextField("NOTE", text: $item.TITLE)
+                    TextField("note", text: $item.title)
                 }
                 HStack {
-                    Text("URL:")
+                    Text("url:")
                     Spacer()
-                    TextField("NOTE", text: $item.URL)
+                    TextField("note", text: $item.url)
                 }
             }
             .navigationBarItems(leading: Button("Cancel", role: .cancel) {

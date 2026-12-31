@@ -24,9 +24,9 @@ class PhrasesLangDetailViewController: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.text = itemEdit.ID
-        itemEdit.$PHRASE <~> tfPhrase.textProperty ~ subscriptions
-        itemEdit.$TRANSLATION <~> tfTranslation.textProperty ~ subscriptions
+        tfID.text = itemEdit.id
+        itemEdit.$phrase <~> tfPhrase.textProperty ~ subscriptions
+        itemEdit.$translation <~> tfTranslation.textProperty ~ subscriptions
         vmEdit.$isOKEnabled ~> (btnDone, \.isEnabled) ~ subscriptions
     }
 

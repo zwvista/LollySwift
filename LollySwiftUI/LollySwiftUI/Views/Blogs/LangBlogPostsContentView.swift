@@ -16,7 +16,7 @@ struct LangBlogPostsContentView: View {
             Spacer()
             Picker("LangBlogPost", selection: $vm.selectedPostIndex) {
                 ForEach(vm.arrPosts.indices, id: \.self) {
-                    Text(vm.arrPosts[$0].TITLE)
+                    Text(vm.arrPosts[$0].title)
                 }
             }
             .modifier(PickerModifier(backgroundColor: Color.color3))

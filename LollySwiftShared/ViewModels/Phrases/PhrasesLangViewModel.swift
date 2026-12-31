@@ -21,13 +21,13 @@ class PhrasesLangViewModel: PhrasesBaseViewModel {
         $arrPhrasesAll.didSet.combineLatest($textFilter.didSet, $scopeFilter.didSet).sink { [unowned self] _ in
             arrPhrases = arrPhrasesAll
             if !textFilter.isEmpty {
-                arrPhrases = arrPhrases.filter { (scopeFilter == "Phrase" ? $0.PHRASE : $0.TRANSLATION).lowercased().contains(textFilter.lowercased()) }
+                arrPhrases = arrPhrases.filter { (scopeFilter == "Phrase" ? $0.phrase : $0.translation).lowercased().contains(textFilter.lowercased()) }
             }
         } ~ subscriptions
     }
 
     func reload() async {
-        arrPhrasesAll = await MLangPhrase.getDataByLang(vmSettings.selectedTextbook.LANGID)
+        arrPhrasesAll = await MLangPhrase.getDataByLang(vmSettings.selectedTextbook.langid)
     }
 
     static func update(item: MLangPhrase) async {
@@ -35,7 +35,7 @@ class PhrasesLangViewModel: PhrasesBaseViewModel {
     }
 
     static func create(item: MLangPhrase) async {
-        item.ID = await MLangPhrase.create(item: item)
+        item.id = await MLangPhrase.create(item: item)
     }
 
     static func delete(item: MLangPhrase) async {
@@ -44,7 +44,7 @@ class PhrasesLangViewModel: PhrasesBaseViewModel {
 
     func newLangPhrase() -> MLangPhrase {
         MLangPhrase().then {
-            $0.LANGID = vmSettings.selectedLang.ID
+            $0.langid = vmSettings.selectedLang.id
         }
     }
 

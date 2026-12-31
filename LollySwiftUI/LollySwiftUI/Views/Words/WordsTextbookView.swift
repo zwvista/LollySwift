@@ -32,20 +32,20 @@ struct WordsTextbookView: View {
                 .modifier(PickerModifier(backgroundColor: Color.color2))
             }
             List {
-                ForEach(vm.arrWords, id: \.ID) { item in
+                ForEach(vm.arrWords, id: \.id) { item in
                     HStack {
                         VStack {
-                            Text(item.UNITSTR)
-                            Text(item.PARTSTR)
-                            Text("\(item.SEQNUM)")
+                            Text(item.unitstr)
+                            Text(item.partstr)
+                            Text("\(item.seqnum)")
                         }
                         .font(.caption)
                         .foregroundColor(Color.color1)
                         VStack(alignment: .leading) {
-                            Text(item.WORD)
+                            Text(item.word)
                                 .font(.title)
                                 .foregroundColor(Color.color2)
-                            Text(item.NOTE)
+                            Text(item.note)
                                 .foregroundColor(Color.color3)
                         }
                         Spacer()
@@ -59,7 +59,7 @@ struct WordsTextbookView: View {
                     .contentShape(Rectangle())
                     .frame(maxWidth: .infinity)
                     .onTapGesture {
-                        AppDelegate.speak(string: item.WORD)
+                        AppDelegate.speak(string: item.word)
                     }
                     .swipeActions(allowsFullSwipe: false) {
                         Button("More") {
@@ -85,7 +85,7 @@ struct WordsTextbookView: View {
                     
                 }
             }, message: {
-                Text(selectedItem.WORDNOTE)
+                Text(selectedItem.wordnote)
             })
             .alert(Text("Word"), isPresented: $showItemMore, actions: {
                 Button("Delete", role: .destructive) {
@@ -105,23 +105,23 @@ struct WordsTextbookView: View {
                     }
                 }
                 Button("Copy Word") {
-                    iOSApi.copyText(selectedItem.WORD)
+                    iOSApi.copyText(selectedItem.word)
                 }
                 Button("Google Word") {
-                    iOSApi.googleString(selectedItem.WORD)
+                    iOSApi.googleString(selectedItem.word)
                 }
                 Button("Online Dictionary") {
-                    let itemDict = vmSettings.arrDictsReference.first { $0.DICTNAME == vmSettings.selectedDictReference.DICTNAME }!
-                    let url = itemDict.urlString(word: selectedItem.WORD, arrAutoCorrect: vmSettings.arrAutoCorrect)
-                    UIApplication.shared.open(URL(string: url)!)
+                    let itemDict = vmSettings.arrDictsReference.first { $0.dictname == vmSettings.selectedDictReference.dictname }!
+                    let url = itemDict.urlString(word: selectedItem.word, arrAutoCorrect: vmSettings.arrAutoCorrect)
+                    UIApplication.shared.open(url(string: url)!)
                 }
             }, message: {
-                Text(selectedItem.WORDNOTE)
+                Text(selectedItem.wordnote)
             })
             .navigationDestination(for: MUnitWord.self) { item in
                 let index = vm.arrWords.firstIndex(of: item)!
                 let (start, end) = getPreferredRangeFromArray(index: index, length: vm.arrWords.count, preferredLength: 50)
-                WordsDictView(vm: WordsDictViewModel(arrWords: vm.arrWords[start ..< end].map(\.WORD), selectedWordIndex: index))
+                WordsDictView(vm: WordsDictViewModel(arrWords: vm.arrWords[start ..< end].map(\.word), selectedWordIndex: index))
             }
             .sheet(isPresented: $showDetailEdit) {
                 WordsTextbookDetailView(vmEdit: WordsUnitDetailViewModel(vm: vm, item: selectedItem, phraseid: 0), showDetail: $showDetailEdit)

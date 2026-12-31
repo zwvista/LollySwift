@@ -16,7 +16,7 @@ class SinglePhraseViewModel: NSObject {
     init(phrase: String) {
         super.init()
         Task {
-            arrPhrases = await MUnitPhrase.getDataByLangPhrase(langid: vmSettings.selectedLang.ID, phrase: phrase, arrTextbooks: vmSettings.arrTextbooks)
+            arrPhrases = await MUnitPhrase.getDataByLangPhrase(langid: vmSettings.selectedLang.id, phrase: phrase, arrTextbooks: vmSettings.arrTextbooks)
         }
     }
 }

@@ -22,16 +22,16 @@ class OnlineTextbooksDetailViewController: NSViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.integerValue = item.ID
-        tfOnlineTextbook.stringValue = item.TEXTBOOKNAME
-        tfUnit.integerValue = item.UNIT
-        tfTitle.stringValue = item.TITLE
-        tfURL.stringValue = item.URL
+        tfID.integerValue = item.id
+        tfOnlineTextbook.stringValue = item.textbookname
+        tfUnit.integerValue = item.unit
+        tfTitle.stringValue = item.title
+        tfURL.stringValue = item.url
     }
 
     override func viewDidAppear() {
         super.viewDidAppear()
-        view.window?.title = item.TITLE
+        view.window?.title = item.title
     }
 
     deinit {

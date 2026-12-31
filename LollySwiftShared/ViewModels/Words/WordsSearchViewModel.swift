@@ -13,9 +13,9 @@ class WordsSearchViewModel: WordsBaseViewModel {
 
     func addNewWord() {
         let item = MUnitWord()
-        item.WORD = newWord
-        item.SEQNUM = arrWords.count + 1
-        item.NOTE = ""
+        item.word = newWord
+        item.seqnum = arrWords.count + 1
+        item.note = ""
         arrWords.append(item)
         newWord = ""
     }

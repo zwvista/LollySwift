@@ -34,7 +34,7 @@ class PhrasesUnitDetailViewController: UITableViewController {
             btnUnit.menu = UIMenu(title: "", options: .displayInline, children: vmSettings.arrUnits.map(\.label).enumerated().map { index, item in
                 UIAction(title: item, state: index == itemEdit.indexUNIT ? .on : .off) { [unowned self] _ in
                     itemEdit.indexUNIT = index
-                    itemEdit.UNITSTR = item
+                    itemEdit.unitstr = item
                     configMenuUnit()
                 }
             })
@@ -46,7 +46,7 @@ class PhrasesUnitDetailViewController: UITableViewController {
             btnPart.menu = UIMenu(title: "", options: .displayInline, children: vmSettings.arrParts.map(\.label).enumerated().map { index, item in
                 UIAction(title: item, state: index == itemEdit.indexPART ? .on : .off) { [unowned self] _ in
                     itemEdit.indexPART = index
-                    itemEdit.PARTSTR = item
+                    itemEdit.partstr = item
                     configMenuPart()
                 }
             })
@@ -54,20 +54,20 @@ class PhrasesUnitDetailViewController: UITableViewController {
         }
         configMenuPart()
 
-        tfID.text = itemEdit.ID
-        itemEdit.$UNITSTR <~> tfUnit.textProperty ~ subscriptions
-        itemEdit.$PARTSTR <~> tfPart.textProperty ~ subscriptions
-        itemEdit.$SEQNUM <~> tfSeqNum.textProperty ~ subscriptions
-        tfPhraseID.text = itemEdit.PHRASEID
-        itemEdit.$PHRASE <~> tfPhrase.textProperty ~ subscriptions
-        itemEdit.$TRANSLATION <~> tfTranslation.textProperty ~ subscriptions
+        tfID.text = itemEdit.id
+        itemEdit.$unitstr <~> tfUnit.textProperty ~ subscriptions
+        itemEdit.$partstr <~> tfPart.textProperty ~ subscriptions
+        itemEdit.$seqnum <~> tfSeqNum.textProperty ~ subscriptions
+        tfPhraseID.text = itemEdit.phraseid
+        itemEdit.$phrase <~> tfPhrase.textProperty ~ subscriptions
+        itemEdit.$translation <~> tfTranslation.textProperty ~ subscriptions
         vmEdit.$isOKEnabled ~> (btnDone, \.isEnabled) ~ subscriptions
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         // https://stackoverflow.com/questions/7525437/how-to-set-focus-to-a-textfield-in-iphone
-        (item.PHRASE.isEmpty ? tfPhrase : tfTranslation)?.becomeFirstResponder()
+        (item.phrase.isEmpty ? tfPhrase : tfTranslation)?.becomeFirstResponder()
     }
 
     deinit {

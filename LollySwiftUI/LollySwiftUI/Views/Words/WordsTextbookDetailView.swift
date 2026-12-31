@@ -14,17 +14,17 @@ struct WordsTextbookDetailView: View {
         NavigationStack {
             Form {
                 HStack {
-                    Text("ID:")
+                    Text("id:")
                     Spacer()
-                    Text(vmEdit.itemEdit.ID)
+                    Text(vmEdit.itemEdit.id)
                 }
                 HStack {
-                    Text("TEXTBOOK:")
+                    Text("textbook:")
                     Spacer()
-                    Text(vmEdit.itemEdit.TEXTBOOKNAME)
+                    Text(vmEdit.itemEdit.textbookname)
                 }
                 HStack {
-                    Text("UNIT:")
+                    Text("unit:")
                     Spacer()
                     Picker("", selection: $vmEdit.itemEdit.indexUNIT) {
                         ForEach(vmSettings.arrUnits.indices, id: \.self) {
@@ -33,7 +33,7 @@ struct WordsTextbookDetailView: View {
                     }
                 }
                 HStack {
-                    Text("PART:")
+                    Text("part:")
                     Spacer()
                     Picker("", selection: $vmEdit.itemEdit.indexPART) {
                         ForEach(vmSettings.arrParts.indices, id: \.self) {
@@ -42,34 +42,34 @@ struct WordsTextbookDetailView: View {
                     }
                 }
                 HStack {
-                    Text("SEQNUM:")
+                    Text("seqnum:")
                     Spacer()
-                    TextField("SEQNUM", text: $vmEdit.itemEdit.SEQNUM)
+                    TextField("seqnum", text: $vmEdit.itemEdit.seqnum)
                 }
                 HStack{
-                    Text("WORDID:")
+                    Text("wordid:")
                     Spacer()
-                    Text(vmEdit.itemEdit.WORDID)
+                    Text(vmEdit.itemEdit.wordid)
                 }
                 HStack {
-                    Text("WORD:")
+                    Text("word:")
                     Spacer()
-                    TextField("", text: $vmEdit.itemEdit.WORD)
+                    TextField("", text: $vmEdit.itemEdit.word)
                 }
                 HStack {
-                    Text("NOTE:")
+                    Text("note:")
                     Spacer()
-                    TextField("", text: $vmEdit.itemEdit.NOTE)
+                    TextField("", text: $vmEdit.itemEdit.note)
                 }
                 HStack{
-                    Text("FAMIID:")
+                    Text("famiid:")
                     Spacer()
-                    Text(vmEdit.itemEdit.FAMIID)
+                    Text(vmEdit.itemEdit.famiid)
                 }
                 HStack{
-                    Text("ACCURACY:")
+                    Text("accuracy:")
                     Spacer()
-                    Text(vmEdit.itemEdit.ACCURACY)
+                    Text(vmEdit.itemEdit.accuracy)
                 }
             }
             .navigationTitle("Words in Textbook (Edit)")

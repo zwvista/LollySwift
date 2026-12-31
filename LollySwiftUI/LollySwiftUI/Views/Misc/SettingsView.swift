@@ -14,42 +14,42 @@ struct SettingsView: View {
             Section(header: Text("Language:")) {
                 Picker("", selection: $vm.selectedLangIndex) {
                     ForEach(vm.arrLanguages.indices, id: \.self) {
-                        Text(vm.arrLanguages[$0].LANGNAME)
+                        Text(vm.arrLanguages[$0].langname)
                     }
                 }
             }
             Section(header: Text("Voice:")) {
                 Picker("", selection: $vm.selectediOSVoiceIndex) {
                     ForEach(vm.arriOSVoices.indices, id: \.self) {
-                        Text(vm.arriOSVoices[$0].VOICENAME)
+                        Text(vm.arriOSVoices[$0].voicename)
                     }
                 }
             }
             Section(header: Text("Dictionary(Reference):")) {
                 Picker("", selection: $vm.selectedDictReferenceIndex) {
                     ForEach(vm.arrDictsReference.indices, id: \.self) {
-                        Text(vm.arrDictsReference[$0].DICTNAME)
+                        Text(vm.arrDictsReference[$0].dictname)
                     }
                 }
             }
             Section(header: Text("Dictionary(Note):")) {
                 Picker("", selection: $vm.selectedDictNoteIndex) {
                     ForEach(vm.arrDictsNote.indices, id: \.self) {
-                        Text(vm.arrDictsNote[$0].DICTNAME)
+                        Text(vm.arrDictsNote[$0].dictname)
                     }
                 }
             }
             Section(header: Text("Dictionary(Translation):")) {
                 Picker("", selection: $vm.selectedDictTranslationIndex) {
                     ForEach(vm.arrDictsTranslation.indices, id: \.self) {
-                        Text(vm.arrDictsTranslation[$0].DICTNAME)
+                        Text(vm.arrDictsTranslation[$0].dictname)
                     }
                 }
             }
             Section(header: Text("Textbook:")) {
                 Picker("", selection: $vm.selectedTextbookIndex) {
                     ForEach(vm.arrTextbooks.indices, id: \.self) {
-                        Text(vm.arrTextbooks[$0].TEXTBOOKNAME)
+                        Text(vm.arrTextbooks[$0].textbookname)
                     }
                 }
             }

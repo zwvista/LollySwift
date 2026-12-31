@@ -22,11 +22,11 @@ class PatternsDetailViewController: UITableViewController, UITextFieldDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.text = "\(item.ID)"
-        tfPattern.text = item.PATTERN
-        tfTags.text = item.TAGS
-        tfTitle.text = item.TITLE
-        tfURL.text = item.URL
+        tfID.text = "\(item.id)"
+        tfPattern.text = item.pattern
+        tfTags.text = item.tags
+        tfTitle.text = item.title
+        tfURL.text = item.url
     }
 
     // https://stackoverflow.com/questions/21893649/how-to-make-a-uitextfield-selectable-but-not-editable

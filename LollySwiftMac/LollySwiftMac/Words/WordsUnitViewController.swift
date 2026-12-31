@@ -108,7 +108,7 @@ class WordsUnitViewController: WordsBaseViewController, NSMenuItemValidation, NS
             }
         }
         tableView.endUpdates()
-        let col = tableView.tableColumns.firstIndex { $0.identifier.rawValue == "SEQNUM" }!
+        let col = tableView.tableColumns.firstIndex { $0.identifier.rawValue == "seqnum" }!
         Task {
             await vm.reindex {
                 tableView.reloadData(forRowIndexes: [$0], columnIndexes: [col])
@@ -121,7 +121,7 @@ class WordsUnitViewController: WordsBaseViewController, NSMenuItemValidation, NS
     override func addNewWord() {
         guard !vm.newWord.isEmpty else {return}
         let item = vm.newUnitWord()
-        item.WORD = vmSettings.autoCorrectInput(text: vm.newWord)
+        item.word = vmSettings.autoCorrectInput(text: vm.newWord)
         tfNewWord.stringValue = ""
         vm.newWord = ""
         Task {
@@ -188,14 +188,14 @@ class WordsUnitViewController: WordsBaseViewController, NSMenuItemValidation, NS
         let batchVC = storyboard!.instantiateController(withIdentifier: "WordsUnitBatchEditViewController") as! WordsUnitBatchEditViewController
         let i = tvWords.selectedRow
         let item = i == -1 ? nil : arrWords[i]
-        batchVC.vmEdit = WordsUnitBatchEditViewModel(vm: vm, unit: item?.UNIT ?? vmSettings.USUNITTO, part: item?.PART ?? vmSettings.USPARTTO)
+        batchVC.vmEdit = WordsUnitBatchEditViewModel(vm: vm, unit: item?.unit ?? vmSettings.usunitto, part: item?.part ?? vmSettings.uspartto)
         batchVC.complete = { [unowned self] in doRefresh() }
         presentAsModalWindow(batchVC)
     }
 
     @IBAction func getNote(_ sender: AnyObject) {
         Task {
-            let col = tvWords.tableColumns.firstIndex { $0.title == "NOTE" }!
+            let col = tvWords.tableColumns.firstIndex { $0.title == "note" }!
             await vm.getNote(index: tvWords.selectedRow)
             tvWords.reloadData(forRowIndexes: [tvWords.selectedRow], columnIndexes: [col])
         }
@@ -212,7 +212,7 @@ class WordsUnitViewController: WordsBaseViewController, NSMenuItemValidation, NS
 
     @IBAction func clearNote(_ sender: AnyObject) {
         Task {
-            let col = tvWords.tableColumns.firstIndex { $0.title == "NOTE" }!
+            let col = tvWords.tableColumns.firstIndex { $0.title == "note" }!
             await vm.clearNote(index: tvWords.selectedRow)
             tvWords.reloadData(forRowIndexes: [tvWords.selectedRow], columnIndexes: [col])
         }
@@ -244,14 +244,14 @@ class WordsUnitViewController: WordsBaseViewController, NSMenuItemValidation, NS
     @IBAction func toggleToType(_ sender: AnyObject) {
         Task {
             let row = tvWords.selectedRow
-            let part = row == -1 ? vmSettings.arrParts[0].value : arrWords[row].PART
+            let part = row == -1 ? vmSettings.arrParts[0].value : arrWords[row].part
             await vmSettings.toggleToType(part: part)
             await vm.reload()
         }
     }
 
     override func updateStatusText() {
-        tfStatusText.stringValue = "\(tvWords.numberOfRows) Words in \(vmSettings.UNITPARTINFO)"
+        tfStatusText.stringValue = "\(tvWords.numberOfRows) Words in \(vmSettings.unitpartinfo)"
     }
 
     @IBAction func associateNewPhrase(_ sender: AnyObject) {

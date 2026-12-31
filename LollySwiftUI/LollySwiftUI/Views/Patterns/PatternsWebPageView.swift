@@ -15,7 +15,7 @@ struct PatternsWebPageView: View {
             Spacer()
             Picker("", selection: $vm.selectedPatternIndex) {
                 ForEach(vm.arrPatterns.indices, id: \.self) {
-                    Text(vm.arrPatterns[$0].PATTERN)
+                    Text(vm.arrPatterns[$0].pattern)
                 }
             }
             .modifier(PickerModifier(backgroundColor: Color.color3))
@@ -44,8 +44,8 @@ struct PatternsWebPageView: View {
     }
 
     private func selectedPatternChanged() {
-        AppDelegate.speak(string: vm.selectedPattern.TITLE)
-        webViewStore.webView.load(URLRequest(url: URL(string: vm.selectedPattern.URL)!))
+        AppDelegate.speak(string: vm.selectedPattern.title)
+        webViewStore.webView.load(URLRequest(url: url(string: vm.selectedPattern.url)!))
     }
 
     private func swipe(_ delta: Int) {

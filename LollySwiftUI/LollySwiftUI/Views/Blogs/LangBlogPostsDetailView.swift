@@ -14,14 +14,14 @@ struct LangBlogPostsDetailView: View {
         NavigationStack {
             Form {
                 HStack {
-                    Text("ID:")
+                    Text("id:")
                     Spacer()
-                    Text("\(item.ID)")
+                    Text("\(item.id)")
                 }
                 HStack {
-                    Text("TITLE:")
+                    Text("title:")
                     Spacer()
-                    TextField("TITLE", text: $item.TITLE)
+                    TextField("title", text: $item.title)
                 }
             }
             .navigationTitle("Language Blog Groups(Detail)")

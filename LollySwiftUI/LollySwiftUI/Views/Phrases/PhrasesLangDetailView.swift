@@ -14,19 +14,19 @@ struct PhrasesLangDetailView: View {
         NavigationStack {
             Form {
                 HStack {
-                    Text("ID:")
+                    Text("id:")
                     Spacer()
-                    Text(vmEdit.itemEdit.ID)
+                    Text(vmEdit.itemEdit.id)
                 }
                 HStack {
-                    Text("PHRASE:")
+                    Text("phrase:")
                     Spacer()
-                    TextField("", text: $vmEdit.itemEdit.PHRASE)
+                    TextField("", text: $vmEdit.itemEdit.phrase)
                 }
                 HStack {
-                    Text("TRANSLATION:")
+                    Text("translation:")
                     Spacer()
-                    TextField("", text: $vmEdit.itemEdit.TRANSLATION)
+                    TextField("", text: $vmEdit.itemEdit.translation)
                 }
             }
             .navigationTitle("Phrases in Language (Edit)")

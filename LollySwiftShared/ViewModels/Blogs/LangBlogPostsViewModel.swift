@@ -22,10 +22,10 @@ class LangBlogPostsViewModel: LangBlogViewModel {
     }
 
     func reloadPosts() async {
-        arrPostsAll = await MLangBlogPost.getDataByLang(vmSettings.selectedLang.ID)
+        arrPostsAll = await MLangBlogPost.getDataByLang(vmSettings.selectedLang.id)
     }
 
     func reloadGroups() async {
-        arrGroupsAll = await MLangBlogGroup.getDataByLangPost(langid: vmSettings.selectedLang.ID, postid: selectedPost?.ID ?? 0)
+        arrGroupsAll = await MLangBlogGroup.getDataByLangPost(langid: vmSettings.selectedLang.id, postid: selectedPost?.id ?? 0)
     }
 }

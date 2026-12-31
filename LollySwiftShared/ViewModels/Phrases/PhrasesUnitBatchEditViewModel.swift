@@ -14,10 +14,10 @@ class PhrasesUnitBatchEditViewModel: NSObject, ObservableObject {
     @Published var isOKEnabled = false
 
     @Published var indexUNIT = 0
-    var UNIT: Int { vmSettings.arrUnits[indexUNIT].value }
+    var unit: Int { vmSettings.arrUnits[indexUNIT].value }
     @Published var indexPART = 0
-    var PART: Int { vmSettings.arrParts[indexPART].value }
-    @Published var SEQNUM = ""
+    var part: Int { vmSettings.arrParts[indexPART].value }
+    @Published var seqnum = ""
     @Published var unitChecked = false
     @Published var partChecked = false
     @Published var seqnumChecked = false
@@ -33,9 +33,9 @@ class PhrasesUnitBatchEditViewModel: NSObject, ObservableObject {
             guard isChecked else {continue}
             let item = vm.arrPhrasesAll[i]
             if unitChecked || partChecked || seqnumChecked {
-                if unitChecked { item.UNIT = UNIT }
-                if partChecked { item.PART = PART }
-                if seqnumChecked { item.SEQNUM += Int(SEQNUM)! }
+                if unitChecked { item.unit = unit }
+                if partChecked { item.part = part }
+                if seqnumChecked { item.seqnum += Int(seqnum)! }
                 await vm.update(item: item)
             }
         }

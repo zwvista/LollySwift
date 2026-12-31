@@ -23,16 +23,16 @@ class PatternsDetailViewController: NSViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.integerValue = item.ID
-        tfPattern.stringValue = item.PATTERN
-        tfTags.stringValue = item.TAGS
-        tfTitle.stringValue = item.TITLE
-        tfURL.stringValue = item.URL
+        tfID.integerValue = item.id
+        tfPattern.stringValue = item.pattern
+        tfTags.stringValue = item.tags
+        tfTitle.stringValue = item.title
+        tfURL.stringValue = item.url
     }
 
     override func viewDidAppear() {
         super.viewDidAppear()
-        view.window?.title = item.PATTERN
+        view.window?.title = item.pattern
     }
 
     deinit {

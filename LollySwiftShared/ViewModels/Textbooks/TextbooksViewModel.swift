@@ -24,11 +24,11 @@ class TextbooksViewModel: NSObject, ObservableObject {
 
     func newTextbook() -> MTextbook {
         MTextbook().then {
-            $0.LANGID = vmSettings.selectedLang.ID
+            $0.langid = vmSettings.selectedLang.id
         }
     }
 
     func reload() async {
-        arrTextbooks = await MTextbook.getDataByLang(vmSettings.selectedLang.ID, arrUserSettings: vmSettings.arrUserSettings)
+        arrTextbooks = await MTextbook.getDataByLang(vmSettings.selectedLang.id, arrUserSettings: vmSettings.arrUserSettings)
     }
 }

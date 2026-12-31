@@ -37,7 +37,7 @@ class WordsUnitBatchEditViewController: NSViewController, NSTableViewDataSource,
         acParts.content = vmSettings.arrParts
         vmEdit.$indexUNIT <~> pubUnit.selectedItemIndexProperty ~ subscriptions
         vmEdit.$indexPART <~> pubPart.selectedItemIndexProperty ~ subscriptions
-        vmEdit.$SEQNUM <~> tfSeqNum.textProperty ~ subscriptions
+        vmEdit.$seqnum <~> tfSeqNum.textProperty ~ subscriptions
         vmEdit.$unitChecked <~> chkUnit.isOnProperty ~ subscriptions
         vmEdit.$partChecked <~> chkPart.isOnProperty ~ subscriptions
         vmEdit.$seqnumChecked <~> chkSeqNum.isOnProperty ~ subscriptions

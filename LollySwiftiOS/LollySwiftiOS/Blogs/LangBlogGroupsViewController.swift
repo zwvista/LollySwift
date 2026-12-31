@@ -50,7 +50,7 @@ class LangBlogGroupsViewController: UIViewController, UITableViewDelegate, UITab
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "LangBlogGroupsCell", for: indexPath) as! LangBlogGroupsCell
         let item = arrGroups[indexPath.row]
-        cell.lblTitle.text = item.GROUPNAME
+        cell.lblTitle.text = item.groupname
         cell.cardView.createCardEffect()
         return cell
     }
@@ -60,7 +60,7 @@ class LangBlogGroupsViewController: UIViewController, UITableViewDelegate, UITab
         if tableView.isEditing {
             performSegue(withIdentifier: "edit", sender: item)
         } else {
-            AppDelegate.speak(string: item.GROUPNAME)
+            AppDelegate.speak(string: item.groupname)
         }
     }
 
@@ -73,7 +73,7 @@ class LangBlogGroupsViewController: UIViewController, UITableViewDelegate, UITab
         let editAction = UIContextualAction(style: .normal, title: "Edit") { _,_,_ in edit() }
         editAction.backgroundColor = .blue
         let moreAction = UIContextualAction(style: .normal, title: "More") { [unowned self] _,_,_ in
-            let alertController = UIAlertController(title: "Language Blog Groups", message: item.GROUPNAME, preferredStyle: .alert)
+            let alertController = UIAlertController(title: "Language Blog Groups", message: item.groupname, preferredStyle: .alert)
             let editAction2 = UIAlertAction(title: "Edit", style: .default) { _ in edit() }
             alertController.addAction(editAction2)
             let postsAction = UIAlertAction(title: "Posts", style: .default) { [unowned self] _ in

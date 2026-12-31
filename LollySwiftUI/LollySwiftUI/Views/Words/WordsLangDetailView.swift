@@ -14,29 +14,29 @@ struct WordsLangDetailView: View {
         NavigationStack {
             Form {
                 HStack {
-                    Text("ID:")
+                    Text("id:")
                     Spacer()
-                    Text(vmEdit.itemEdit.ID)
+                    Text(vmEdit.itemEdit.id)
                 }
                 HStack {
-                    Text("WORD:")
+                    Text("word:")
                     Spacer()
-                    TextField("", text: $vmEdit.itemEdit.WORD)
+                    TextField("", text: $vmEdit.itemEdit.word)
                 }
                 HStack {
-                    Text("NOTE:")
+                    Text("note:")
                     Spacer()
-                    TextField("", text: $vmEdit.itemEdit.NOTE)
+                    TextField("", text: $vmEdit.itemEdit.note)
                 }
                 HStack{
-                    Text("FAMIID:")
+                    Text("famiid:")
                     Spacer()
-                    Text(vmEdit.itemEdit.FAMIID)
+                    Text(vmEdit.itemEdit.famiid)
                 }
                 HStack{
-                    Text("ACCURACY:")
+                    Text("accuracy:")
                     Spacer()
-                    Text(vmEdit.itemEdit.ACCURACY)
+                    Text(vmEdit.itemEdit.accuracy)
                 }
             }
             .navigationTitle("Words in Language (Edit)")

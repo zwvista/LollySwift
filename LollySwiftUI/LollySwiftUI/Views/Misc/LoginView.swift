@@ -16,8 +16,8 @@ struct LoginView: View {
                 .font(.largeTitle)
             Form {
                 Section {
-                    TextField("USERNAME", text: $vm.username)
-                    SecureField("PASSWORD", text: $vm.password)
+                    TextField("username", text: $vm.username)
+                    SecureField("password", text: $vm.password)
                     Button(action: {
                         Task {
                             globalUser.userid = await vm.login(username: vm.username, password: vm.password)

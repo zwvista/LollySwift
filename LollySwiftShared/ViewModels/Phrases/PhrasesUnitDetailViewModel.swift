@@ -23,18 +23,18 @@ class PhrasesUnitDetailViewModel: NSObject, ObservableObject {
         self.item = item
         self.wordid = wordid
         itemEdit = MUnitPhraseEdit(x: item)
-        isAdd = item.ID == 0
-        vmSingle = SinglePhraseViewModel(phrase: isAdd ? "" : item.PHRASE)
+        isAdd = item.id == 0
+        vmSingle = SinglePhraseViewModel(phrase: isAdd ? "" : item.phrase)
         super.init()
-        itemEdit.$PHRASE.map { !$0.isEmpty }.eraseToAnyPublisher() ~> $isOKEnabled
+        itemEdit.$phrase.map { !$0.isEmpty }.eraseToAnyPublisher() ~> $isOKEnabled
     }
 
     func onOK() async {
         itemEdit.save(to: item)
-        item.PHRASE = vmSettings.autoCorrectInput(text: item.PHRASE)
+        item.phrase = vmSettings.autoCorrectInput(text: item.phrase)
         !isAdd ? await vm.update(item: item) : await vm.create(item: item)
         if wordid != 0 {
-            await MWordPhrase.associate(wordid: wordid, phraseid: item.PHRASEID)
+            await MWordPhrase.associate(wordid: wordid, phraseid: item.phraseid)
         }
     }
 }

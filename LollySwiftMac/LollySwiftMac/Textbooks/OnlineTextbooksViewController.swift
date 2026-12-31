@@ -62,7 +62,7 @@ class OnlineTextbooksViewController: NSViewController, LollyProtocol, NSTableVie
     func tableViewSelectionDidChange(_ notification: Notification) {
         let row = tableView.selectedRow
         vm.selectedOnlineTextbookItem = row == -1 ? nil : arrOnlineTextbooks[row]
-        wvWebPage.load(URLRequest(url: URL(string: vm.selectedOnlineTextbookItem?.URL ?? "")!))
+        wvWebPage.load(URLRequest(url: URL(string: vm.selectedOnlineTextbookItem?.url ?? "")!))
     }
 
     // https://stackoverflow.com/questions/9368654/cannot-seem-to-setenabledno-on-nsmenuitem

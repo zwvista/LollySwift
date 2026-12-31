@@ -16,25 +16,25 @@ class MLangBlogGPs: HasRecords, @unchecked Sendable {
 
 @objcMembers
 class MLangBlogGP: NSObject, Codable, @unchecked Sendable {
-    dynamic var ID = 0
-    dynamic var LANGID = 0
-    dynamic var GROUPID = 0
-    dynamic var POSTID = 0
-    dynamic var GROUPNAME = ""
-    dynamic var TITLE = ""
-    dynamic var URL = ""
+    dynamic var id = 0
+    dynamic var langid = 0
+    dynamic var groupid = 0
+    dynamic var postid = 0
+    dynamic var groupname = ""
+    dynamic var title = ""
+    dynamic var url = ""
 
     static func create(item: MLangBlogGP) async -> Int {
-        // SQL: INSERT INTO LANGBLOGGP (GROUPID, POSTID) VALUES (?,?)
-        let url = "\(CommonApi.urlAPI)LANGBLOGGP"
+        // SQL: INSERT INTO langbloggp (groupid, postid) VALUES (?,?)
+        let url = "\(CommonApi.urlAPI)langbloggp"
         let id = Int(await RestApi.create(url: url, body: item.toParameters(isSP: false)))!
         print(id)
         return id
     }
 
     static func delete(_ id: Int) async {
-        // SQL: DELETE LANGBLOGGP WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGBLOGGP/\(id)"
+        // SQL: DELETE langbloggp WHERE id=?
+        let url = "\(CommonApi.urlAPI)langbloggp/\(id)"
         print(await RestApi.delete(url: url))
     }
 }

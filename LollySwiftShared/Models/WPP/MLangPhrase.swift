@@ -16,71 +16,71 @@ class MLangPhrases: HasRecords, @unchecked Sendable {
 
 @objcMembers
 class MLangPhrase: NSObject, Codable, MPhraseProtocol, @unchecked Sendable {
-    dynamic var ID = 0
-    dynamic var PHRASEID: Int { ID }
-    dynamic var LANGID = 0
-    dynamic var PHRASE = ""
-    dynamic var TRANSLATION = ""
+    dynamic var id = 0
+    dynamic var phraseid: Int { id }
+    dynamic var langid = 0
+    dynamic var phrase = ""
+    dynamic var translation = ""
 
     override init() {
     }
 
     init(unititem: MUnitPhrase) {
-        ID = unititem.PHRASEID
-        LANGID = unititem.LANGID
-        PHRASE = unititem.PHRASE
-        TRANSLATION = unititem.TRANSLATION
+        id = unititem.phraseid
+        langid = unititem.langid
+        phrase = unititem.phrase
+        translation = unititem.translation
         super.init()
     }
 
     static func getDataByLang(_ langid: Int) async -> [MLangPhrase] {
-        // SQL: SELECT * FROM LANGPHRASES WHERE LANGID=?
-        let url = "\(CommonApi.urlAPI)LANGPHRASES?filter=LANGID,eq,\(langid)&order=PHRASE"
+        // SQL: SELECT * FROM langphrases WHERE langid=?
+        let url = "\(CommonApi.urlAPI)langphrases?filter=langid,eq,\(langid)&order=phrase"
         return await RestApi.getRecords(MLangPhrases.self, url: url)
     }
 
     static func update(_ id: Int, translation: String) async {
-        // SQL: UPDATE LANGPHRASES SET TRANSLATION=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGPHRASES/\(id)"
-        let body = ["TRANSLATION": translation]
+        // SQL: UPDATE langphrases SET translation=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)langphrases/\(id)"
+        let body = ["translation": translation]
         print(await RestApi.update(url: url, body: body))
     }
 
     static func update(item: MLangPhrase) async {
-        // SQL: UPDATE LANGPHRASES SET PHRASE=?, TRANSLATION=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGPHRASES/\(item.ID)"
+        // SQL: UPDATE langphrases SET phrase=?, translation=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)langphrases/\(item.id)"
         print(await RestApi.update(url: url, body: item.toParameters(isSP: false)))
     }
 
     static func create(item: MLangPhrase) async -> Int {
-        // SQL: INSERT INTO LANGPHRASES (LANGID, PHRASE, TRANSLATION) VALUES (?,?,?)
-        let url = "\(CommonApi.urlAPI)LANGPHRASES"
+        // SQL: INSERT INTO langphrases (langid, phrase, translation) VALUES (?,?,?)
+        let url = "\(CommonApi.urlAPI)langphrases"
         let id = Int(await RestApi.create(url: url, body: item.toParameters(isSP: false)))!
         print(id)
         return id
     }
 
     static func delete(item: MLangPhrase) async {
-        // SQL: CALL LANGPHRASES_DELETE
-        let url = "\(CommonApi.urlSP)LANGPHRASES_DELETE"
+        // SQL: CALL langphrases_delete
+        let url = "\(CommonApi.urlSP)langphrases_delete"
         let parameters = item.toParameters(isSP: true)
         print(await RestApi.callSP(url: url, parameters: parameters))
     }
 }
 
 class MLangPhraseEdit: ObservableObject {
-    let ID: String
-    @Published var PHRASE: String
-    @Published var TRANSLATION: String
+    let id: String
+    @Published var phrase: String
+    @Published var translation: String
 
     init(x: MLangPhrase) {
-        ID = "\(x.ID)"
-        PHRASE = x.PHRASE
-        TRANSLATION = x.TRANSLATION
+        id = "\(x.id)"
+        phrase = x.phrase
+        translation = x.translation
     }
 
     func save(to x: MLangPhrase) {
-        x.PHRASE = PHRASE
-        x.TRANSLATION = TRANSLATION
+        x.phrase = phrase
+        x.translation = translation
     }
 }

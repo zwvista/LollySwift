@@ -120,7 +120,7 @@ class LangBlogPostsViewController: NSViewController, NSTableViewDataSource, NSTa
     @IBAction func editPostContent(_ sender: Any) {
         guard let itemPost = vm.selectedPost else {return}
         Task {
-            let item = await MLangBlogPostContent.getDataById(itemPost.ID)
+            let item = await MLangBlogPostContent.getDataById(itemPost.id)
             (NSApplication.shared.delegate as! AppDelegate).editPost(item: item)
         }
     }

@@ -18,10 +18,10 @@ struct LangBlogPostsListView: View {
         VStack {
             SearchBar(text: $vm.postFilter, placeholder: "Filter") { _ in }
             List {
-                ForEach(vm.arrPosts, id: \.ID) { item in
+                ForEach(vm.arrPosts, id: \.id) { item in
                     HStack {
                         VStack(alignment: .leading) {
-                            Text(item.TITLE)
+                            Text(item.title)
                                 .font(.title)
                                 .foregroundColor(Color.color2)
                         }
@@ -36,7 +36,7 @@ struct LangBlogPostsListView: View {
                     .contentShape(Rectangle())
                     .frame(maxWidth: .infinity)
                     .onTapGesture {
-                        AppDelegate.speak(string: item.TITLE)
+                        AppDelegate.speak(string: item.title)
                     }
                     .swipeActions(allowsFullSwipe: false) {
                         Button("More") {
@@ -58,7 +58,7 @@ struct LangBlogPostsListView: View {
                 showContent()
             }
         }, message: {
-            Text(selectedItem.TITLE)
+            Text(selectedItem.title)
         })
         .navigationDestination(for: MLangBlogPost.self) { item in
             let index = vm.arrPosts.firstIndex(of: item)!

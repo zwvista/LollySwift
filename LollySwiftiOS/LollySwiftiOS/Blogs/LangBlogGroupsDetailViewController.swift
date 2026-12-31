@@ -17,8 +17,8 @@ class LangBlogGroupsDetailViewController: UITableViewController, UITextFieldDele
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.text = "\(item.ID)"
-        tfGroupName.text = item.GROUPNAME
+        tfID.text = "\(item.id)"
+        tfGroupName.text = item.groupname
     }
 
     // https://stackoverflow.com/questions/21893649/how-to-make-a-uitextfield-selectable-but-not-editable

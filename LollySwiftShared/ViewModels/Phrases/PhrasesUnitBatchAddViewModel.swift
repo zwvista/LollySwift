@@ -23,14 +23,14 @@ class PhrasesUnitBatchAddViewModel: NSObject, ObservableObject {
 
     func onOK() async {
         itemEdit.save(to: item)
-        let phrases = itemEdit.PHRASES.split(separator: "\n").map { String($0) }
+        let phrases = itemEdit.phrases.split(separator: "\n").map { String($0) }
         for i in stride(from: 0, to: phrases.count, by: 2) {
             let item2 = MUnitPhrase()
             copyProperties(from: item, to: item2)
-            item2.PHRASE = vmSettings.autoCorrectInput(text: phrases[i])
-            item2.TRANSLATION = phrases[i + 1]
+            item2.phrase = vmSettings.autoCorrectInput(text: phrases[i])
+            item2.translation = phrases[i + 1]
             await vm.create(item: item2)
-            item.SEQNUM += 1
+            item.seqnum += 1
         }
     }
 }

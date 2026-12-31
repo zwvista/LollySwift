@@ -21,13 +21,13 @@ class WordsLangViewModel: WordsBaseViewModel {
         $arrWordsAll.didSet.combineLatest($textFilter.didSet, $scopeFilter.didSet).sink { [unowned self] _ in
             arrWords = arrWordsAll
             if !textFilter.isEmpty {
-                arrWords = arrWords.filter { (scopeFilter == "Word" ? $0.WORD : $0.NOTE).lowercased().contains(textFilter.lowercased()) }
+                arrWords = arrWords.filter { (scopeFilter == "Word" ? $0.word : $0.note).lowercased().contains(textFilter.lowercased()) }
             }
         } ~ subscriptions
     }
 
     func reload() async {
-        arrWordsAll = await MLangWord.getDataByLang(vmSettings.selectedTextbook.LANGID)
+        arrWordsAll = await MLangWord.getDataByLang(vmSettings.selectedTextbook.langid)
     }
 
     static func update(item: MLangWord) async {
@@ -35,7 +35,7 @@ class WordsLangViewModel: WordsBaseViewModel {
     }
 
     static func create(item: MLangWord) async {
-        item.ID = await MLangWord.create(item: item)
+        item.id = await MLangWord.create(item: item)
     }
 
     static func delete(item: MLangWord) async {
@@ -44,21 +44,21 @@ class WordsLangViewModel: WordsBaseViewModel {
 
     func newLangWord() -> MLangWord {
         MLangWord().then {
-            $0.LANGID = vmSettings.selectedLang.ID
+            $0.langid = vmSettings.selectedLang.id
         }
     }
 
     func getNote(index: Int) async {
         let item = arrWordsAll[index]
-        let note = await vmSettings.getNote(word: item.WORD)
-        item.NOTE = note
-        await MLangWord.update(item.ID, note: note)
+        let note = await vmSettings.getNote(word: item.word)
+        item.note = note
+        await MLangWord.update(item.id, note: note)
     }
 
     func clearNote(index: Int) async {
         let item = arrWordsAll[index]
-        item.NOTE = SettingsViewModel.zeroNote
-        await WordsUnitViewModel.update(item.ID, note: item.NOTE)
+        item.note = SettingsViewModel.zeroNote
+        await WordsUnitViewModel.update(item.id, note: item.note)
     }
 
     func getWords(phraseid: Int) async {
