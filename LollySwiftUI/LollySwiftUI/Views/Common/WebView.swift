@@ -86,7 +86,7 @@ class WebViewStore: ObservableObject {
 struct WebView: View, UIViewRepresentable {
   /// The WKWebView to display
   let webView: WKWebView
-    let onNavigationFinished: () -> Void
+    let onNavigationFinished: @MainActor () -> Void
 
   typealias UIViewType = UIViewContainerView<WKWebView>
 
@@ -105,7 +105,9 @@ struct WebView: View, UIViewRepresentable {
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             print("load finished")
-            onNavigationFinished()
+            Task { @MainActor in
+                onNavigationFinished()
+            }
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {

@@ -27,19 +27,6 @@ class MUnitPhrase: NSObject, Codable, MPhraseProtocol, @unchecked Sendable {
     dynamic var phrase = ""
     dynamic var translation = ""
 
-    enum CodingKeys : String, CodingKey {
-        case id
-        case langid
-        case textbookid
-        case textbookname
-        case unit
-        case part
-        case seqnum
-        case phraseid
-        case phrase
-        case translation
-    }
-
     unowned var textbook: MTextbook!
     var unitstr: String { textbook.unitstr(unit) }
     var partstr: String { textbook.partstr(part) }
