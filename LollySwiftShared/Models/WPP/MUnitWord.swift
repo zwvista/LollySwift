@@ -26,22 +26,6 @@ class MUnitWord: NSObject, Codable, MWordProtocol {
     dynamic var correct = 0
     dynamic var total = 0
 
-    enum CodingKeys : String, CodingKey {
-        case id
-        case langid
-        case textbookid
-        case textbookname
-        case unit
-        case part
-        case seqnum
-        case wordid
-        case word
-        case note
-        case famiid
-        case correct
-        case total
-    }
-
     unowned var textbook: MTextbook!
     var unitstr: String { textbook.unitstr(unit) }
     var partstr: String { textbook.partstr(part) }
