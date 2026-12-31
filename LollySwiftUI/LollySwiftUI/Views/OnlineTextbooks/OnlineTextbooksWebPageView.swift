@@ -45,7 +45,7 @@ struct OnlineTextbooksWebPageView: View {
 
     private func selectedOnlineTextbookChanged() {
         AppDelegate.speak(string: vm.selectedOnlineTextbook.title)
-        webViewStore.webView.load(URLRequest(url: url(string: vm.selectedOnlineTextbook.url)!))
+        webViewStore.webView.load(URLRequest(url: URL(string: vm.selectedOnlineTextbook.url)!))
     }
 
     private func swipe(_ delta: Int) {

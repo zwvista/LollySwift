@@ -239,7 +239,7 @@ class SettingsViewModel: NSObject, ObservableObject {
             selectedDictTranslationIndex = arrDictsTranslation.firstIndex { $0.dictid == usdicttranslation } ?? 0
             selectedTextbookIndex = arrTextbooks.firstIndex { $0.id == ustextbook } ?? 0
             arrTextbookFilters.append(contentsOf: arrTextbooks.map { MSelectItem(value: $0.id, label: $0.textbookname) })
-            arrOnlineTextbookFilters.append(contentsOf: arrTextbooks.filter { $0.online }.map { MSelectItem(value: $0.id, label: $0.textbookname) })
+            arrOnlineTextbookFilters.append(contentsOf: arrTextbooks.filter { $0.isonline }.map { MSelectItem(value: $0.id, label: $0.textbookname) })
             if dirty {
                 await MUserSetting.update(info: info_uslang, intValue: uslang)
             }

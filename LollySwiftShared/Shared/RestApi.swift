@@ -46,7 +46,8 @@ protocol HasRecords: Decodable, Sendable {
 class RestApi {
 
     static func getObject<T: Decodable & Sendable>(url: String) async -> T {
-        try! await AF.request(url).serializingDecodable(T.self).value
+        print("[RestApi]GET:\(url)")
+        return try! await AF.request(url).serializingDecodable(T.self).value
     }
     static func getRecords<T: HasRecords>(_ t: T.Type, url: String) async -> [T.RecordType] {
         let o: T = await getObject(url: url)

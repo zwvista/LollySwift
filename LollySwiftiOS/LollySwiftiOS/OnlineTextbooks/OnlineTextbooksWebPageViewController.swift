@@ -48,7 +48,7 @@ class OnlineTextbooksWebPageViewController: UIViewController, WKUIDelegate, WKNa
             btnOnlineTextbook.showsMenuAsPrimaryAction = true
             AppDelegate.speak(string: vm.selectedOnlineTextbook.title)
             btnOnlineTextbook.setTitle(vm.selectedOnlineTextbook.title, for: .normal)
-            wvWebPage.load(URLRequest(url: url(string: vm.selectedOnlineTextbook.url)!))
+            wvWebPage.load(URLRequest(url: URL(string: vm.selectedOnlineTextbook.url)!))
         } ~ subscriptions
     }
 

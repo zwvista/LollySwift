@@ -92,7 +92,7 @@ struct WordsLangView: View {
                 Button("Online Dictionary") {
                     let itemDict = vmSettings.arrDictsReference.first { $0.dictname == vmSettings.selectedDictReference.dictname }!
                     let url = itemDict.urlString(word: selectedItem.word, arrAutoCorrect: vmSettings.arrAutoCorrect)
-                    UIApplication.shared.open(url(string: url)!)
+                    UIApplication.shared.open(URL(string: url)!)
                 }
             }, message: {
                 Text(selectedItem.wordnote)

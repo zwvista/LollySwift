@@ -48,7 +48,7 @@ class PatternsWebPageViewController: UIViewController, WKUIDelegate, WKNavigatio
             btnPattern.showsMenuAsPrimaryAction = true
             AppDelegate.speak(string: vm.selectedPattern.pattern)
             btnPattern.setTitle(vm.selectedPattern.pattern, for: .normal)
-            wvWebPage.load(URLRequest(url: url(string: vm.selectedPattern.url)!))
+            wvWebPage.load(URLRequest(url: URL(string: vm.selectedPattern.url)!))
         } ~ subscriptions
     }
 

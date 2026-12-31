@@ -45,7 +45,7 @@ struct PatternsWebPageView: View {
 
     private func selectedPatternChanged() {
         AppDelegate.speak(string: vm.selectedPattern.title)
-        webViewStore.webView.load(URLRequest(url: url(string: vm.selectedPattern.url)!))
+        webViewStore.webView.load(URLRequest(url: URL(string: vm.selectedPattern.url)!))
     }
 
     private func swipe(_ delta: Int) {

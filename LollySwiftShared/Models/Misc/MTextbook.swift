@@ -21,7 +21,7 @@ class MTextbook: NSObject, Codable, @unchecked Sendable {
     dynamic var textbookname = ""
     dynamic var units = ""
     dynamic var parts = ""
-    dynamic var online = false
+    dynamic var isonline = false
 
     enum CodingKeys : String, CodingKey {
         case id
@@ -29,7 +29,7 @@ class MTextbook: NSObject, Codable, @unchecked Sendable {
         case textbookname = "name"
         case units
         case parts
-        case online
+        case isonline
     }
 
     var arrUnits = [MSelectItem]()
