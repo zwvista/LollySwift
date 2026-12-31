@@ -25,12 +25,12 @@ class DictsViewModel: NSObject {
 
     func newDict() -> MDictionary {
         let item = MDictionary()
-        item.LANGIDFROM = vmSettings.selectedLang.ID
+        item.langidfrom = vmSettings.selectedLang.id
         return item
     }
 
     func reload() -> Single<()> {
-        MDictionary.getDictsByLang(vmSettings.selectedLang.ID).map { [unowned self] in
+        MDictionary.getDictsByLang(vmSettings.selectedLang.id).map { [unowned self] in
             arrDicts = $0
         }
     }

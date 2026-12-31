@@ -73,7 +73,7 @@ class PhrasesTextbookViewController: PhrasesBaseViewController {
         let i = indexPath.row
         let item = vm.arrPhrasesAll[i]
         func delete() {
-            yesNoAction(title: "delete", message: "Do you really want to delete the phrase \"\(item.PHRASE)\"?", yesHandler: { [unowned self] (action) in
+            yesNoAction(title: "delete", message: "Do you really want to delete the phrase \"\(item.phrase)\"?", yesHandler: { [unowned self] (action) in
                 PhrasesUnitViewModel.delete(item: item).subscribe() ~ rx.disposeBag
                 vm.arrPhrasesAll.remove(at: i)
                 tableView.deleteRows(at: [indexPath], with: .fade)
@@ -88,14 +88,14 @@ class PhrasesTextbookViewController: PhrasesBaseViewController {
         let editAction = UIContextualAction(style: .normal, title: "Edit") { _,_,_ in edit() }
         editAction.backgroundColor = .blue
         let moreAction = UIContextualAction(style: .normal, title: "More") { [unowned self] _,_,_ in
-            let alertController = UIAlertController(title: "Phrase", message: item.PHRASE, preferredStyle: .alert)
+            let alertController = UIAlertController(title: "Phrase", message: item.phrase, preferredStyle: .alert)
             let deleteAction2 = UIAlertAction(title: "Delete", style: .destructive) { _ in delete() }
             alertController.addAction(deleteAction2)
             let editAction2 = UIAlertAction(title: "Edit", style: .default) { _ in edit() }
             alertController.addAction(editAction2)
-            let copyPhraseAction = UIAlertAction(title: "Copy Phrase", style: .default) { _ in iOSApi.copyText(item.PHRASE) }
+            let copyPhraseAction = UIAlertAction(title: "Copy Phrase", style: .default) { _ in iOSApi.copyText(item.phrase) }
             alertController.addAction(copyPhraseAction)
-            let googlePhraseAction = UIAlertAction(title: "Google Phrase", style: .default) { _ in iOSApi.googleString(item.PHRASE) }
+            let googlePhraseAction = UIAlertAction(title: "Google Phrase", style: .default) { _ in iOSApi.googleString(item.phrase) }
             alertController.addAction(googlePhraseAction)
             let cancelAction = UIAlertAction(title: "Cancel", style: .cancel) { _ in }
             alertController.addAction(cancelAction)

@@ -24,9 +24,9 @@ class LangBlogPostsDetailViewModel: NSObject {
         self.itemPost = itemPost
         self.itemGroup = itemGroup
         itemEdit = MLangBlogPostEdit(x: itemPost)
-        isAdd = itemPost.ID == 0
+        isAdd = itemPost.id == 0
         super.init()
-        _ = itemEdit.TITLE.map { !$0.isEmpty } ~> isOKEnabled
+        _ = itemEdit.title.map { !$0.isEmpty } ~> isOKEnabled
     }
 
     func onOK() -> Single<()> {
@@ -34,9 +34,9 @@ class LangBlogPostsDetailViewModel: NSObject {
         if isAdd {
             vm.arrPostsAll.append(itemPost)
             let itemGP = MLangBlogGP()
-            itemGP.GROUPID = itemGroup!.ID
+            itemGP.groupid = itemGroup!.id
             return LangBlogViewModel.createPost(item: itemPost).flatMap {
-                itemGP.POSTID = $0
+                itemGP.postid = $0
                 return MLangBlogGP.create(item: itemGP)
             }.map {_ in }
         } else {

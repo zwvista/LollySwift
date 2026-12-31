@@ -18,7 +18,7 @@ class SinglePhraseViewModel: NSObject {
 
     init(phrase: String) {
         super.init()
-        MUnitPhrase.getDataByLangPhrase(langid: vmSettings.selectedLang.ID, phrase: phrase, arrTextbooks: vmSettings.arrTextbooks).map { [unowned self] in
+        MUnitPhrase.getDataByLangPhrase(langid: vmSettings.selectedLang.id, phrase: phrase, arrTextbooks: vmSettings.arrTextbooks).map { [unowned self] in
             arrPhrases = $0
         }.subscribe() ~ rx.disposeBag
     }

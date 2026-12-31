@@ -27,16 +27,16 @@ class WordsUnitViewModel: WordsBaseViewModel {
         Observable.combineLatest(arrWordsAll_, indexTextbookFilter_, textFilter_, scopeFilter_).subscribe { [unowned self] _ in
             arrWords = arrWordsAll
             if !textFilter.isEmpty {
-                arrWords = arrWords.filter { (scopeFilter == "Word" ? $0.WORD : $0.NOTE).lowercased().contains(textFilter.lowercased()) }
+                arrWords = arrWords.filter { (scopeFilter == "Word" ? $0.word : $0.note).lowercased().contains(textFilter.lowercased()) }
             }
             if textbookFilter != 0 {
-                arrWords = arrWords.filter { $0.TEXTBOOKID == textbookFilter }
+                arrWords = arrWords.filter { $0.textbookid == textbookFilter }
             }
         } ~ rx.disposeBag
     }
 
     func reload() -> Single<()> {
-        (inTextbook ? MUnitWord.getDataByTextbook(vmSettings.selectedTextbook, unitPartFrom: vmSettings.USUNITPARTFROM, unitPartTo: vmSettings.USUNITPARTTO) : MUnitWord.getDataByLang(vmSettings.selectedTextbook.LANGID, arrTextbooks: vmSettings.arrTextbooks))
+        (inTextbook ? MUnitWord.getDataByTextbook(vmSettings.selectedTextbook, unitPartFrom: vmSettings.usunitpartfrom, unitPartTo: vmSettings.usunitpartto) : MUnitWord.getDataByLang(vmSettings.selectedTextbook.langid, arrTextbooks: vmSettings.arrTextbooks))
         .map { [unowned self] in
             arrWordsAll = $0
         }
@@ -52,12 +52,12 @@ class WordsUnitViewModel: WordsBaseViewModel {
 
     func update(item: MUnitWord) -> Single<()> {
         MUnitWord.update(item: item).flatMap { [unowned self] result in
-            MUnitWord.getDataById(item.ID, arrTextbooks: vmSettings.arrTextbooks).map { ($0, result) }
+            MUnitWord.getDataById(item.id, arrTextbooks: vmSettings.arrTextbooks).map { ($0, result) }
         }.flatMap { [unowned self] (o, result) in
             if let o = o {
                 let b = result == "2" || result == "4"
                 copyProperties(from: o, to: item)
-                return b || item.NOTE.isEmpty ? getNote(item: item) : Single.just(())
+                return b || item.note.isEmpty ? getNote(item: item) : Single.just(())
             } else {
                 return Single.just(())
             }
@@ -73,7 +73,7 @@ class WordsUnitViewModel: WordsBaseViewModel {
                 arr.append(o)
                 arrWordsAll = arr
                 copyProperties(from: o, to: item)
-                return item.NOTE.isEmpty ? getNote(item: item) : Single.just(())
+                return item.note.isEmpty ? getNote(item: item) : Single.just(())
             } else {
                 return Single.just(())
             }
@@ -87,9 +87,9 @@ class WordsUnitViewModel: WordsBaseViewModel {
     func reindex(complete: @escaping (Int) -> Void) {
         for i in 1...arrWordsAll.count {
             let item = arrWordsAll[i - 1]
-            guard item.SEQNUM != i else {continue}
-            item.SEQNUM = i
-            WordsUnitViewModel.update(item.ID, seqnum: item.SEQNUM).subscribe { _ in
+            guard item.seqnum != i else {continue}
+            item.seqnum = i
+            WordsUnitViewModel.update(item.id, seqnum: item.seqnum).subscribe { _ in
                 complete(i - 1)
             } ~ rx.disposeBag
         }
@@ -97,12 +97,12 @@ class WordsUnitViewModel: WordsBaseViewModel {
 
     func newUnitWord() -> MUnitWord {
         MUnitWord().then {
-            $0.LANGID = vmSettings.selectedLang.ID
-            $0.TEXTBOOKID = vmSettings.USTEXTBOOK
-            let maxElem = arrWordsAll.max { ($0.UNIT, $0.PART, $0.SEQNUM) < ($1.UNIT, $1.PART, $1.SEQNUM) }
-            $0.UNIT = maxElem?.UNIT ?? vmSettings.USUNITTO
-            $0.PART = maxElem?.PART ?? vmSettings.USPARTTO
-            $0.SEQNUM = (maxElem?.SEQNUM ?? 0) + 1
+            $0.langid = vmSettings.selectedLang.id
+            $0.textbookid = vmSettings.ustextbook
+            let maxElem = arrWordsAll.max { ($0.unit, $0.part, $0.seqnum) < ($1.unit, $1.part, $1.seqnum) }
+            $0.unit = maxElem?.unit ?? vmSettings.usunitto
+            $0.part = maxElem?.part ?? vmSettings.uspartto
+            $0.seqnum = (maxElem?.seqnum ?? 0) + 1
             $0.textbook = vmSettings.selectedTextbook
         }
     }
@@ -112,15 +112,15 @@ class WordsUnitViewModel: WordsBaseViewModel {
     }
 
     func getNote(item: MUnitWord) -> Single<()> {
-        vmSettings.getNote(word: item.WORD).flatMap { note in
-            item.NOTE = note
-            return WordsUnitViewModel.update(item.WORDID, note: note)
+        vmSettings.getNote(word: item.word).flatMap { note in
+            item.note = note
+            return WordsUnitViewModel.update(item.wordid, note: note)
         }
     }
 
     func getNotes(ifEmpty: Bool, oneComplete: @escaping (Int) -> Void, allComplete: @escaping () -> Void) {
         vmSettings.getNotes(wordCount: arrWordsAll.count, isNoteEmpty: { [unowned self] in
-            !ifEmpty || (arrWordsAll[$0].NOTE).isEmpty
+            !ifEmpty || (arrWordsAll[$0].note).isEmpty
         }, getOne: { [unowned self] i in
             getNote(index: i).subscribe { _ in
                 oneComplete(i)
@@ -130,13 +130,13 @@ class WordsUnitViewModel: WordsBaseViewModel {
 
     func clearNote(index: Int) -> Single<()> {
         let item = arrWordsAll[index]
-        item.NOTE = SettingsViewModel.zeroNote
-        return WordsUnitViewModel.update(item.WORDID, note: item.NOTE)
+        item.note = SettingsViewModel.zeroNote
+        return WordsUnitViewModel.update(item.wordid, note: item.note)
     }
 
     func clearNotes(ifEmpty: Bool, oneComplete: @escaping (Int) -> Void) -> Single<()> {
         vmSettings.clearNotes(wordCount: arrWordsAll.count, isNoteEmpty: { [unowned self] in
-            !ifEmpty || arrWordsAll[$0].NOTE.isEmpty
+            !ifEmpty || arrWordsAll[$0].note.isEmpty
         }, getOne: { [unowned self] i in
             clearNote(index: i).do(onSuccess: { oneComplete(i) })
         })

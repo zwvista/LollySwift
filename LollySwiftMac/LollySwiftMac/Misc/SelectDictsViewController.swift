@@ -35,7 +35,7 @@ class SelectDictsViewController: NSViewController, NSTableViewDataSource, NSTabl
         updateDictsAvailable()
 
         func updateDictsAvailable() {
-            dictsAvailable = vm.arrDictsReference.filter { d in !dictsSelected.contains { $0.DICTNAME == d.DICTNAME } }
+            dictsAvailable = vm.arrDictsReference.filter { d in !dictsSelected.contains { $0.dictname == d.dictname } }
         }
         func updateDictsAvailableAndUI() {
             updateDictsAvailable()
@@ -61,7 +61,7 @@ class SelectDictsViewController: NSViewController, NSTableViewDataSource, NSTabl
         } ~ rx.disposeBag
 
         btnOK.rx.tap.flatMap { [unowned self] in
-            vm.selectedDictsReferenceIndexes = dictsSelected.compactMap { o in vm.arrDictsReference.firstIndex { $0.DICTID == o.DICTID } }
+            vm.selectedDictsReferenceIndexes = dictsSelected.compactMap { o in vm.arrDictsReference.firstIndex { $0.dictid == o.dictid } }
             return vm.updateDictsReference()
         }.subscribe { [unowned self] _ in
             complete?()

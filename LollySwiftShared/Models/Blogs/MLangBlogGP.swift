@@ -12,23 +12,23 @@ import RxRelay
 
 @objcMembers
 class MLangBlogGP: NSObject, Codable {
-    dynamic var ID = 0
-    dynamic var LANGID = 0
-    dynamic var GROUPID = 0
-    dynamic var POSTID = 0
-    dynamic var GROUPNAME = ""
-    dynamic var TITLE = ""
-    dynamic var URL = ""
+    dynamic var id = 0
+    dynamic var langid = 0
+    dynamic var groupid = 0
+    dynamic var postid = 0
+    dynamic var groupname = ""
+    dynamic var title = ""
+    dynamic var url = ""
 
     static func create(item: MLangBlogGP) -> Single<Int> {
-        // SQL: INSERT INTO LANGBLOGGP (GROUPID, POSTID) VALUES (?,?)
-        let url = "\(CommonApi.urlAPI)LANGBLOGGP"
+        // SQL: INSERT INTO langbloggp (groupid, postid) VALUES (?,?)
+        let url = "\(CommonApi.urlAPI)langbloggp"
         return RestApi.create(url: url, body: item.toParameters(isSP: false)).map { Int($0)! }.do(onSuccess: { print($0) })
     }
 
     static func delete(_ id: Int) -> Single<()> {
-        // SQL: DELETE LANGBLOGGP WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGBLOGGP/\(id)"
+        // SQL: DELETE langbloggp WHERE id=?
+        let url = "\(CommonApi.urlAPI)langbloggp/\(id)"
         return RestApi.delete(url: url).map { print($0) }
     }
 }

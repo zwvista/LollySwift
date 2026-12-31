@@ -58,7 +58,7 @@ class WordsTextbookViewController: WordsBaseViewController {
         let i = indexPath.row
         let item = vm.arrWordsAll[i]
         func delete() {
-            yesNoAction(title: "delete", message: "Do you really want to delete the word \"\(item.WORD)\"?", yesHandler: { [unowned self] (action) in
+            yesNoAction(title: "delete", message: "Do you really want to delete the word \"\(item.word)\"?", yesHandler: { [unowned self] (action) in
                 WordsUnitViewModel.delete(item: item).subscribe() ~ rx.disposeBag
                 vm.arrWordsAll.remove(at: i)
                 tableView.deleteRows(at: [indexPath], with: .fade)
@@ -73,7 +73,7 @@ class WordsTextbookViewController: WordsBaseViewController {
         let editAction = UIContextualAction(style: .normal, title: "Edit") { _,_,_ in edit() }
         editAction.backgroundColor = .blue
         let moreAction = UIContextualAction(style: .normal, title: "More") { [unowned self] _,_,_ in
-            let alertController = UIAlertController(title: "Word", message: item.WORDNOTE, preferredStyle: .alert)
+            let alertController = UIAlertController(title: "Word", message: item.wordnote, preferredStyle: .alert)
             let deleteAction2 = UIAlertAction(title: "Delete", style: .destructive) { _ in delete() }
             alertController.addAction(deleteAction2)
             let editAction2 = UIAlertAction(title: "Edit", style: .default) { _ in edit() }
@@ -92,9 +92,9 @@ class WordsTextbookViewController: WordsBaseViewController {
                 }
                 alertController.addAction(clearNoteAction)
             }
-            let copyWordAction = UIAlertAction(title: "Copy Word", style: .default) { _ in iOSApi.copyText(item.WORD) }
+            let copyWordAction = UIAlertAction(title: "Copy Word", style: .default) { _ in iOSApi.copyText(item.word) }
             alertController.addAction(copyWordAction)
-            let googleWordAction = UIAlertAction(title: "Google Word", style: .default) { _ in iOSApi.googleString(item.WORD) }
+            let googleWordAction = UIAlertAction(title: "Google Word", style: .default) { _ in iOSApi.googleString(item.word) }
             alertController.addAction(googleWordAction)
             let cancelAction = UIAlertAction(title: "Cancel", style: .cancel) { _ in }
             alertController.addAction(cancelAction)
@@ -112,7 +112,7 @@ class WordsTextbookViewController: WordsBaseViewController {
         } else if let controller = segue.destination as? WordsDictViewController {
             let index = arrWords.firstIndex(of: sender as! MUnitWord)!
             let (start, end) = getPreferredRangeFromArray(index: index, length: arrWords.count, preferredLength: 50)
-            controller.vm = WordsDictViewModel(arrWords: arrWords[start ..< end].map(\.WORD), selectedWordIndex: index)
+            controller.vm = WordsDictViewModel(arrWords: arrWords[start ..< end].map(\.word), selectedWordIndex: index)
         }
     }
 

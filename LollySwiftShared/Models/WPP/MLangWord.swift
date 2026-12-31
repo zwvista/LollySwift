@@ -12,91 +12,91 @@ import RxRelay
 
 @objcMembers
 class MLangWord: NSObject, Codable, MWordProtocol {
-    dynamic var ID = 0
-    dynamic var LANGID = 0
-    dynamic var WORDID: Int { ID }
-    dynamic var WORD = ""
-    dynamic var NOTE = ""
-    dynamic var FAMIID = 0
-    dynamic var CORRECT = 0
-    dynamic var TOTAL = 0
+    dynamic var id = 0
+    dynamic var langid = 0
+    dynamic var wordid: Int { id }
+    dynamic var word = ""
+    dynamic var note = ""
+    dynamic var famiid = 0
+    dynamic var correct = 0
+    dynamic var total = 0
 
-    var WORDNOTE: String { WORD + (NOTE.isEmpty ? "" : "(\(NOTE))") }
-    var ACCURACY: String { TOTAL == 0 ? "N/A" : "\(floor(Double(CORRECT) / Double(TOTAL) * 1000) / 10)%" }
+    var wordnote: String { word + (note.isEmpty ? "" : "(\(note))") }
+    var accuracy: String { total == 0 ? "N/A" : "\(floor(Double(correct) / Double(total) * 1000) / 10)%" }
 
     override init() {
     }
 
     init(unititem: MUnitWord) {
-        ID = unititem.WORDID
-        LANGID = unititem.LANGID
-        WORD = unititem.WORD
-        NOTE = unititem.NOTE
+        id = unititem.wordid
+        langid = unititem.langid
+        word = unititem.word
+        note = unititem.note
         super.init()
     }
 
     static func getDataByLang(_ langid: Int) -> Single<[MLangWord]> {
-        // SQL: SELECT * FROM LANGWORDS WHERE LANGID=?
-        let url = "\(CommonApi.urlAPI)VLANGWORDS?filter=LANGID,eq,\(langid)&order=WORD"
+        // SQL: SELECT * FROM langwords WHERE langid=?
+        let url = "\(CommonApi.urlAPI)vlangwords?filter=langid,eq,\(langid)&order=word"
         return RestApi.getRecords(url: url)
     }
 
     static func update(_ id: Int, note: String) -> Single<()> {
-        // SQL: UPDATE LANGWORDS SET NOTE=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGWORDS/\(id)"
-        let body = ["NOTE": note]
+        // SQL: UPDATE langwords SET note=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)langwords/\(id)"
+        let body = ["note": note]
         return RestApi.update(url: url, body: body).map { print($0) }
     }
 
     static func update(item: MLangWord) -> Single<()> {
-        // SQL: UPDATE LANGWORDS SET WORD=?, NOTE=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGWORDS/\(item.ID)"
+        // SQL: UPDATE langwords SET word=?, note=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)langwords/\(item.id)"
         return RestApi.update(url: url, body: item.toParameters(isSP: false)).map { print($0) }
     }
 
     static func create(item: MLangWord) -> Single<Int> {
-        // SQL: INSERT INTO LANGWORDS (LANGID, WORD) VALUES (?,?)
-        let url = "\(CommonApi.urlAPI)LANGWORDS"
+        // SQL: INSERT INTO langwords (langid, word) VALUES (?,?)
+        let url = "\(CommonApi.urlAPI)langwords"
         return RestApi.create(url: url, body: item.toParameters(isSP: false)).map { Int($0)! }.do(onSuccess: { print($0) })
     }
 
     static func delete(item: MLangWord) -> Single<()> {
-        // SQL: CALL LANGWORDS_DELETE
-        let url = "\(CommonApi.urlSP)LANGWORDS_DELETE"
+        // SQL: CALL langwords_delete
+        let url = "\(CommonApi.urlSP)langwords_delete"
         let parameters = item.toParameters(isSP: true)
         return RestApi.callSP(url: url, parameters: parameters).map { print($0) }
     }
 }
 
 class MLangWordEdit {
-    let ID: String
-    let WORD: BehaviorRelay<String>
-    let NOTE: BehaviorRelay<String>
-    let FAMIID: String
-    var CORRECT: Int
-    var TOTAL: Int
-    let ACCURACY: BehaviorRelay<String>
+    let id: String
+    let word: BehaviorRelay<String>
+    let note: BehaviorRelay<String>
+    let famiid: String
+    var correct: Int
+    var total: Int
+    let accuracy: BehaviorRelay<String>
 
     init(x: MLangWord) {
-        ID = "\(x.ID)"
-        WORD = BehaviorRelay(value: x.WORD)
-        NOTE = BehaviorRelay(value: x.NOTE)
-        FAMIID = "\(x.FAMIID)"
-        CORRECT = x.CORRECT
-        TOTAL = x.TOTAL
-        ACCURACY = BehaviorRelay(value: x.ACCURACY)
+        id = "\(x.id)"
+        word = BehaviorRelay(value: x.word)
+        note = BehaviorRelay(value: x.note)
+        famiid = "\(x.famiid)"
+        correct = x.correct
+        total = x.total
+        accuracy = BehaviorRelay(value: x.accuracy)
     }
 
     func clearAccuracy() {
-        CORRECT = 0
-        TOTAL = 0
-        ACCURACY.accept(CommonApi.getAccuracy(CORRECT: CORRECT, TOTAL: TOTAL))
+        correct = 0
+        total = 0
+        accuracy.accept(CommonApi.getAccuracy(correct: correct, total: total))
     }
 
     func save(to x: MLangWord) {
-        x.WORD = WORD.value
-        x.NOTE = NOTE.value
-        x.CORRECT = CORRECT
-        x.TOTAL = TOTAL
+        x.word = word.value
+        x.note = note.value
+        x.correct = correct
+        x.total = total
     }
 }

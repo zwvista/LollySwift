@@ -42,14 +42,14 @@ class OnlineTextbooksWebPageViewController: UIViewController, WKUIDelegate, WKNa
          }
         vm.selectedOnlineTextbookIndex_.subscribe { [unowned self] _ in
             btnOnlineTextbook.menu = UIMenu(title: "", options: .displayInline, children: vm.arrOnlineTextbooks.enumerated().map { index, item in
-                UIAction(title: item.TITLE, state: index == vm.selectedOnlineTextbookIndex ? .on : .off) { [unowned self] _ in
+                UIAction(title: item.title, state: index == vm.selectedOnlineTextbookIndex ? .on : .off) { [unowned self] _ in
                     vm.selectedOnlineTextbookIndex = index
                 }
             })
             btnOnlineTextbook.showsMenuAsPrimaryAction = true
-            AppDelegate.speak(string: vm.selectedOnlineTextbook.TITLE)
-            btnOnlineTextbook.setTitle(vm.selectedOnlineTextbook.TITLE, for: .normal)
-            wvWebPage.load(URLRequest(url: URL(string: vm.selectedOnlineTextbook.URL)!))
+            AppDelegate.speak(string: vm.selectedOnlineTextbook.title)
+            btnOnlineTextbook.setTitle(vm.selectedOnlineTextbook.title, for: .normal)
+            wvWebPage.load(URLRequest(url: URL(string: vm.selectedOnlineTextbook.url)!))
         } ~ rx.disposeBag
     }
 

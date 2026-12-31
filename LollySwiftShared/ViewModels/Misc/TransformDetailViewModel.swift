@@ -12,7 +12,7 @@ import RxSwift
 class TransformDetailViewModel: NSObject {
 
     @objc var item: MDictionary!
-    @objc dynamic var TEMPLATE = ""
+    @objc dynamic var template = ""
     @objc dynamic var sourceWord = ""
     @objc dynamic var sourceText = ""
     var sourceUrl = ""
@@ -25,8 +25,8 @@ class TransformDetailViewModel: NSObject {
     var InterimResults = [String]()
 
     func initItems() {
-        TEMPLATE = item.TEMPLATE
-        arrTranformItems = CommonApi.toTransformItems(transform: item.TRANSFORM)
+        template = item.template
+        arrTranformItems = CommonApi.toTransformItems(transform: item.transform)
     }
 
     func newTransformItem() -> MTransformItem {
@@ -45,7 +45,7 @@ class TransformDetailViewModel: NSObject {
     }
 
     func updateSourceUrl() {
-        sourceUrl = item.URL.replacingOccurrences(of: "{0}", with: sourceWord.urlEncoded())
+        sourceUrl = item.url.replacingOccurrences(of: "{0}", with: sourceWord.urlEncoded())
     }
 
     func getHtml() -> Single<()> {
@@ -63,7 +63,7 @@ class TransformDetailViewModel: NSObject {
         interimMaxIndex = InterimResults.count - 1
         interimText = sourceText
         resultText = text
-        resultHtml = TEMPLATE.isEmpty ? CommonApi.toHtml(text: text) : CommonApi.applyTemplate(template: TEMPLATE, word: sourceWord, text: text)
+        resultHtml = template.isEmpty ? CommonApi.toHtml(text: text) : CommonApi.applyTemplate(template: template, word: sourceWord, text: text)
     }
 
     func updateInterimText() {
@@ -71,8 +71,8 @@ class TransformDetailViewModel: NSObject {
     }
 
     func onOK() {
-        item.TRANSFORM = arrTranformItems.flatMap { [$0.extractor, $0.replacement] }.joined(separator: "\r\n")
-        item.TEMPLATE = TEMPLATE
+        item.transform = arrTranformItems.flatMap { [$0.extractor, $0.replacement] }.joined(separator: "\r\n")
+        item.template = template
     }
 
 }

@@ -51,73 +51,73 @@ class SettingsViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         vm.selectedLangIndex_.filter { $0 != -1 }.subscribe { [unowned self] _ in
-            btnLang.menu = UIMenu(title: "", options: .displayInline, children: vm.arrLanguages.map(\.LANGNAME).enumerated().map { index, item in
+            btnLang.menu = UIMenu(title: "", options: .displayInline, children: vm.arrLanguages.map(\.langname).enumerated().map { index, item in
                 UIAction(title: item, state: index == vm.selectedLangIndex ? .on : .off) { [unowned self] _ in
                     guard index != vm.selectedLangIndex else {return}
                     vm.selectedLangIndex = index
                 }
             })
             btnLang.showsMenuAsPrimaryAction = true
-            lblLang.text = vm.selectedLang.LANGNAME
+            lblLang.text = vm.selectedLang.langname
         } ~ rx.disposeBag
 
         vm.selectediOSVoiceIndex_.filter { $0 != -1 }.subscribe { [unowned self] _ in
-            btnVoice.menu = UIMenu(title: "", options: .displayInline, children: vm.arriOSVoices.map(\.VOICENAME).enumerated().map { index, item in
+            btnVoice.menu = UIMenu(title: "", options: .displayInline, children: vm.arriOSVoices.map(\.voicename).enumerated().map { index, item in
                 UIAction(title: item, state: index == vm.selectediOSVoiceIndex ? .on : .off) { [unowned self] _ in
                     guard index != vm.selectediOSVoiceIndex else {return}
                     vm.selectediOSVoiceIndex = index
                 }
             })
             btnVoice.showsMenuAsPrimaryAction = true
-            lblVoice.text = vm.selectediOSVoice.VOICENAME
-            lblVoiceSub.text = vm.selectediOSVoice.VOICELANG
+            lblVoice.text = vm.selectediOSVoice.voicename
+            lblVoiceSub.text = vm.selectediOSVoice.voicelang
         } ~ rx.disposeBag
 
         vm.selectedDictReferenceIndex_.filter { $0 != -1 }.subscribe { [unowned self] _ in
-            btnDictReference.menu = UIMenu(title: "", options: .displayInline, children: vm.arrDictsReference.map(\.DICTNAME).enumerated().map { index, item in
+            btnDictReference.menu = UIMenu(title: "", options: .displayInline, children: vm.arrDictsReference.map(\.dictname).enumerated().map { index, item in
                 UIAction(title: item, state: index == vm.selectedDictReferenceIndex ? .on : .off) { [unowned self] _ in
                     guard index != vm.selectedDictReferenceIndex else {return}
                     vm.selectedDictReferenceIndex = index
                 }
             })
             btnDictReference.showsMenuAsPrimaryAction = true
-            lblDictReference.text = vm.selectedDictReference.DICTNAME
-            lblDictReferenceSub.text = vm.selectedDictReference.URL
+            lblDictReference.text = vm.selectedDictReference.dictname
+            lblDictReferenceSub.text = vm.selectedDictReference.url
         } ~ rx.disposeBag
 
         vm.selectedDictNoteIndex_.filter { $0 != -1 }.subscribe { [unowned self] _ in
-            btnDictNote.menu = UIMenu(title: "", options: .displayInline, children: vm.arrDictsNote.isEmpty ? [] : vm.arrDictsNote.map(\.DICTNAME).enumerated().map { index, item in
+            btnDictNote.menu = UIMenu(title: "", options: .displayInline, children: vm.arrDictsNote.isEmpty ? [] : vm.arrDictsNote.map(\.dictname).enumerated().map { index, item in
                 UIAction(title: item, state: index == vm.selectedDictNoteIndex ? .on : .off) { [unowned self] _ in
                     guard index != vm.selectedDictNoteIndex else {return}
                     vm.selectedDictNoteIndex = index
                 }
             })
             btnDictNote.showsMenuAsPrimaryAction = true
-            lblDictNote.text = vm.selectedDictNote.DICTNAME
-            lblDictNoteSub.text = vm.selectedDictNote.URL
+            lblDictNote.text = vm.selectedDictNote.dictname
+            lblDictNoteSub.text = vm.selectedDictNote.url
         } ~ rx.disposeBag
 
         vm.selectedDictTranslationIndex_.filter { $0 != -1 }.subscribe { [unowned self] _ in
-            btnDictTranslation.menu = UIMenu(title: "", options: .displayInline, children: vm.arrDictsTranslation.isEmpty ? [] : vm.arrDictsTranslation.map(\.DICTNAME).enumerated().map { index, item in
+            btnDictTranslation.menu = UIMenu(title: "", options: .displayInline, children: vm.arrDictsTranslation.isEmpty ? [] : vm.arrDictsTranslation.map(\.dictname).enumerated().map { index, item in
                 UIAction(title: item, state: index == vm.selectedDictTranslationIndex ? .on : .off) { [unowned self] _ in
                     guard index != vm.selectedDictTranslationIndex else {return}
                     vm.selectedDictTranslationIndex = index
                 }
             })
             btnDictTranslation.showsMenuAsPrimaryAction = true
-            lblDictTranslation.text = vm.selectedDictTranslation.DICTNAME
-            lblDictTranslationSub.text = vm.selectedDictTranslation.URL
+            lblDictTranslation.text = vm.selectedDictTranslation.dictname
+            lblDictTranslationSub.text = vm.selectedDictTranslation.url
         } ~ rx.disposeBag
 
         vm.selectedTextbookIndex_.filter { $0 != -1 }.subscribe { [unowned self] _ in
-            btnTextbook.menu = UIMenu(title: "", options: .displayInline, children: vm.arrTextbooks.map(\.TEXTBOOKNAME).enumerated().map { index, item in
+            btnTextbook.menu = UIMenu(title: "", options: .displayInline, children: vm.arrTextbooks.map(\.textbookname).enumerated().map { index, item in
                 UIAction(title: item, state: index == vm.selectedTextbookIndex ? .on : .off) { [unowned self] _ in
                     guard index != vm.selectedTextbookIndex else {return}
                     vm.selectedTextbookIndex = index
                 }
             })
             btnTextbook.showsMenuAsPrimaryAction = true
-            lblTextbook.text = vm.selectedTextbook.TEXTBOOKNAME
+            lblTextbook.text = vm.selectedTextbook.textbookname
             lblTextbookSub.text = "\(vm.unitCount) Units"
         } ~ rx.disposeBag
 

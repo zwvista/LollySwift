@@ -29,7 +29,7 @@ class DictStore: NSObject {
     func searchDict() {
         url = dict.urlString(word: word, arrAutoCorrect: vmSettings.arrAutoCorrect)
         dictStatus = .ready
-        if dict.DICTTYPENAME == "OFFLINE" {
+        if dict.dicttypename == "OFFLINE" {
             wvDict.load(URLRequest(url: URL(string: "about:blank")!))
             RestApi.getHtml(url: url).subscribe { [unowned self] html in
                 print(html)
@@ -38,9 +38,9 @@ class DictStore: NSObject {
             } ~ rx.disposeBag
         } else {
             wvDict.load(URLRequest(url: URL(string: url)!))
-            if !dict.AUTOMATION.isEmpty {
+            if !dict.automation.isEmpty {
                 dictStatus = .automating
-            } else if dict.DICTTYPENAME == "OFFLINE-ONLINE" {
+            } else if dict.dicttypename == "OFFLINE-ONLINE" {
                 dictStatus = .navigating
             }
         }
@@ -51,10 +51,10 @@ class DictStore: NSObject {
         guard dictStatus != .ready else {return}
         switch dictStatus {
         case .automating:
-            let s = dict.AUTOMATION.replacingOccurrences(of: "{0}", with: word)
+            let s = dict.automation.replacingOccurrences(of: "{0}", with: word)
             wvDict.evaluateJavaScript(s) { [unowned self] (html: Any?, error: Error?) in
                 dictStatus = .ready
-                if dict.DICTTYPENAME == "OFFLINE-ONLINE" {
+                if dict.dicttypename == "OFFLINE-ONLINE" {
                     dictStatus = .navigating
                 }
             }

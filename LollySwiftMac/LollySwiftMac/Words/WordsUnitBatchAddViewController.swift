@@ -31,7 +31,7 @@ class WordsUnitBatchAddViewController: NSViewController {
         acParts.content = item.textbook.arrParts
         _ = itemEdit.indexUNIT_ <~> pubUnit.rx.selectedItemIndex
         _ = itemEdit.indexPART_ <~> pubPart.rx.selectedItemIndex
-        _ = itemEdit.WORDS <~> tvWords.rx.string
+        _ = itemEdit.words <~> tvWords.rx.string
         btnOK.rx.tap.flatMap { [unowned self] in
             vmEdit.onOK()
         }.subscribe { [unowned self] _ in

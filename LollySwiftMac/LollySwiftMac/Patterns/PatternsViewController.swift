@@ -76,7 +76,7 @@ class PatternsViewController: NSViewController, LollyProtocol, NSTableViewDataSo
     func tableViewSelectionDidChange(_ notification: Notification) {
         let row = tableView.selectedRow
         vm.selectedPatternItem = row == -1 ? nil : arrPatterns[row]
-        wvWebPage.load(URLRequest(url: URL(string: vm.selectedPatternItem?.URL ?? "")!))
+        wvWebPage.load(URLRequest(url: URL(string: vm.selectedPatternItem?.url ?? "")!))
         if isSpeaking {
             speak(self)
         }
@@ -132,7 +132,7 @@ class PatternsViewController: NSViewController, LollyProtocol, NSTableViewDataSo
     }
 
     func updateStatusText() {
-        tfStatusText.stringValue = "\(tableView.numberOfRows) Patterns in \(vmSettings.LANGINFO)"
+        tfStatusText.stringValue = "\(tableView.numberOfRows) Patterns in \(vmSettings.langinfo)"
     }
 
     @IBAction func doubleAction(_ sender: AnyObject) {

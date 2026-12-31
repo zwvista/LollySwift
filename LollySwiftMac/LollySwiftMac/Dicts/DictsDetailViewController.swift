@@ -35,14 +35,14 @@ class DictsDetailViewController: NSViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        isAdd = item.ID == 0
+        isAdd = item.id == 0
     }
 
     override func viewDidAppear() {
         super.viewDidAppear()
-        view.window?.title = item.DICTNAME
+        view.window?.title = item.dictname
         tfID.isEnabled = isAdd
-        tfLangFrom.stringValue = vmSettings.selectedLang.LANGNAME
+        tfLangFrom.stringValue = vmSettings.selectedLang.langname
         (isAdd ? tfID : tfSeqNum).becomeFirstResponder()
         acLanguages.content = vmSettings.arrLanguages
         acDictTypes.content = vmSettings.arrDictTypes

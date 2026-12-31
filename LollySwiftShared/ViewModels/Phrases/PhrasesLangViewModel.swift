@@ -25,13 +25,13 @@ class PhrasesLangViewModel: PhrasesBaseViewModel {
         Observable.combineLatest(arrPhrasesAll_, textFilter_, scopeFilter_).subscribe { [unowned self] _ in
             arrPhrases = arrPhrasesAll
             if !textFilter.isEmpty {
-                arrPhrases = arrPhrases.filter { (scopeFilter == "Phrase" ? $0.PHRASE : $0.TRANSLATION).lowercased().contains(textFilter.lowercased()) }
+                arrPhrases = arrPhrases.filter { (scopeFilter == "Phrase" ? $0.phrase : $0.translation).lowercased().contains(textFilter.lowercased()) }
             }
         } ~ rx.disposeBag
     }
 
     func reload() -> Single<()> {
-        MLangPhrase.getDataByLang(vmSettings.selectedTextbook.LANGID).map { [unowned self] in
+        MLangPhrase.getDataByLang(vmSettings.selectedTextbook.langid).map { [unowned self] in
             arrPhrasesAll = $0
         }
     }
@@ -42,7 +42,7 @@ class PhrasesLangViewModel: PhrasesBaseViewModel {
 
     static func create(item: MLangPhrase) -> Single<()> {
         MLangPhrase.create(item: item).map {
-            item.ID = $0
+            item.id = $0
         }
     }
 
@@ -52,7 +52,7 @@ class PhrasesLangViewModel: PhrasesBaseViewModel {
 
     func newLangPhrase() -> MLangPhrase {
         MLangPhrase().then {
-            $0.LANGID = vmSettings.selectedLang.ID
+            $0.langid = vmSettings.selectedLang.id
         }
     }
 

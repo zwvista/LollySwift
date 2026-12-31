@@ -25,17 +25,17 @@ class PhrasesUnitDetailViewModel: NSObject {
         self.item = item
         self.wordid = wordid
         itemEdit = MUnitPhraseEdit(x: item)
-        isAdd = item.ID == 0
-        vmSingle = SinglePhraseViewModel(phrase: isAdd ? "" : item.PHRASE)
+        isAdd = item.id == 0
+        vmSingle = SinglePhraseViewModel(phrase: isAdd ? "" : item.phrase)
         super.init()
-        _ = itemEdit.PHRASE.map { !$0.isEmpty } ~> isOKEnabled
+        _ = itemEdit.phrase.map { !$0.isEmpty } ~> isOKEnabled
     }
 
     func onOK() -> Single<()> {
         itemEdit.save(to: item)
-        item.PHRASE = vmSettings.autoCorrectInput(text: item.PHRASE)
+        item.phrase = vmSettings.autoCorrectInput(text: item.phrase)
         return !isAdd ? vm.update(item: item) : vm.create(item: item).flatMap { [unowned self] in
-            wordid == 0 ? Single.just(()) : MWordPhrase.associate(wordid: wordid, phraseid: item.PHRASEID)
+            wordid == 0 ? Single.just(()) : MWordPhrase.associate(wordid: wordid, phraseid: item.phraseid)
         }
     }
 }

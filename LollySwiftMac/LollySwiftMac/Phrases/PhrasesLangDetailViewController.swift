@@ -25,9 +25,9 @@ class PhrasesLangDetailViewController: NSViewController, NSTableViewDataSource, 
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.stringValue = itemEdit.ID
-        _ = itemEdit.PHRASE <~> tfPhrase.rx.text.orEmpty
-        _ = itemEdit.TRANSLATION <~> tfTranslation.rx.text.orEmpty
+        tfID.stringValue = itemEdit.id
+        _ = itemEdit.phrase <~> tfPhrase.rx.text.orEmpty
+        _ = itemEdit.translation <~> tfTranslation.rx.text.orEmpty
         _ = vmEdit.isOKEnabled ~> btnOK.rx.isEnabled
 
         vmEdit.vmSingle.arrPhrases_.subscribe { [unowned self] _ in
@@ -46,7 +46,7 @@ class PhrasesLangDetailViewController: NSViewController, NSTableViewDataSource, 
         super.viewDidAppear()
         // https://stackoverflow.com/questions/24235815/cocoa-how-to-set-window-title-from-within-view-controller-in-swift
         (vmEdit.isAdd ? tfPhrase : tfTranslation).becomeFirstResponder()
-        view.window?.title = vmEdit.isAdd ? "New Phrase" : vmEdit.item.PHRASE
+        view.window?.title = vmEdit.isAdd ? "New Phrase" : vmEdit.item.phrase
     }
 
     func numberOfRows(in tableView: NSTableView) -> Int {

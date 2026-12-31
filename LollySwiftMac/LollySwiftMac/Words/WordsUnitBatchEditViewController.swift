@@ -37,7 +37,7 @@ class WordsUnitBatchEditViewController: NSViewController, NSTableViewDataSource,
         acParts.content = vmSettings.arrParts
         _ = vmEdit.indexUNIT <~> pubUnit.rx.selectedItemIndex
         _ = vmEdit.indexPART <~> pubPart.rx.selectedItemIndex
-        _ = vmEdit.SEQNUM <~> tfSeqNum.rx.text.orEmpty
+        _ = vmEdit.seqnum <~> tfSeqNum.rx.text.orEmpty
         _ = vmEdit.unitChecked <~> chkUnit.rx.isOn
         _ = vmEdit.partChecked <~> chkPart.rx.isOn
         _ = vmEdit.seqnumChecked <~> chkSeqNum.rx.isOn

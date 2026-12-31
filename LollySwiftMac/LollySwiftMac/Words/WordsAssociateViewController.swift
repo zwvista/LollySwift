@@ -75,7 +75,7 @@ class WordsAssociateViewController: NSViewController, NSTableViewDataSource, NST
             let item = arrWords[i]
             if phraseid != 0 {
                 o = o.flatMap { [unowned self] in
-                    MWordPhrase.associate(wordid: item.WORDID, phraseid: phraseid)
+                    MWordPhrase.associate(wordid: item.wordid, phraseid: phraseid)
                 }
             }
         }

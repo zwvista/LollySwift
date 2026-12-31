@@ -23,15 +23,15 @@ class PhrasesLangDetailViewModel: NSObject {
         self.vm = vm
         self.item = item
         itemEdit = MLangPhraseEdit(x: item)
-        isAdd = item.ID == 0
-        vmSingle = SinglePhraseViewModel(phrase: isAdd ? "" : item.PHRASE)
+        isAdd = item.id == 0
+        vmSingle = SinglePhraseViewModel(phrase: isAdd ? "" : item.phrase)
         super.init()
-        _ = itemEdit.PHRASE.map { !$0.isEmpty } ~> isOKEnabled
+        _ = itemEdit.phrase.map { !$0.isEmpty } ~> isOKEnabled
     }
 
     func onOK() -> Single<()> {
         itemEdit.save(to: item)
-        item.PHRASE = vmSettings.autoCorrectInput(text: item.PHRASE)
+        item.phrase = vmSettings.autoCorrectInput(text: item.phrase)
         if isAdd {
             vm.arrPhrasesAll.append(item)
             return PhrasesLangViewModel.create(item: item)

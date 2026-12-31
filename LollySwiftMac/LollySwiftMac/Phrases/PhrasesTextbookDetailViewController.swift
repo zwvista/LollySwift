@@ -35,14 +35,14 @@ class PhrasesTextbookDetailViewController: NSViewController, NSTableViewDataSour
         super.viewDidLoad()
         acUnits.content = item.textbook.arrUnits
         acParts.content = item.textbook.arrParts
-        tfID.stringValue = itemEdit.ID
-        tfTextbookName.stringValue = itemEdit.TEXTBOOKNAME
+        tfID.stringValue = itemEdit.id
+        tfTextbookName.stringValue = itemEdit.textbookname
         _ = itemEdit.indexUNIT_ <~> pubUnit.rx.selectedItemIndex
         _ = itemEdit.indexPART_ <~> pubPart.rx.selectedItemIndex
-        _ = itemEdit.SEQNUM <~> tfSeqNum.rx.text.orEmpty
-        tfPhraseID.stringValue = itemEdit.PHRASEID
-        _ = itemEdit.PHRASE <~> tfPhrase.rx.text.orEmpty
-        _ = itemEdit.TRANSLATION <~> tfTranslation.rx.text.orEmpty
+        _ = itemEdit.seqnum <~> tfSeqNum.rx.text.orEmpty
+        tfPhraseID.stringValue = itemEdit.phraseid
+        _ = itemEdit.phrase <~> tfPhrase.rx.text.orEmpty
+        _ = itemEdit.translation <~> tfTranslation.rx.text.orEmpty
         _ = vmEdit.isOKEnabled ~> btnOK.rx.isEnabled
 
         vmEdit.vmSingle.arrPhrases_.subscribe { [unowned self] _ in
@@ -61,7 +61,7 @@ class PhrasesTextbookDetailViewController: NSViewController, NSTableViewDataSour
         super.viewDidAppear()
         // https://stackoverflow.com/questions/24235815/cocoa-how-to-set-window-title-from-within-view-controller-in-swift
         (vmEdit.isAdd ? tfPhrase : tfTranslation).becomeFirstResponder()
-        view.window?.title = item.PHRASE
+        view.window?.title = item.phrase
     }
 
     func numberOfRows(in tableView: NSTableView) -> Int {

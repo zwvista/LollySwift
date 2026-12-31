@@ -52,10 +52,10 @@ class PhrasesBaseViewController: UIViewController, UITableViewDelegate, UITableV
         let cell = tableView.dequeueReusableCell(withIdentifier: "PhraseCell", for: indexPath) as! PhrasesCommonCell
         let item = itemForRow(row: indexPath.row)!
         if cell.lblUnitPartSeqNum != nil {
-            cell.lblUnitPartSeqNum.text = (item.value(forKey: "UNITPARTSEQNUM") as! String)
+            cell.lblUnitPartSeqNum.text = (item.value(forKey: "unitpartseqnum") as! String)
         }
-        cell.lblPhrase!.text = item.PHRASE
-        cell.lblTranslation!.text = item.TRANSLATION
+        cell.lblPhrase!.text = item.phrase
+        cell.lblTranslation!.text = item.translation
         cell.cardView.createCardEffect()
         return cell
     }
@@ -69,7 +69,7 @@ class PhrasesBaseViewController: UIViewController, UITableViewDelegate, UITableV
         if tableView.isEditing {
             performSegue(withIdentifier: "edit", sender: item)
         } else {
-            AppDelegate.speak(string: item.PHRASE)
+            AppDelegate.speak(string: item.phrase)
         }
     }
 

@@ -11,19 +11,19 @@ import RxSwift
 
 @objcMembers
 class MLanguage: NSObject, Codable {
-    dynamic var ID = 0
-    dynamic var LANGNAME = ""
+    dynamic var id = 0
+    dynamic var langname = ""
 
-    override var description: String { LANGNAME }
+    override var description: String { langname }
 
     enum CodingKeys : String, CodingKey {
-        case ID
-        case LANGNAME = "NAME"
+        case id
+        case langname = "name"
     }
 
     static func getData() -> Single<[MLanguage]> {
-        // SQL: SELECT * FROM LANGUAGES WHERE ID<>0
-        let url = "\(CommonApi.urlAPI)LANGUAGES?filter=ID,neq,0"
+        // SQL: SELECT * FROM languages WHERE id<>0
+        let url = "\(CommonApi.urlAPI)languages?filter=id,neq,0"
         return RestApi.getRecords(url: url)
     }
 }

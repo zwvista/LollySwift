@@ -23,9 +23,9 @@ class LangBlogGroupsDetailViewController: NSViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.stringValue = itemEdit.ID
-        tfLang.stringValue = vmSettings.selectedLang.LANGNAME
-        _ = itemEdit.GROUPNAME <~> tfGroupName.rx.text.orEmpty
+        tfID.stringValue = itemEdit.id
+        tfLang.stringValue = vmSettings.selectedLang.langname
+        _ = itemEdit.groupname <~> tfGroupName.rx.text.orEmpty
         _ = vmEdit.isOKEnabled ~> btnOK.rx.isEnabled
 
         btnOK.rx.tap.flatMap { [unowned self] in
@@ -40,7 +40,7 @@ class LangBlogGroupsDetailViewController: NSViewController {
     override func viewDidAppear() {
         super.viewDidAppear()
         (vmEdit.isAdd ? tfID : tfGroupName).becomeFirstResponder()
-        view.window?.title = vmEdit.isAdd ? "New Language Blog Group" : vmEdit.item.GROUPNAME
+        view.window?.title = vmEdit.isAdd ? "New Language Blog Group" : vmEdit.item.groupname
     }
 
     deinit {

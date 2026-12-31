@@ -71,7 +71,7 @@ class PhrasesReviewViewModel: NSObject {
                 f()
             } ~ rx.disposeBag
         } else {
-            MUnitPhrase.getDataByTextbook(vmSettings.selectedTextbook, unitPartFrom: vmSettings.USUNITPARTFROM, unitPartTo: vmSettings.USUNITPARTTO).subscribe { [unowned self] in
+            MUnitPhrase.getDataByTextbook(vmSettings.selectedTextbook, unitPartFrom: vmSettings.usunitpartfrom, unitPartTo: vmSettings.usunitpartto).subscribe { [unowned self] in
                 arrPhrases = $0
                 let from = count * (options.groupSelected - 1) / options.groupCount
                 let to = count * options.groupSelected / options.groupCount
@@ -100,7 +100,7 @@ class PhrasesReviewViewModel: NSObject {
             checkOnRepeat()
             if isTestMode && !hasCurrent {
                 index = 0
-                arrPhrases = arrPhrases.filter { !arrCorrectIDs.contains($0.ID) }
+                arrPhrases = arrPhrases.filter { !arrCorrectIDs.contains($0.id) }
             }
         } else {
             index -= 1
@@ -109,7 +109,7 @@ class PhrasesReviewViewModel: NSObject {
     }
 
     var currentItem: MUnitPhrase? { hasCurrent ? arrPhrases[index] : nil }
-    var currentPhrase: String { hasCurrent ? arrPhrases[index].PHRASE : "" }
+    var currentPhrase: String { hasCurrent ? arrPhrases[index].phrase : "" }
 
     func check(toNext: Bool) {
         if !isTestMode {
@@ -134,8 +134,8 @@ class PhrasesReviewViewModel: NSObject {
             checkPrevTitle.accept("Prev")
             guard hasCurrent else {return}
             let o = arrPhrases[index]
-            let isCorrect = o.PHRASE == phraseInputString.value
-            if isCorrect { arrCorrectIDs.append(o.ID) }
+            let isCorrect = o.phrase == phraseInputString.value
+            if isCorrect { arrCorrectIDs.append(o.id) }
         } else {
             move(toNext: toNext)
             doTest()
@@ -151,7 +151,7 @@ class PhrasesReviewViewModel: NSObject {
         checkNextEnabled.accept(hasCurrent)
         checkPrevEnabled.accept(hasCurrent)
         phraseTargetString.accept(currentPhrase)
-        translationString.accept(currentItem?.TRANSLATION ?? "")
+        translationString.accept(currentItem?.translation ?? "")
         phraseTargetHidden.accept(isTestMode)
         phraseInputString.accept("")
         doTestAction?(self)

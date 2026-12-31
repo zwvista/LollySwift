@@ -23,9 +23,9 @@ class PhrasesLangDetailViewController: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.text = itemEdit.ID
-        _ = itemEdit.PHRASE <~> tfPhrase.rx.textInput
-        _ = itemEdit.TRANSLATION <~> tfTranslation.rx.textInput
+        tfID.text = itemEdit.id
+        _ = itemEdit.phrase <~> tfPhrase.rx.textInput
+        _ = itemEdit.translation <~> tfTranslation.rx.textInput
         _ = vmEdit.isOKEnabled ~> btnDone.rx.isEnabled
     }
 

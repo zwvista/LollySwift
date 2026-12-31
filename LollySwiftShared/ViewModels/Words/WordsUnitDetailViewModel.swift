@@ -25,17 +25,17 @@ class WordsUnitDetailViewModel: NSObject {
         self.item = item
         self.phraseid = phraseid
         itemEdit = MUnitWordEdit(x: item)
-        isAdd = item.ID == 0
-        vmSingle = SingleWordViewModel(word: isAdd ? "" : item.WORD)
+        isAdd = item.id == 0
+        vmSingle = SingleWordViewModel(word: isAdd ? "" : item.word)
         super.init()
-        _ = itemEdit.WORD.map { !$0.isEmpty } ~> isOKEnabled
+        _ = itemEdit.word.map { !$0.isEmpty } ~> isOKEnabled
     }
 
     func onOK() -> Single<()> {
         itemEdit.save(to: item)
-        item.WORD = vmSettings.autoCorrectInput(text: item.WORD)
+        item.word = vmSettings.autoCorrectInput(text: item.word)
         return !isAdd ? vm.update(item: item) : vm.create(item: item).flatMap { [unowned self] in
-            phraseid == 0 ? Single.just(()) : MWordPhrase.associate(wordid: item.WORDID, phraseid: phraseid)
+            phraseid == 0 ? Single.just(()) : MWordPhrase.associate(wordid: item.wordid, phraseid: phraseid)
         }
     }
 }

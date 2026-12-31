@@ -12,42 +12,42 @@ import Alamofire
 
 @objcMembers
 class MUserSetting: NSObject, Codable {
-    dynamic var ID = 0
-    dynamic var USERID = ""
-    dynamic var KIND = 0
-    dynamic var ENTITYID = 0
-    dynamic var VALUE1: String?
-    dynamic var VALUE2: String?
-    dynamic var VALUE3: String?
-    dynamic var VALUE4: String?
+    dynamic var id = 0
+    dynamic var userid = ""
+    dynamic var kind = 0
+    dynamic var entityid = 0
+    dynamic var value1: String?
+    dynamic var value2: String?
+    dynamic var value3: String?
+    dynamic var value4: String?
 
     static func getData() -> Single<[MUserSetting]> {
-        // SQL: SELECT * FROM USERSETTINGS WHERE USERID=?
-        let url = "\(CommonApi.urlAPI)USERSETTINGS?filter=USERID,eq,\(globalUser.userid)"
+        // SQL: SELECT * FROM usersettings WHERE userid=?
+        let url = "\(CommonApi.urlAPI)usersettings?filter=userid,eq,\(globalUser.userid)"
         return RestApi.getRecords(url: url)
     }
 
     static func update(_ id: Int, body: Parameters) -> Single<()> {
-        let url = "\(CommonApi.urlAPI)USERSETTINGS/\(id)"
-        // SQL: UPDATE USERSETTINGS SET VALUE1=? WHERE ID=?
-        // SQL: UPDATE USERSETTINGS SET VALUE2=? WHERE ID=?
-        // SQL: UPDATE USERSETTINGS SET VALUE3=? WHERE ID=?
-        // SQL: UPDATE USERSETTINGS SET VALUE4=? WHERE ID=?
+        let url = "\(CommonApi.urlAPI)usersettings/\(id)"
+        // SQL: UPDATE usersettings SET value1=? WHERE id=?
+        // SQL: UPDATE usersettings SET value2=? WHERE id=?
+        // SQL: UPDATE usersettings SET value3=? WHERE id=?
+        // SQL: UPDATE usersettings SET value4=? WHERE id=?
         return RestApi.update(url: url, body: body).map { print($0) }
     }
 
     static func update(info: MUserSettingInfo, intValue: Int) -> Single<()> {
-        let body = ["VALUE\(info.VALUEID)": intValue]
-        return update(info.USERSETTINGID, body: body)
+        let body = ["value\(info.valueid)": intValue]
+        return update(info.usersettingid, body: body)
     }
 
     static func update(info: MUserSettingInfo, stringValue: String) -> Single<()> {
-        let body = ["VALUE\(info.VALUEID)": stringValue]
-        return update(info.USERSETTINGID, body: body)
+        let body = ["value\(info.valueid)": stringValue]
+        return update(info.usersettingid, body: body)
     }
 }
 
 struct MUserSettingInfo {
-    var USERSETTINGID = 0
-    var VALUEID = 0
+    var usersettingid = 0
+    var valueid = 0
 }

@@ -125,7 +125,7 @@ class LangBlogGroupsViewController: NSViewController, NSTableViewDataSource, NST
 
     @IBAction func editPostContent(_ sender: Any) {
         guard let itemPost = vm.selectedPost else {return}
-        MLangBlogPostContent.getDataById(itemPost.ID).subscribe { [unowned self] in
+        MLangBlogPostContent.getDataById(itemPost.id).subscribe { [unowned self] in
             (NSApplication.shared.delegate as! AppDelegate).editPost(item: $0)
         } ~ rx.disposeBag
     }

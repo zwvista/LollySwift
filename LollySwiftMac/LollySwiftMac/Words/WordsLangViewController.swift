@@ -49,7 +49,7 @@ class WordsLangViewController: WordsBaseViewController, NSMenuItemValidation {
     override func addNewWord() {
         guard !vm.newWord.isEmpty else {return}
         let item = vm.newLangWord()
-        item.WORD = vmSettings.autoCorrectInput(text: vm.newWord)
+        item.word = vmSettings.autoCorrectInput(text: vm.newWord)
         WordsLangViewModel.create(item: item).subscribe { [unowned self] _ in
             vm.arrWordsAll.append(item)
             tvWords.reloadData()
@@ -95,14 +95,14 @@ class WordsLangViewController: WordsBaseViewController, NSMenuItemValidation {
     }
 
     @IBAction func getNote(_ sender: AnyObject) {
-        let col = tvWords.tableColumns.firstIndex { $0.title == "NOTE" }!
+        let col = tvWords.tableColumns.firstIndex { $0.title == "note" }!
         vm.getNote(index: tvWords.selectedRow).subscribe { [unowned self] _ in
             tvWords.reloadData(forRowIndexes: [tvWords.selectedRow], columnIndexes: [col])
         } ~ rx.disposeBag
     }
 
     @IBAction func clearNote(_ sender: AnyObject) {
-        let col = tvWords.tableColumns.firstIndex { $0.title == "NOTE" }!
+        let col = tvWords.tableColumns.firstIndex { $0.title == "note" }!
         vm.clearNote(index: tvWords.selectedRow).subscribe { [unowned self] _ in
             tvWords.reloadData(forRowIndexes: [tvWords.selectedRow], columnIndexes: [col])
         } ~ rx.disposeBag
@@ -117,7 +117,7 @@ class WordsLangViewController: WordsBaseViewController, NSMenuItemValidation {
     }
 
     override func updateStatusText() {
-        tfStatusText.stringValue = "\(tvWords.numberOfRows) Words in \(vmSettings.LANGINFO)"
+        tfStatusText.stringValue = "\(tvWords.numberOfRows) Words in \(vmSettings.langinfo)"
     }
 
     @IBAction func associatePhrases(_ sender: AnyObject) {

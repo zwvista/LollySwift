@@ -25,11 +25,11 @@ class LangBlogPostsDetailViewController: NSViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.stringValue = itemEdit.ID
-        tfLang.stringValue = vmSettings.selectedLang.LANGNAME
-        tfGroup.stringValue = vmEdit.itemGroup?.GROUPNAME ?? ""
-        _ = itemEdit.TITLE <~> tfTitle.rx.text.orEmpty
-        _ = itemEdit.URL <~> tfUrl.rx.text.orEmpty
+        tfID.stringValue = itemEdit.id
+        tfLang.stringValue = vmSettings.selectedLang.langname
+        tfGroup.stringValue = vmEdit.itemGroup?.groupname ?? ""
+        _ = itemEdit.title <~> tfTitle.rx.text.orEmpty
+        _ = itemEdit.url <~> tfUrl.rx.text.orEmpty
         _ = vmEdit.isOKEnabled ~> btnOK.rx.isEnabled
 
         btnOK.rx.tap.flatMap { [unowned self] in
@@ -43,7 +43,7 @@ class LangBlogPostsDetailViewController: NSViewController {
 
     override func viewDidAppear() {
         super.viewDidAppear()
-        view.window?.title = vmEdit.isAdd ? "New Language Blog Post" : vmEdit.itemPost.TITLE
+        view.window?.title = vmEdit.isAdd ? "New Language Blog Post" : vmEdit.itemPost.title
     }
 
     deinit {

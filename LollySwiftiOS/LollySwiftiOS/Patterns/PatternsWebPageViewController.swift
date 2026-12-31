@@ -42,14 +42,14 @@ class PatternsWebPageViewController: UIViewController, WKUIDelegate, WKNavigatio
         }
         vm.selectedPatternIndex_.subscribe { [unowned self] _ in
             btnPattern.menu = UIMenu(title: "", options: .displayInline, children: vm.arrPatterns.enumerated().map { index, item in
-                UIAction(title: item.PATTERN, state: index == vm.selectedPatternIndex ? .on : .off) { [unowned self] _ in
+                UIAction(title: item.pattern, state: index == vm.selectedPatternIndex ? .on : .off) { [unowned self] _ in
                     vm.selectedPatternIndex = index
                 }
             })
             btnPattern.showsMenuAsPrimaryAction = true
-            AppDelegate.speak(string: vm.selectedPattern.PATTERN)
-            btnPattern.setTitle(vm.selectedPattern.PATTERN, for: .normal)
-            wvWebPage.load(URLRequest(url: URL(string: vm.selectedPattern.URL)!))
+            AppDelegate.speak(string: vm.selectedPattern.pattern)
+            btnPattern.setTitle(vm.selectedPattern.pattern, for: .normal)
+            wvWebPage.load(URLRequest(url: URL(string: vm.selectedPattern.url)!))
         } ~ rx.disposeBag
     }
 

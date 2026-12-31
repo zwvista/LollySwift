@@ -21,13 +21,13 @@ class LangBlogGroupsViewModel: LangBlogViewModel {
     }
 
     func reloadGroups() -> Single<()> {
-        MLangBlogGroup.getDataByLang(vmSettings.selectedLang.ID).map { [unowned self] in
+        MLangBlogGroup.getDataByLang(vmSettings.selectedLang.id).map { [unowned self] in
             arrGroupsAll = $0
         }
     }
 
     func reloadPosts() -> Single<()> {
-        MLangBlogPost.getDataByLangGroup(langid: vmSettings.selectedLang.ID, groupid: selectedGroup?.ID ?? 0).map { [unowned self] in
+        MLangBlogPost.getDataByLangGroup(langid: vmSettings.selectedLang.id, groupid: selectedGroup?.id ?? 0).map { [unowned self] in
             arrPostsAll = $0
         }
     }

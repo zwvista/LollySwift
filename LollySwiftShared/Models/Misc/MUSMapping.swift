@@ -10,39 +10,39 @@ import Foundation
 import RxSwift
 
 class MUSMapping: NSObject, Codable {
-    dynamic var ID = 0
-    dynamic var NAME = ""
-    dynamic var KIND = 0
-    dynamic var ENTITYID = 0
-    dynamic var VALUEID = 0
-    dynamic var LEVEL = 0
+    dynamic var id = 0
+    dynamic var name = ""
+    dynamic var kind = 0
+    dynamic var entityid = 0
+    dynamic var valueid = 0
+    dynamic var level = 0
 
-    static let NAME_USLANG = "USLANG"
-    static let NAME_USROWSPERPAGEOPTIONS = "USROWSPERPAGEOPTIONS"
-    static let NAME_USROWSPERPAGE = "USROWSPERPAGE"
-    static let NAME_USLEVELCOLORS = "USLEVELCOLORS"
-    static let NAME_USSCANINTERVAL = "USSCANINTERVAL"
-    static let NAME_USREVIEWINTERVAL = "USREVIEWINTERVAL"
+    static let name_uslang = "uslang"
+    static let name_usrowsperpageoptions = "usrowsperpageoptions"
+    static let name_usrowsperpage = "usrowsperpage"
+    static let name_uslevelcolors = "uslevelcolors"
+    static let name_usscaninterval = "usscaninterval"
+    static let name_usreviewinterval = "usreviewinterval"
 
-    static let NAME_USTEXTBOOK = "USTEXTBOOK"
-    static let NAME_USDICTREFERENCE = "USDICTREFERENCE"
-    static let NAME_USDICTNOTE = "USDICTNOTE"
-    static let NAME_USDICTSREFERENCE = "USDICTSREFERENCE"
-    static let NAME_USDICTTRANSLATION = "USDICTTRANSLATION"
-    static let NAME_USMACVOICE = "USMACVOICE"
-    static let NAME_USIOSVOICE = "USIOSVOICE"
-    static let NAME_USANDROIDVOICE = "USANDROIDVOICE"
-    static let NAME_USWEBVOICE = "USWEBVOICE"
-    static let NAME_USWINDOWSVOICE = "USWINDOWSVOICE"
+    static let name_ustextbook = "ustextbook"
+    static let name_usdictreference = "usdictreference"
+    static let name_usdictnote = "usdictnote"
+    static let name_usdictsreference = "usdictsreference"
+    static let name_usdicttranslation = "usdicttranslation"
+    static let name_usmacvoice = "usmacvoice"
+    static let name_usiosvoice = "usiosvoice"
+    static let name_usandroidvoice = "usandroidvoice"
+    static let name_uswebvoice = "uswebvoice"
+    static let name_uswindowsvoice = "uswindowsvoice"
 
-    static let NAME_USUNITFROM = "USUNITFROM"
-    static let NAME_USPARTFROM = "USPARTFROM"
-    static let NAME_USUNITTO = "USUNITTO"
-    static let NAME_USPARTTO = "USPARTTO"
+    static let name_usunitfrom = "usunitfrom"
+    static let name_uspartfrom = "uspartfrom"
+    static let name_usunitto = "usunitto"
+    static let name_uspartto = "uspartto"
 
     static func getData() -> Single<[MUSMapping]> {
-        // SQL: SELECT * FROM USMAPPINGS
-        let url = "\(CommonApi.urlAPI)USMAPPINGS"
+        // SQL: SELECT * FROM usmappings
+        let url = "\(CommonApi.urlAPI)usmappings"
         return RestApi.getRecords(url: url)
     }
 }

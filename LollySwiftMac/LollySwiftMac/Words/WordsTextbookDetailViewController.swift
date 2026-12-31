@@ -38,16 +38,16 @@ class WordsTextbookDetailViewController: NSViewController, NSTableViewDataSource
         super.viewDidLoad()
         acUnits.content = item.textbook.arrUnits
         acParts.content = item.textbook.arrParts
-        tfID.stringValue = itemEdit.ID
-        tfTextbookName.stringValue = itemEdit.TEXTBOOKNAME
+        tfID.stringValue = itemEdit.id
+        tfTextbookName.stringValue = itemEdit.textbookname
         _ = itemEdit.indexUNIT_ <~> pubUnit.rx.selectedItemIndex
         _ = itemEdit.indexPART_ <~> pubPart.rx.selectedItemIndex
-        _ = itemEdit.SEQNUM <~> tfSeqNum.rx.text.orEmpty
-        tfWordID.stringValue = itemEdit.WORDID
-        _ = itemEdit.WORD <~> tfWord.rx.text.orEmpty
-        _ = itemEdit.NOTE <~> tfNote.rx.text.orEmpty
-        tfFamiID.stringValue = itemEdit.FAMIID
-        _ = itemEdit.ACCURACY ~> tfAccuracy.rx.text.orEmpty
+        _ = itemEdit.seqnum <~> tfSeqNum.rx.text.orEmpty
+        tfWordID.stringValue = itemEdit.wordid
+        _ = itemEdit.word <~> tfWord.rx.text.orEmpty
+        _ = itemEdit.note <~> tfNote.rx.text.orEmpty
+        tfFamiID.stringValue = itemEdit.famiid
+        _ = itemEdit.accuracy ~> tfAccuracy.rx.text.orEmpty
         _ = vmEdit.isOKEnabled ~> btnOK.rx.isEnabled
 
         vmEdit.vmSingle.arrWords_.subscribe { [unowned self] _ in
@@ -70,7 +70,7 @@ class WordsTextbookDetailViewController: NSViewController, NSTableViewDataSource
         super.viewDidAppear()
         // https://stackoverflow.com/questions/24235815/cocoa-how-to-set-window-title-from-within-view-controller-in-swift
         (vmEdit.isAdd ? tfWord : tfNote).becomeFirstResponder()
-        view.window?.title = item.WORD
+        view.window?.title = item.word
     }
 
     func numberOfRows(in tableView: NSTableView) -> Int {

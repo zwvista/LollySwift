@@ -993,7 +993,7 @@
                                 </popUpButtonCell>
                                 <connections>
                                     <binding destination="Jlp-Py-Ji5" name="content" keyPath="arrangedObjects" id="TlQ-Bg-Woj"/>
-                                    <binding destination="Jlp-Py-Ji5" name="contentValues" keyPath="arrangedObjects.LANGNAME" previousBinding="TlQ-Bg-Woj" id="H1C-k8-O8E"/>
+                                    <binding destination="Jlp-Py-Ji5" name="contentValues" keyPath="arrangedObjects.langname" previousBinding="TlQ-Bg-Woj" id="H1C-k8-O8E"/>
                                 </connections>
                             </popUpButton>
                             <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Oq2-e8-m3D">
@@ -1019,7 +1019,7 @@
                                 </popUpButtonCell>
                                 <connections>
                                     <binding destination="12V-SQ-el6" name="content" keyPath="arrangedObjects" id="tZe-Wp-WNh"/>
-                                    <binding destination="12V-SQ-el6" name="contentValues" keyPath="arrangedObjects.VOICENAME" previousBinding="tZe-Wp-WNh" id="fWH-a2-bxK"/>
+                                    <binding destination="12V-SQ-el6" name="contentValues" keyPath="arrangedObjects.voicename" previousBinding="tZe-Wp-WNh" id="fWH-a2-bxK"/>
                                 </connections>
                             </popUpButton>
                             <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="6If-OE-53N" userLabel="Dictionary(Word):">
@@ -1047,7 +1047,7 @@
                                             <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
                                             <tableColumns>
-                                                <tableColumn identifier="DICTNAME" width="197" minWidth="40" maxWidth="1000" id="WvP-2k-dtz">
+                                                <tableColumn identifier="dictname" width="197" minWidth="40" maxWidth="1000" id="WvP-2k-dtz">
                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Selected">
                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                         <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
@@ -1059,7 +1059,7 @@
                                                     </textFieldCell>
                                                     <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                                     <prototypeCellViews>
-                                                        <tableCellView identifier="DICTNAME" id="byG-nJ-UPQ">
+                                                        <tableCellView identifier="dictname" id="byG-nJ-UPQ">
                                                             <rect key="frame" x="1" y="1" width="206" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>
@@ -1143,7 +1143,7 @@
                                 </popUpButtonCell>
                                 <connections>
                                     <binding destination="Jpc-QG-itq" name="content" keyPath="arrangedObjects" id="Rgv-JT-DQb"/>
-                                    <binding destination="Jpc-QG-itq" name="contentValues" keyPath="arrangedObjects.DICTNAME" previousBinding="Rgv-JT-DQb" id="EO7-gA-Zii">
+                                    <binding destination="Jpc-QG-itq" name="contentValues" keyPath="arrangedObjects.dictname" previousBinding="Rgv-JT-DQb" id="EO7-gA-Zii">
                                         <dictionary key="options">
                                             <string key="NSValueTransformerName">NSIsNil</string>
                                         </dictionary>
@@ -1177,7 +1177,7 @@
                                 </popUpButtonCell>
                                 <connections>
                                     <binding destination="Mfi-Gz-JV5" name="content" keyPath="arrangedObjects" id="lpx-CO-THf"/>
-                                    <binding destination="Mfi-Gz-JV5" name="contentValues" keyPath="arrangedObjects.DICTNAME" previousBinding="lpx-CO-THf" id="68d-S1-O5V">
+                                    <binding destination="Mfi-Gz-JV5" name="contentValues" keyPath="arrangedObjects.dictname" previousBinding="lpx-CO-THf" id="68d-S1-O5V">
                                         <dictionary key="options">
                                             <string key="NSValueTransformerName">NSIsNil</string>
                                         </dictionary>
@@ -1210,7 +1210,7 @@
                                 </constraints>
                                 <connections>
                                     <binding destination="PzR-zm-jg5" name="content" keyPath="arrangedObjects" id="pRT-Ce-e3V"/>
-                                    <binding destination="PzR-zm-jg5" name="contentValues" keyPath="arrangedObjects.TEXTBOOKNAME" previousBinding="pRT-Ce-e3V" id="h1J-AW-kEe"/>
+                                    <binding destination="PzR-zm-jg5" name="contentValues" keyPath="arrangedObjects.textbookname" previousBinding="pRT-Ce-e3V" id="h1J-AW-kEe"/>
                                 </connections>
                             </popUpButton>
                             <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8FM-8h-XQF">
@@ -1617,14 +1617,14 @@ Gw
                                     <rect key="frame" x="1" y="1" width="168" height="222"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
-                                        <tableView identifier="DICTNAME" verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" columnSelection="YES" autosaveColumns="NO" rowHeight="42" rowSizeStyle="automatic" headerView="pO3-zf-l6m" viewBased="YES" id="dtN-eb-eIX">
+                                        <tableView identifier="dictname" verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" columnSelection="YES" autosaveColumns="NO" rowHeight="42" rowSizeStyle="automatic" headerView="pO3-zf-l6m" viewBased="YES" id="dtN-eb-eIX">
                                             <rect key="frame" x="0.0" y="0.0" width="168" height="197"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <size key="intercellSpacing" width="3" height="2"/>
                                             <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
                                             <tableColumns>
-                                                <tableColumn identifier="DICTNAME" width="98" minWidth="40" maxWidth="1000" id="h7w-Oz-KrR">
+                                                <tableColumn identifier="dictname" width="98" minWidth="40" maxWidth="1000" id="h7w-Oz-KrR">
                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Selected">
                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                         <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
@@ -1724,7 +1724,7 @@ Gw
                                             <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
                                             <tableColumns>
-                                                <tableColumn identifier="DICTNAME" width="98" minWidth="40" maxWidth="1000" id="tYH-iY-JCF">
+                                                <tableColumn identifier="dictname" width="98" minWidth="40" maxWidth="1000" id="tYH-iY-JCF">
                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Available">
                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                         <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>

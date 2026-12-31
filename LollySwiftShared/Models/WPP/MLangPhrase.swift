@@ -12,69 +12,69 @@ import RxRelay
 
 @objcMembers
 class MLangPhrase: NSObject, Codable, MPhraseProtocol {
-    dynamic var ID = 0
-    dynamic var PHRASEID: Int { ID }
-    dynamic var LANGID = 0
-    dynamic var PHRASE = ""
-    dynamic var TRANSLATION = ""
+    dynamic var id = 0
+    dynamic var phraseid: Int { id }
+    dynamic var langid = 0
+    dynamic var phrase = ""
+    dynamic var translation = ""
 
     override init() {
     }
 
     init(unititem: MUnitPhrase) {
-        ID = unititem.PHRASEID
-        LANGID = unititem.LANGID
-        PHRASE = unititem.PHRASE
-        TRANSLATION = unititem.TRANSLATION
+        id = unititem.phraseid
+        langid = unititem.langid
+        phrase = unititem.phrase
+        translation = unititem.translation
         super.init()
     }
 
     static func getDataByLang(_ langid: Int) -> Single<[MLangPhrase]> {
-        // SQL: SELECT * FROM LANGPHRASES WHERE LANGID=?
-        let url = "\(CommonApi.urlAPI)LANGPHRASES?filter=LANGID,eq,\(langid)&order=PHRASE"
+        // SQL: SELECT * FROM langphrases WHERE langid=?
+        let url = "\(CommonApi.urlAPI)langphrases?filter=langid,eq,\(langid)&order=phrase"
         return RestApi.getRecords(url: url)
     }
 
     static func update(_ id: Int, translation: String) -> Single<()> {
-        // SQL: UPDATE LANGPHRASES SET TRANSLATION=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGPHRASES/\(id)"
-        let body = ["TRANSLATION": translation]
+        // SQL: UPDATE langphrases SET translation=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)langphrases/\(id)"
+        let body = ["translation": translation]
         return RestApi.update(url: url, body: body).map { print($0) }
     }
 
     static func update(item: MLangPhrase) -> Single<()> {
-        // SQL: UPDATE LANGPHRASES SET PHRASE=?, TRANSLATION=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGPHRASES/\(item.ID)"
+        // SQL: UPDATE langphrases SET phrase=?, translation=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)langphrases/\(item.id)"
         return RestApi.update(url: url, body: item.toParameters(isSP: false)).map { print($0) }
     }
 
     static func create(item: MLangPhrase) -> Single<Int> {
-        // SQL: INSERT INTO LANGPHRASES (LANGID, PHRASE, TRANSLATION) VALUES (?,?,?)
-        let url = "\(CommonApi.urlAPI)LANGPHRASES"
+        // SQL: INSERT INTO langphrases (langid, phrase, translation) VALUES (?,?,?)
+        let url = "\(CommonApi.urlAPI)langphrases"
         return RestApi.create(url: url, body: item.toParameters(isSP: false)).map { Int($0)! }.do(onSuccess: { print($0) })
     }
 
     static func delete(item: MLangPhrase) -> Single<()> {
-        // SQL: CALL LANGPHRASES_DELETE
-        let url = "\(CommonApi.urlSP)LANGPHRASES_DELETE"
+        // SQL: CALL langphrases_delete
+        let url = "\(CommonApi.urlSP)langphrases_delete"
         let parameters = item.toParameters(isSP: true)
         return RestApi.callSP(url: url, parameters: parameters).map { print($0) }
     }
 }
 
 class MLangPhraseEdit {
-    let ID: String
-    let PHRASE: BehaviorRelay<String>
-    let TRANSLATION: BehaviorRelay<String>
+    let id: String
+    let phrase: BehaviorRelay<String>
+    let translation: BehaviorRelay<String>
 
     init(x: MLangPhrase) {
-        ID = "\(x.ID)"
-        PHRASE = BehaviorRelay(value: x.PHRASE)
-        TRANSLATION = BehaviorRelay(value: x.TRANSLATION)
+        id = "\(x.id)"
+        phrase = BehaviorRelay(value: x.phrase)
+        translation = BehaviorRelay(value: x.translation)
     }
 
     func save(to x: MLangPhrase) {
-        x.PHRASE = PHRASE.value
-        x.TRANSLATION = TRANSLATION.value
+        x.phrase = phrase.value
+        x.translation = translation.value
     }
 }

@@ -12,16 +12,16 @@ import RxRelay
 
 @objcMembers
 class MPattern: NSObject, Codable {
-    dynamic var ID = 0
-    dynamic var LANGID = 0
-    dynamic var PATTERN = ""
-    dynamic var TAGS = ""
-    dynamic var TITLE = ""
-    dynamic var URL = ""
+    dynamic var id = 0
+    dynamic var langid = 0
+    dynamic var pattern = ""
+    dynamic var tags = ""
+    dynamic var title = ""
+    dynamic var url = ""
 
     static func getDataByLang(_ langid: Int) -> Single<[MPattern]> {
-        // SQL: SELECT * FROM PATTERNS WHERE LANGID=?
-        let url = "\(CommonApi.urlAPI)PATTERNS?filter=LANGID,eq,\(langid)&order=PATTERN"
+        // SQL: SELECT * FROM patterns WHERE langid=?
+        let url = "\(CommonApi.urlAPI)patterns?filter=langid,eq,\(langid)&order=pattern"
         return RestApi.getRecords(url: url)
     }
 }

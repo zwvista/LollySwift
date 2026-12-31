@@ -29,17 +29,17 @@ final class MSelectItem: NSObject, Sendable {
 
 @objcMembers
 class MCode: NSObject, Codable {
-    var CODE = 0
-    var NAME = ""
+    var code = 0
+    var name = ""
     static func getData() -> Single<[MCode]> {
-        // SQL: SELECT * FROM CODES WHERE KIND = 1
-        let url = "\(CommonApi.urlAPI)CODES?filter=KIND,eq,1"
+        // SQL: SELECT * FROM codes WHERE kind = 1
+        let url = "\(CommonApi.urlAPI)codes?filter=kind,eq,1"
         return RestApi.getRecords(url: url)
     }
 }
 
 class MSPResult: NSObject, Codable {
-    var NEW_ID: String?
+    var new_id: String?
     var result = ""
 
     override var description: String { try! toJSONString() ?? "" }

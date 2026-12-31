@@ -25,11 +25,11 @@ class TextbooksDetailViewController: NSViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.stringValue = itemEdit.ID
-        tfLang.stringValue = vmSettings.selectedLang.LANGNAME
-        _ = itemEdit.TEXTBOOKNAME <~> tfTextbookName.rx.text.orEmpty
-        _ = itemEdit.UNITS <~> tvUnits.rx.string
-        _ = itemEdit.PARTS <~> tfParts.rx.text.orEmpty
+        tfID.stringValue = itemEdit.id
+        tfLang.stringValue = vmSettings.selectedLang.langname
+        _ = itemEdit.textbookname <~> tfTextbookName.rx.text.orEmpty
+        _ = itemEdit.units <~> tvUnits.rx.string
+        _ = itemEdit.parts <~> tfParts.rx.text.orEmpty
         _ = vmEdit.isOKEnabled ~> btnOK.rx.isEnabled
 
         btnOK.rx.tap.flatMap { [unowned self] in
@@ -44,7 +44,7 @@ class TextbooksDetailViewController: NSViewController {
     override func viewDidAppear() {
         super.viewDidAppear()
         (vmEdit.isAdd ? tfID : tfTextbookName).becomeFirstResponder()
-        view.window?.title = vmEdit.isAdd ? "New Textbook" : vmEdit.item.TEXTBOOKNAME
+        view.window?.title = vmEdit.isAdd ? "New Textbook" : vmEdit.item.textbookname
     }
 
     deinit {

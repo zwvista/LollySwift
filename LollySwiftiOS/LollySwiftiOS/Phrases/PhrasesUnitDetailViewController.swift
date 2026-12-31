@@ -35,7 +35,7 @@ class PhrasesUnitDetailViewController: UITableViewController {
             btnUnit.menu = UIMenu(title: "", options: .displayInline, children: vmSettings.arrUnits.map(\.label).enumerated().map { index, item in
                 UIAction(title: item, state: index == itemEdit.indexUNIT ? .on : .off) { [unowned self] _ in
                     itemEdit.indexUNIT = index
-                    itemEdit.UNITSTR = item
+                    itemEdit.unitstr = item
                     configMenuUnit()
                 }
             })
@@ -47,7 +47,7 @@ class PhrasesUnitDetailViewController: UITableViewController {
             btnPart.menu = UIMenu(title: "", options: .displayInline, children: vmSettings.arrParts.map(\.label).enumerated().map { index, item in
                 UIAction(title: item, state: index == itemEdit.indexPART ? .on : .off) { [unowned self] _ in
                     itemEdit.indexPART = index
-                    itemEdit.PARTSTR = item
+                    itemEdit.partstr = item
                     configMenuPart()
                 }
             })
@@ -55,20 +55,20 @@ class PhrasesUnitDetailViewController: UITableViewController {
         }
         configMenuPart()
 
-        tfID.text = itemEdit.ID
+        tfID.text = itemEdit.id
         _ = itemEdit.UNITSTR_ <~> tfUnit.rx.textInput
         _ = itemEdit.PARTSTR_ <~> tfPart.rx.textInput
-        _ = itemEdit.SEQNUM <~> tfSeqNum.rx.textInput
-        tfPhraseID.text = itemEdit.PHRASEID
-        _ = itemEdit.PHRASE <~> tfPhrase.rx.textInput
-        _ = itemEdit.TRANSLATION <~> tfTranslation.rx.textInput
+        _ = itemEdit.seqnum <~> tfSeqNum.rx.textInput
+        tfPhraseID.text = itemEdit.phraseid
+        _ = itemEdit.phrase <~> tfPhrase.rx.textInput
+        _ = itemEdit.translation <~> tfTranslation.rx.textInput
         _ = vmEdit.isOKEnabled ~> btnDone.rx.isEnabled
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         // https://stackoverflow.com/questions/7525437/how-to-set-focus-to-a-textfield-in-iphone
-        (item.PHRASE.isEmpty ? tfPhrase : tfTranslation)?.becomeFirstResponder()
+        (item.phrase.isEmpty ? tfPhrase : tfTranslation)?.becomeFirstResponder()
     }
 
     deinit {

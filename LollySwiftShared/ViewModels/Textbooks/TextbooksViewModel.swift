@@ -25,12 +25,12 @@ class TextbooksViewModel: NSObject {
 
     func newTextbook() -> MTextbook {
         MTextbook().then {
-            $0.LANGID = vmSettings.selectedLang.ID
+            $0.langid = vmSettings.selectedLang.id
         }
     }
 
     func reload() -> Single<()> {
-        MTextbook.getDataByLang(vmSettings.selectedLang.ID, arrUserSettings: vmSettings.arrUserSettings).map { [unowned self] in
+        MTextbook.getDataByLang(vmSettings.selectedLang.id, arrUserSettings: vmSettings.arrUserSettings).map { [unowned self] in
             arrTextbooks = $0
         }
     }

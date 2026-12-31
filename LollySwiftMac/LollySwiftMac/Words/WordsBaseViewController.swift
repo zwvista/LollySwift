@@ -59,7 +59,7 @@ class WordsPhrasesBaseViewController: NSViewController, NSTableViewDataSource, N
             vc.vcWords = self
             vc.dict = item
             let tvi = NSTabViewItem(viewController: vc)
-            tvi.label = item.DICTNAME
+            tvi.label = item.dictname
             tabView.addTabViewItem(tvi)
         }
     }
@@ -89,8 +89,8 @@ class WordsPhrasesBaseViewController: NSViewController, NSTableViewDataSource, N
             vmWords.selectedWordID = 0
         } else {
             let item = wordItemForRow(row: row)!
-            vmWords.selectedWord = item.WORD
-            vmWords.selectedWordID = item.WORDID
+            vmWords.selectedWord = item.word
+            vmWords.selectedWordID = item.wordid
         }
     }
 
@@ -101,8 +101,8 @@ class WordsPhrasesBaseViewController: NSViewController, NSTableViewDataSource, N
             vmPhrases.selectedPhraseID = 0
         } else {
             let item = phraseItemForRow(row: row)!
-            vmPhrases.selectedPhrase = item.PHRASE
-            vmPhrases.selectedPhraseID = item.PHRASEID
+            vmPhrases.selectedPhrase = item.phrase
+            vmPhrases.selectedPhraseID = item.phraseid
         }
     }
 
@@ -110,7 +110,7 @@ class WordsPhrasesBaseViewController: NSViewController, NSTableViewDataSource, N
         if sender is NSToolbarItem {
             let tbi = sender as! NSToolbarItem
             let item = vmSettings.arrDictsReference[tbi.tag]
-            let name = item.DICTNAME
+            let name = item.dictname
             if let tvi = tabView.tabViewItems.first(where: { $0.label == name }) {
                 tbi.image = imageOff
                 tabView.removeTabViewItem(tvi)
@@ -232,7 +232,7 @@ class WordsBaseViewController: WordsPhrasesBaseViewController {
         let item = wordItemForRow(row: row)!
         let oldValue = String(describing: item.value(forKey: key) ?? "")
         var newValue = sender.stringValue
-        if key == "WORD" {
+        if key == "word" {
             newValue = vmSettings.autoCorrectInput(text: newValue)
         }
         guard oldValue != newValue else {return}

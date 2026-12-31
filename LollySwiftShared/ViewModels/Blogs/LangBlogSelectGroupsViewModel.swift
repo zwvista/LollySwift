@@ -20,19 +20,19 @@ class LangBlogSelectGroupsViewModel: NSObject {
     init(item: MLangBlogPost, complete: @escaping () -> Void) {
         self.itemPost = item
         super.init()
-        Single.zip(MLangBlogGroup.getDataByLangPost(langid: item.LANGID, postid: item.ID),
-                   MLangBlogGroup.getDataByLang(item.LANGID)).subscribe { [unowned self] result in
+        Single.zip(MLangBlogGroup.getDataByLangPost(langid: item.langid, postid: item.id),
+                   MLangBlogGroup.getDataByLang(item.langid)).subscribe { [unowned self] result in
             groupsSelected = result.0
             groupsAvailable = result.1.filter { o in
-                groupsSelected.allSatisfy { $0.ID != o.ID }
+                groupsSelected.allSatisfy { $0.id != o.id }
             }
             complete()
         } ~ rx.disposeBag
     }
 
     func updateGroups() {
-        groupsAvailable.sort { $0.GROUPNAME < $1.GROUPNAME }
-        groupsSelected.sort { $0.GROUPNAME < $1.GROUPNAME }
+        groupsAvailable.sort { $0.groupname < $1.groupname }
+        groupsSelected.sort { $0.groupname < $1.groupname }
     }
     func addGroups(arr: [MLangBlogGroup]) {
         groupsAvailable.removeAll { o in arr.contains(o) }
@@ -51,19 +51,19 @@ class LangBlogSelectGroupsViewModel: NSObject {
     }
     func onOK() -> Single<()> {
         let groupsRemove = groupsSelectedOriginal.filter { o in
-            groupsSelected.allSatisfy { $0.ID != o.ID }
+            groupsSelected.allSatisfy { $0.id != o.id }
         }
         let groupsAdd = groupsSelected.filter { o in
-            groupsSelectedOriginal.allSatisfy { $0.ID != o.ID }
+            groupsSelectedOriginal.allSatisfy { $0.id != o.id }
         }
         var o2 = Single.just(())
         for o in groupsRemove {
-            o2 = o2.flatMap { MLangBlogGP.delete(o.GPID) }
+            o2 = o2.flatMap { MLangBlogGP.delete(o.gpid) }
         }
         for o in groupsAdd {
             let item = MLangBlogGP().then {
-                $0.GROUPID = o.ID
-                $0.POSTID = itemPost.ID
+                $0.groupid = o.id
+                $0.postid = itemPost.id
             }
             o2 = o2.flatMap { MLangBlogGP.create(item: item).map {_ in } }
         }

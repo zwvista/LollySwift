@@ -53,10 +53,10 @@ class WordsBaseViewController: UIViewController, UITableViewDelegate, UITableVie
         let cell = tableView.dequeueReusableCell(withIdentifier: "WordCell", for: indexPath) as! WordsCommonCell
         let item = itemForRow(row: indexPath.row)!
         if cell.lblUnitPartSeqNum != nil {
-            cell.lblUnitPartSeqNum.text = (item.value(forKey: "UNITPARTSEQNUM") as! String)
+            cell.lblUnitPartSeqNum.text = (item.value(forKey: "unitpartseqnum") as! String)
         }
-        cell.lblWord.text = item.WORD
-        cell.lblNote.text = item.NOTE
+        cell.lblWord.text = item.word
+        cell.lblNote.text = item.note
         cell.cardView.createCardEffect()
         return cell
     }
@@ -75,7 +75,7 @@ class WordsBaseViewController: UIViewController, UITableViewDelegate, UITableVie
         if tableView.isEditing {
             performSegue(withIdentifier: "edit", sender: item)
         } else {
-            AppDelegate.speak(string: item.WORD)
+            AppDelegate.speak(string: item.word)
         }
     }
 

@@ -67,7 +67,7 @@ class PhrasesBaseViewController: WordsPhrasesBaseViewController {
         let item = phraseItemForRow(row: row)!
         let oldValue = String(describing: item.value(forKey: key) ?? "")
         var newValue = sender.stringValue
-        if key == "PHRASE" {
+        if key == "phrase" {
             newValue = vmSettings.autoCorrectInput(text: newValue)
         }
         guard oldValue != newValue else {return}

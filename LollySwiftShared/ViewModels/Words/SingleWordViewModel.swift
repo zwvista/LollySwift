@@ -18,7 +18,7 @@ class SingleWordViewModel: NSObject {
 
     init(word: String) {
         super.init()
-        MUnitWord.getDataByLangWord(langid: vmSettings.selectedLang.ID, word: word, arrTextbooks: vmSettings.arrTextbooks).map { [unowned self] in
+        MUnitWord.getDataByLangWord(langid: vmSettings.selectedLang.id, word: word, arrTextbooks: vmSettings.arrTextbooks).map { [unowned self] in
             arrWords = $0
         }.subscribe() ~ rx.disposeBag
     }

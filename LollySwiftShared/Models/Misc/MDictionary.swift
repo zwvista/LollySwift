@@ -11,92 +11,92 @@ import RxSwift
 
 @objcMembers
 class MDictionary: NSObject, Codable {
-    dynamic var ID = 0
-    dynamic var DICTID = 0
-    dynamic var LANGIDFROM = 0
-    dynamic var LANGNAMEFROM = ""
-    dynamic var LANGIDTO = 0
-    dynamic var LANGNAMETO = ""
-    dynamic var SEQNUM = 0
-    dynamic var DICTTYPECODE = 0
-    dynamic var DICTTYPENAME = ""
-    dynamic var DICTNAME = ""
-    dynamic var URL = ""
-    dynamic var CHCONV = ""
-    dynamic var AUTOMATION = ""
-    dynamic var TRANSFORM = ""
-    dynamic var WAIT = 0
-    dynamic var TEMPLATE = ""
-    dynamic var TEMPLATE2 = ""
+    dynamic var id = 0
+    dynamic var dictid = 0
+    dynamic var langidfrom = 0
+    dynamic var langnamefrom = ""
+    dynamic var langidto = 0
+    dynamic var langnameto = ""
+    dynamic var seqnum = 0
+    dynamic var dicttypecode = 0
+    dynamic var dicttypename = ""
+    dynamic var dictname = ""
+    dynamic var url = ""
+    dynamic var chconv = ""
+    dynamic var automation = ""
+    dynamic var transform = ""
+    dynamic var wait = 0
+    dynamic var template = ""
+    dynamic var template2 = ""
 
     enum CodingKeys : String, CodingKey {
-        case ID
-        case DICTID
-        case LANGIDFROM
-        case LANGNAMEFROM
-        case LANGIDTO
-        case LANGNAMETO
-        case SEQNUM
-        case DICTTYPECODE
-        case DICTTYPENAME
-        case DICTNAME = "NAME"
-        case URL
-        case CHCONV
-        case AUTOMATION
-        case TRANSFORM
-        case WAIT
-        case TEMPLATE
-        case TEMPLATE2
+        case id
+        case dictid
+        case langidfrom
+        case langnamefrom
+        case langidto
+        case langnameto
+        case seqnum
+        case dicttypecode
+        case dicttypename
+        case dictname = "name"
+        case url
+        case chconv
+        case automation
+        case transform
+        case wait
+        case template
+        case template2
     }
 
-    override var description: String { DICTNAME }
+    override var description: String { dictname }
 
     func urlString(word: String, arrAutoCorrect: [MAutoCorrect]) -> String {
-        let word2 = CHCONV == "BASIC" ? MAutoCorrect.autoCorrect(text: word, arrAutoCorrect: arrAutoCorrect, colFunc1: \.EXTENDED, colFunc2: \.BASIC) : word
-        let url = URL.replacingOccurrences(of: "{0}", with: word2.urlEncoded())
+        let word2 = chconv == "basic" ? MAutoCorrect.autoCorrect(text: word, arrAutoCorrect: arrAutoCorrect, colFunc1: \.extended, colFunc2: \.basic) : word
+        let url = url.replacingOccurrences(of: "{0}", with: word2.urlEncoded())
         print(url)
         return url
     }
 
     static func getDictsByLang(_ langid: Int) -> Single<[MDictionary]> {
-        // SQL: SELECT * FROM VDICTIONARIES WHERE LANGIDFROM=?
-        let url = "\(CommonApi.urlAPI)VDICTIONARIES?filter=LANGIDFROM,eq,\(langid)&order=SEQNUM&order=DICTNAME"
+        // SQL: SELECT * FROM vdictionaries WHERE langidfrom=?
+        let url = "\(CommonApi.urlAPI)vdictionaries?filter=langidfrom,eq,\(langid)&order=seqnum&order=dictname"
         return RestApi.getRecords(url: url)
     }
 
     static func getDictsReferenceByLang(_ langid: Int) -> Single<[MDictionary]> {
-        // SQL: SELECT * FROM VDICTSREFERENCE WHERE LANGIDFROM=?
-        let url = "\(CommonApi.urlAPI)VDICTSREFERENCE?filter=LANGIDFROM,eq,\(langid)&order=SEQNUM&order=DICTNAME"
+        // SQL: SELECT * FROM vdictsreference WHERE langidfrom=?
+        let url = "\(CommonApi.urlAPI)vdictsreference?filter=langidfrom,eq,\(langid)&order=seqnum&order=dictname"
         return RestApi.getRecords(url: url)
     }
 
     func htmlString(_ html: String, word: String, useTemplate2: Bool = false) -> String {
-        let template = useTemplate2 && !TEMPLATE2.isEmpty ? TEMPLATE2 : TEMPLATE
-        return CommonApi.extractText(from: html, transform: TRANSFORM, template: template) { (text, template) in CommonApi.applyTemplate(template: template, word: word, text: text)
+        let template = useTemplate2 && !template2.isEmpty ? template2 : template
+        return CommonApi.extractText(from: html, transform: transform, template: template) { (text, template) in CommonApi.applyTemplate(template: template, word: word, text: text)
         }
     }
 
     static func getDictsNoteByLang(_ langid: Int) -> Single<[MDictionary]> {
-        // SQL: SELECT * FROM VDICTSNOTE WHERE LANGIDFROM = ?
-        let url = "\(CommonApi.urlAPI)VDICTSNOTE?filter=LANGIDFROM,eq,\(langid)"
+        // SQL: SELECT * FROM vdictsnote WHERE langidfrom = ?
+        let url = "\(CommonApi.urlAPI)vdictsnote?filter=langidfrom,eq,\(langid)"
         return RestApi.getRecords(url: url)
     }
 
     static func getDictsTranslationByLang(_ langid: Int) -> Single<[MDictionary]> {
-        // SQL: SELECT * FROM VDICTSTRANSLATION WHERE LANGIDFROM = ?
-        let url = "\(CommonApi.urlAPI)VDICTSTRANSLATION?filter=LANGIDFROM,eq,\(langid)"
+        // SQL: SELECT * FROM vdictstranslation WHERE langidfrom = ?
+        let url = "\(CommonApi.urlAPI)vdictstranslation?filter=langidfrom,eq,\(langid)"
         return RestApi.getRecords(url: url)
     }
 
     static func update(item: MDictionary) -> Single<()> {
-        // SQL: UPDATE DICTIONARIES SET DICTID=?, LANGIDFROM=?, LANGIDTO=?, NAME=?, SEQNUM=?, DICTTYPECODE=?, URL=?, CHCONV=?, AUTOMATION=?, AUTOJUMP=?, DICTTABLE=?, TRANSFORM=?, WAIT=?, TEMPLATE=?, TEMPLATE2=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)DICTIONARIES/\(item.ID)"
+        // SQL: UPDATE dictionaries SET dictid=?, langidfrom=?, langidto=?, name=?, seqnum=?, dicttypecode=?, url=?, chconv=?, automation=?, autojump=?, dicttable=?, transform=?, wait=?, template=?, template2=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)dictionaries/\(item.id)"
         return RestApi.update(url: url, body: item.toParameters(isSP: false)).map { print($0) }
     }
 
     static func create(item: MDictionary) -> Single<Int> {
-        // SQL: INSERT INTO DICTIONARIES (DICTID, LANGIDFROM, LANGIDTO, NAME, SEQNUM, DICTTYPECODE, URL, CHCONV, AUTOMATION, AUTOJUMP, DICTTABLE, TRANSFORM, WAIT, TEMPLATE, TEMPLATE2) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
-        let url = "\(CommonApi.urlAPI)DICTIONARIES"
+        // SQL: INSERT INTO dictionaries (dictid, langidfrom, langidto, name, seqnum, dicttypecode, url, chconv, automation, autojump, dicttable, transform, wait, template, template2) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+        let url = "\(CommonApi.urlAPI)dictionaries"
         return RestApi.create(url: url, body: item.toParameters(isSP: false)).map { Int($0)! }.do(onSuccess: { print($0) })
     }
 }

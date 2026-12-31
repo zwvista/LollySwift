@@ -45,9 +45,9 @@ class WordsUnitBatchEditViewController: UIViewController, UITableViewDelegate, U
             guard cell.accessoryType == .checkmark else {continue}
             let item = vm.arrWordsAll[i]
             if swUnit.isOn || swPart.isOn || swSeqNum.isOn {
-                if swUnit.isOn { item.UNIT = unit }
-                if swPart.isOn { item.PART = part }
-                if swSeqNum.isOn { item.SEQNUM += seqnum }
+                if swUnit.isOn { item.unit = unit }
+                if swPart.isOn { item.part = part }
+                if swSeqNum.isOn { item.seqnum += seqnum }
                 o = o.flatMap { [unowned self] in vm.update(item: item) }
             }
         }
@@ -69,7 +69,7 @@ class WordsUnitBatchEditViewController: UIViewController, UITableViewDelegate, U
             switch indexPath.row {
             case 0:
                 tfUnit = cell.tf
-                tfUnit.text = vmSettings.arrUnits.first { $0.value == vmSettings.USUNITTO }!.label
+                tfUnit.text = vmSettings.arrUnits.first { $0.value == vmSettings.usunitto }!.label
                 btnUnit = cell.btn
                 swUnit = cell.sw
 
@@ -85,7 +85,7 @@ class WordsUnitBatchEditViewController: UIViewController, UITableViewDelegate, U
                 configMenuUnit()
             case 1:
                 tfPart = cell.tf
-                tfPart.text = vmSettings.arrParts.first { $0.value == vmSettings.USPARTTO }!.label
+                tfPart.text = vmSettings.arrParts.first { $0.value == vmSettings.uspartto }!.label
                 btnPart = cell.btn
                 swPart = cell.sw
 
@@ -106,9 +106,9 @@ class WordsUnitBatchEditViewController: UIViewController, UITableViewDelegate, U
             }
         } else {
             let item = vm.arrWordsAll[indexPath.row]
-            cell.lblUnitPartSeqNum.text = item.UNITPARTSEQNUM
-            cell.lblWord.text = item.WORD
-            cell.lblNote.text = item.NOTE
+            cell.lblUnitPartSeqNum.text = item.unitpartseqnum
+            cell.lblWord.text = item.word
+            cell.lblNote.text = item.note
         }
         return cell
     }

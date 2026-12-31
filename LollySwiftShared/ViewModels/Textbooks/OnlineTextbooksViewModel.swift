@@ -34,12 +34,12 @@ class OnlineTextbooksViewModel: NSObject {
             indexOnlineTextbookFilter = vmSettings.arrOnlineTextbookFilters.firstIndex { $0.label == s }!
         } ~ rx.disposeBag
         Observable.combineLatest(arrOnlineTextbooksAll_, indexOnlineTextbookFilter_).subscribe { [unowned self] _ in
-            arrOnlineTextbooks = onlineTextbookFilter == 0 ? arrOnlineTextbooksAll : arrOnlineTextbooksAll.filter { $0.TEXTBOOKID == onlineTextbookFilter }
+            arrOnlineTextbooks = onlineTextbookFilter == 0 ? arrOnlineTextbooksAll : arrOnlineTextbooksAll.filter { $0.textbookid == onlineTextbookFilter }
         } ~ rx.disposeBag
     }
 
     func reload() -> Single<()> {
-        MOnlineTextbook.getDataByLang(vmSettings.selectedLang.ID).map { [unowned self] in
+        MOnlineTextbook.getDataByLang(vmSettings.selectedLang.id).map { [unowned self] in
             arrOnlineTextbooksAll = $0
         }
     }

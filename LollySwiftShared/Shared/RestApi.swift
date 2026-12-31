@@ -28,13 +28,13 @@ extension Encodable {
         if isSP {
             var params = Parameters()
             for (k, v) in dictionary {
-                params["P_" + k] = v
+                params["p_" + k] = v
             }
             return params
         } else {
             // When posting(creating) a new record, its id must be null.
             // Otherwise the generated id will not be returned.
-            return dictionary.filter { !($0.key == "ID" && $0.value as! Int == 0) }
+            return dictionary.filter { !($0.key == "id" && $0.value as! Int == 0) }
         }
     }
 

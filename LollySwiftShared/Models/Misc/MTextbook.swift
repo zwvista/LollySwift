@@ -12,47 +12,47 @@ import RxRelay
 
 @objcMembers
 class MTextbook: NSObject, Codable {
-    dynamic var ID = 0
-    dynamic var LANGID = 0
-    dynamic var TEXTBOOKNAME = ""
-    dynamic var UNITS = ""
-    dynamic var PARTS = ""
-    dynamic var ONLINE = false
+    dynamic var id = 0
+    dynamic var langid = 0
+    dynamic var textbookname = ""
+    dynamic var units = ""
+    dynamic var parts = ""
+    dynamic var isonline = false
 
     enum CodingKeys : String, CodingKey {
-        case ID
-        case LANGID
-        case TEXTBOOKNAME = "NAME"
-        case UNITS
-        case PARTS
-        case ONLINE
+        case id
+        case langid
+        case textbookname = "name"
+        case units
+        case parts
+        case isonline
     }
 
     var arrUnits = [MSelectItem]()
     var arrParts = [MSelectItem]()
-    func UNITSTR(_ unit: Int) -> String {
+    func unitstr(_ unit: Int) -> String {
         arrUnits.first { $0.value == unit }!.label
     }
-    func PARTSTR(_ part: Int) -> String {
+    func partstr(_ part: Int) -> String {
         arrParts.first { $0.value == part }!.label
     }
 
-    override var description: String { TEXTBOOKNAME }
+    override var description: String { textbookname }
 
     static func getDataByLang(_ langid: Int, arrUserSettings: [MUserSetting]) -> Single<[MTextbook]> {
-        // SQL: SELECT * FROM TEXTBOOKS WHERE LANGID=?
-        let url = "\(CommonApi.urlAPI)TEXTBOOKS?filter=LANGID,eq,\(langid)"
+        // SQL: SELECT * FROM textbooks WHERE langid=?
+        let url = "\(CommonApi.urlAPI)textbooks?filter=langid,eq,\(langid)"
         var o: Single<[MTextbook]> = RestApi.getRecords(url: url)
-        o = o.map { $0.filter { row in arrUserSettings.contains { $0.KIND == 11 && $0.ENTITYID == row.ID } } }
+        o = o.map { $0.filter { row in arrUserSettings.contains { $0.kind == 11 && $0.entityid == row.id } } }
         func f(units: String) -> [String] {
-            if let m = units.firstMatch(of: /UNITS,(\d+)/) {
+            if let m = units.firstMatch(of: /units,(\d+)/) {
                 let n = Int(m.1)!
                 return (1...n).map{ String($0) }
-            } else if let m = units.firstMatch(of: /PAGES,(\d+),(\d+)/) {
+            } else if let m = units.firstMatch(of: /pages,(\d+),(\d+)/) {
                 let (n1, n2) = (Int(m.1)!, Int(m.2)!)
                 let n = (n1 + n2 - 1) / n2
                 return (1...n).map { "\($0 * n2 - n2 + 1)~\($0 * n2)" }
-            } else if let m = units.firstMatch(of: /CUSTOM,(.+)/) {
+            } else if let m = units.firstMatch(of: /custom,(.+)/) {
                 return m.1.split(separator: ",").map { String($0) }
             } else {
                 return []
@@ -60,41 +60,41 @@ class MTextbook: NSObject, Codable {
         }
         return o.do(onSuccess: { arr in
             arr.forEach { row in
-                row.arrUnits = f(units: row.UNITS).enumerated().map { MSelectItem(value: $0.0 + 1, label: $0.1) }
-                row.arrParts = row.PARTS.split(separator: ",").enumerated().map { MSelectItem(value: $0.0 + 1, label: String($0.1)) }
+                row.arrUnits = f(units: row.units).enumerated().map { MSelectItem(value: $0.0 + 1, label: $0.1) }
+                row.arrParts = row.parts.split(separator: ",").enumerated().map { MSelectItem(value: $0.0 + 1, label: String($0.1)) }
             }
         })
     }
 
     static func update(item: MTextbook) -> Single<()> {
-        // SQL: UPDATE TEXTBOOKS SET NAME=?, UNITS=?, PARTS=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)TEXTBOOKS/\(item.ID)"
+        // SQL: UPDATE textbooks SET name=?, units=?, parts=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)textbooks/\(item.id)"
         return RestApi.update(url: url, body: item.toParameters(isSP: false)).map { print($0) }
     }
 
     static func create(item: MTextbook) -> Single<Int> {
-        // SQL: INSERT INTO TEXTBOOKS (ID, LANGID, NAME, UNITS, PARTS) VALUES (?,?,?,?,?)
-        let url = "\(CommonApi.urlAPI)TEXTBOOKS"
+        // SQL: INSERT INTO textbooks (id, langid, name, units, parts) VALUES (?,?,?,?,?)
+        let url = "\(CommonApi.urlAPI)textbooks"
         return RestApi.create(url: url, body: item.toParameters(isSP: false)).map { Int($0)! }.do(onSuccess: { print($0) })
     }
 }
 
 class MTextbookEdit {
-    let ID: String
-    let TEXTBOOKNAME: BehaviorRelay<String>
-    let UNITS: BehaviorRelay<String>
-    let PARTS: BehaviorRelay<String>
+    let id: String
+    let textbookname: BehaviorRelay<String>
+    let units: BehaviorRelay<String>
+    let parts: BehaviorRelay<String>
 
     init(x: MTextbook) {
-        ID = "\(x.ID)"
-        TEXTBOOKNAME = BehaviorRelay(value: x.TEXTBOOKNAME)
-        UNITS = BehaviorRelay(value: x.UNITS)
-        PARTS = BehaviorRelay(value: x.PARTS)
+        id = "\(x.id)"
+        textbookname = BehaviorRelay(value: x.textbookname)
+        units = BehaviorRelay(value: x.units)
+        parts = BehaviorRelay(value: x.parts)
     }
 
     func save(to x: MTextbook) {
-        x.TEXTBOOKNAME = TEXTBOOKNAME.value
-        x.UNITS = UNITS.value
-        x.PARTS = PARTS.value
+        x.textbookname = textbookname.value
+        x.units = units.value
+        x.parts = parts.value
     }
 }

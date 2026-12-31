@@ -25,13 +25,13 @@ class WordsLangViewModel: WordsBaseViewModel {
         Observable.combineLatest(arrWordsAll_, textFilter_, scopeFilter_).subscribe { [unowned self] _ in
             arrWords = arrWordsAll
             if !textFilter.isEmpty {
-                arrWords = arrWords.filter { (scopeFilter == "Word" ? $0.WORD : $0.NOTE).lowercased().contains(textFilter.lowercased()) }
+                arrWords = arrWords.filter { (scopeFilter == "Word" ? $0.word : $0.note).lowercased().contains(textFilter.lowercased()) }
             }
         } ~ rx.disposeBag
     }
 
     func reload() -> Single<()> {
-        MLangWord.getDataByLang(vmSettings.selectedTextbook.LANGID).map { [unowned self] in
+        MLangWord.getDataByLang(vmSettings.selectedTextbook.langid).map { [unowned self] in
             arrWordsAll = $0
         }
     }
@@ -42,7 +42,7 @@ class WordsLangViewModel: WordsBaseViewModel {
 
     static func create(item: MLangWord) -> Single<()> {
         MLangWord.create(item: item).map {
-            item.ID = $0
+            item.id = $0
         }
     }
 
@@ -52,22 +52,22 @@ class WordsLangViewModel: WordsBaseViewModel {
 
     func newLangWord() -> MLangWord {
         MLangWord().then {
-            $0.LANGID = vmSettings.selectedLang.ID
+            $0.langid = vmSettings.selectedLang.id
         }
     }
 
     func getNote(index: Int) -> Single<()> {
         let item = arrWordsAll[index]
-        return vmSettings.getNote(word: item.WORD).flatMap { note in
-            item.NOTE = note
-            return MLangWord.update(item.ID, note: note)
+        return vmSettings.getNote(word: item.word).flatMap { note in
+            item.note = note
+            return MLangWord.update(item.id, note: note)
         }
     }
 
     func clearNote(index: Int) -> Single<()> {
         let item = arrWordsAll[index]
-        item.NOTE = SettingsViewModel.zeroNote
-        return WordsUnitViewModel.update(item.ID, note: item.NOTE)
+        item.note = SettingsViewModel.zeroNote
+        return WordsUnitViewModel.update(item.id, note: item.note)
     }
 
     func getWords(phraseid: Int) -> Single<()> {

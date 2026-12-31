@@ -75,7 +75,7 @@ class WordsReviewViewModel: WordsBaseViewModel {
             MUnitWord.getDataByTextbook(vmSettings.selectedTextbook).subscribe { [unowned self] arr in
                 var arr2 = [MUnitWord]()
                 for o in arr {
-                    let s = o.ACCURACY
+                    let s = o.accuracy
                     let percentage = s.last != "%" ? 0 : Double(s.replacingOccurrences(of: "%", with: ""))!
                     let t = 6 - Int(percentage / 20)
                     for _ in 0..<t {
@@ -86,14 +86,14 @@ class WordsReviewViewModel: WordsBaseViewModel {
                 let cnt = min(options.reviewCount, arr.count)
                 while count < cnt {
                     let o = arr2.randomElement()!
-                    if !arrWords.contains(where: { $0.ID == o.ID }) {
+                    if !arrWords.contains(where: { $0.id == o.id }) {
                         arrWords.append(o)
                     }
                 }
                 f()
             } ~ rx.disposeBag
         } else {
-            MUnitWord.getDataByTextbook(vmSettings.selectedTextbook, unitPartFrom: vmSettings.USUNITPARTFROM, unitPartTo: vmSettings.USUNITPARTTO).subscribe { [unowned self] in
+            MUnitWord.getDataByTextbook(vmSettings.selectedTextbook, unitPartFrom: vmSettings.usunitpartfrom, unitPartTo: vmSettings.usunitpartto).subscribe { [unowned self] in
                 arrWords = $0
                 let count = count
                 let from = count * (options.groupSelected - 1) / options.groupCount
@@ -123,7 +123,7 @@ class WordsReviewViewModel: WordsBaseViewModel {
             checkOnRepeat()
             if isTestMode && !hasCurrent {
                 index = 0
-                arrWords = arrWords.filter { !arrCorrectIDs.contains($0.ID) }
+                arrWords = arrWords.filter { !arrCorrectIDs.contains($0.id) }
             }
         } else {
             index -= 1
@@ -132,14 +132,14 @@ class WordsReviewViewModel: WordsBaseViewModel {
     }
 
     var currentItem: MUnitWord? { hasCurrent ? arrWords[index] : nil }
-    var currentWord: String { hasCurrent ? arrWords[index].WORD : "" }
+    var currentWord: String { hasCurrent ? arrWords[index].word : "" }
     func getTranslation() -> Single<String> {
         guard vmSettings.hasDictTranslation else { return Single.just("") }
         let mDictTranslation = vmSettings.selectedDictTranslation
         let url = mDictTranslation.urlString(word: currentWord, arrAutoCorrect: vmSettings.arrAutoCorrect)
         return RestApi.getHtml(url: url).map { html in
 //            print(html)
-            return CommonApi.extractText(from: html, transform: mDictTranslation.TRANSFORM, template: "") { text,_ in text }
+            return CommonApi.extractText(from: html, transform: mDictTranslation.transform, template: "") { text,_ in text }
         }
     }
 
@@ -168,12 +168,12 @@ class WordsReviewViewModel: WordsBaseViewModel {
             checkPrevTitle.accept("Prev")
             guard hasCurrent else {return}
             let o = currentItem!
-            let isCorrect = o.WORD == wordInputString.value
-            if isCorrect { arrCorrectIDs.append(o.ID) }
-            MWordFami.update(wordid: o.WORDID, isCorrect: isCorrect).map { [unowned self] in
-                o.CORRECT = $0.CORRECT
-                o.TOTAL = $0.TOTAL
-                accuracyString.accept(o.ACCURACY)
+            let isCorrect = o.word == wordInputString.value
+            if isCorrect { arrCorrectIDs.append(o.id) }
+            MWordFami.update(wordid: o.wordid, isCorrect: isCorrect).map { [unowned self] in
+                o.correct = $0.correct
+                o.total = $0.total
+                accuracyString.accept(o.accuracy)
             }.subscribe() ~ rx.disposeBag
         } else {
             move(toNext: toNext)
@@ -191,8 +191,8 @@ class WordsReviewViewModel: WordsBaseViewModel {
         checkNextEnabled.accept(hasCurrent)
         checkPrevEnabled.accept(hasCurrent)
         wordTargetString.accept(currentWord)
-        noteTargetString.accept(currentItem?.NOTE ?? "")
-        wordHintString.accept(String(currentItem?.WORD.count ?? 0))
+        noteTargetString.accept(currentItem?.note ?? "")
+        wordHintString.accept(String(currentItem?.word.count ?? 0))
         wordTargetHidden.accept(isTestMode)
         noteTargetHidden.accept(isTestMode)
         wordHintHidden.accept(!isTestMode || !hasCurrent)
@@ -202,7 +202,7 @@ class WordsReviewViewModel: WordsBaseViewModel {
         doTestAction?(self)
         if hasCurrent {
             indexString.accept("\(index + 1)/\(count)")
-            accuracyString.accept(currentItem!.ACCURACY)
+            accuracyString.accept(currentItem!.accuracy)
             getTranslation().subscribe { [unowned self] in
                 translationString.accept($0)
             } ~ rx.disposeBag

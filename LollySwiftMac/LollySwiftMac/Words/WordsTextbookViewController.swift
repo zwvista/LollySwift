@@ -79,14 +79,14 @@ class WordsTextbookViewController: WordsBaseViewController, NSMenuItemValidation
     }
 
     @IBAction func getNote(_ sender: AnyObject) {
-        let col = tvWords.tableColumns.firstIndex { $0.title == "NOTE" }!
+        let col = tvWords.tableColumns.firstIndex { $0.title == "note" }!
         vm.getNote(index: tvWords.selectedRow).subscribe { [unowned self] _ in
             tvWords.reloadData(forRowIndexes: [tvWords.selectedRow], columnIndexes: [col])
         } ~ rx.disposeBag
     }
 
     @IBAction func clearNote(_ sender: AnyObject) {
-        let col = tvWords.tableColumns.firstIndex { $0.title == "NOTE" }!
+        let col = tvWords.tableColumns.firstIndex { $0.title == "note" }!
         vm.clearNote(index: tvWords.selectedRow).subscribe { [unowned self] _ in
             tvWords.reloadData(forRowIndexes: [tvWords.selectedRow], columnIndexes: [col])
         } ~ rx.disposeBag
@@ -101,7 +101,7 @@ class WordsTextbookViewController: WordsBaseViewController, NSMenuItemValidation
     }
 
     override func updateStatusText() {
-        tfStatusText.stringValue = "\(tvWords.numberOfRows) Words in \(vmSettings.LANGINFO)"
+        tfStatusText.stringValue = "\(tvWords.numberOfRows) Words in \(vmSettings.langinfo)"
     }
 
     @IBAction func associatePhrases(_ sender: AnyObject) {

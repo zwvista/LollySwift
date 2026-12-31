@@ -17,8 +17,8 @@ class LangBlogPostsDetailViewController: UITableViewController, UITextFieldDeleg
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tfID.text = "\(item.ID)"
-        tfTitle.text = item.TITLE
+        tfID.text = "\(item.id)"
+        tfTitle.text = item.title
     }
 
     // https://stackoverflow.com/questions/21893649/how-to-make-a-uitextfield-selectable-but-not-editable

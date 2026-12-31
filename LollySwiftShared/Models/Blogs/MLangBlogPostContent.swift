@@ -12,13 +12,13 @@ import RxRelay
 
 @objcMembers
 class MLangBlogPostContent: NSObject, Codable {
-    dynamic var ID = 0
-    dynamic var TITLE = ""
-    dynamic var CONTENT: String? = ""
+    dynamic var id = 0
+    dynamic var title = ""
+    dynamic var content: String? = ""
 
     static func getDataById(_ id: Int) -> Single<MLangBlogPostContent?> {
-        // SQL: SELECT * FROM LANGBLOGPOSTS WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGBLOGPOSTS?filter=ID,eq,\(id)"
+        // SQL: SELECT * FROM langblogposts WHERE id=?
+        let url = "\(CommonApi.urlAPI)langblogposts?filter=id,eq,\(id)"
         let o: Single<[MLangBlogPostContent]> = RestApi.getRecords(url: url)
         return o.map { arr in
             arr.isEmpty ? nil : arr[0]
@@ -26,8 +26,8 @@ class MLangBlogPostContent: NSObject, Codable {
     }
 
     static func update(item: MLangBlogPostContent) -> Single<()> {
-        // SQL: UPDATE LANGBLOGPOSTS SET CONTENT=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)LANGBLOGPOSTS/\(item.ID)"
+        // SQL: UPDATE langblogposts SET content=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)langblogposts/\(item.id)"
         return RestApi.update(url: url, body: item.toParameters(isSP: false)).map { print($0) }
     }
 }

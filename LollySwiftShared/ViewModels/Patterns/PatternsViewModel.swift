@@ -19,8 +19,8 @@ class PatternsViewModel: NSObject {
     var arrPatterns_ = BehaviorRelay(value: [MPattern]())
     var arrPatterns: [MPattern] { get { arrPatterns_.value } set { arrPatterns_.accept(newValue) } }
     var selectedPatternItem: MPattern?
-    var selectedPattern: String { selectedPatternItem?.PATTERN ?? "" }
-    var selectedPatternID: Int { selectedPatternItem?.ID ?? 0 }
+    var selectedPattern: String { selectedPatternItem?.pattern ?? "" }
+    var selectedPatternID: Int { selectedPatternItem?.id ?? 0 }
     let textFilter_ = BehaviorRelay(value: "")
     var textFilter: String { get { textFilter_.value } set { textFilter_.accept(newValue) } }
     let scopeFilter_ = BehaviorRelay(value: SettingsViewModel.arrScopePatternFilters[0])
@@ -33,13 +33,13 @@ class PatternsViewModel: NSObject {
         Observable.combineLatest(arrPatternsAll_, textFilter_, scopeFilter_).subscribe { [unowned self] _ in
             arrPatterns = arrPatternsAll
             if !textFilter.isEmpty {
-                arrPatterns = arrPatterns.filter { (scopeFilter == "Pattern" ? $0.PATTERN : $0.TAGS).lowercased().contains(textFilter.lowercased()) }
+                arrPatterns = arrPatterns.filter { (scopeFilter == "Pattern" ? $0.pattern : $0.tags).lowercased().contains(textFilter.lowercased()) }
             }
         } ~ rx.disposeBag
     }
 
     func reload() -> Single<()> {
-        MPattern.getDataByLang(vmSettings.selectedLang.ID).map { [unowned self] in
+        MPattern.getDataByLang(vmSettings.selectedLang.id).map { [unowned self] in
             arrPatternsAll = $0
         }
     }

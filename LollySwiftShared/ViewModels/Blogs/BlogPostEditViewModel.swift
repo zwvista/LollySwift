@@ -17,7 +17,7 @@ class BlogPostEditViewModel: NSObject {
     let title: String
     init(item: MLangBlogPostContent?) {
         itemPost = item
-        title = item == nil ? vmSettings.BLOGUNITINFO : itemPost!.TITLE
+        title = item == nil ? vmSettings.blogunitinfo : itemPost!.title
     }
 
     private static func html1With(_ s: String) -> String {
@@ -161,8 +161,8 @@ class BlogPostEditViewModel: NSObject {
                 onLoaded($0)
             } ~ rx.disposeBag
         } else {
-            MLangBlogPostContent.getDataById(itemPost!.ID).subscribe {
-                onLoaded($0?.CONTENT ?? "")
+            MLangBlogPostContent.getDataById(itemPost!.id).subscribe {
+                onLoaded($0?.content ?? "")
             } ~ rx.disposeBag
         }
     }
@@ -171,7 +171,7 @@ class BlogPostEditViewModel: NSObject {
         if isUnitBlog {
             vmSettings.saveBlogContent(content: content).subscribe() ~ rx.disposeBag
         } else {
-            itemPost!.CONTENT = content
+            itemPost!.content = content
             MLangBlogPostContent.update(item: itemPost!).subscribe() ~ rx.disposeBag
         }
     }

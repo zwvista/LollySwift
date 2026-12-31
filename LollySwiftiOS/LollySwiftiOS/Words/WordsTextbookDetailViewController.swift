@@ -37,7 +37,7 @@ class WordsTextbookDetailViewController: UITableViewController {
             btnUnit.menu = UIMenu(title: "", options: .displayInline, children: vmSettings.arrUnits.map(\.label).enumerated().map { index, item in
                 UIAction(title: item, state: index == itemEdit.indexUNIT ? .on : .off) { [unowned self] _ in
                     itemEdit.indexUNIT = index
-                    itemEdit.UNITSTR = item
+                    itemEdit.unitstr = item
                     configMenuUnit()
                 }
             })
@@ -49,7 +49,7 @@ class WordsTextbookDetailViewController: UITableViewController {
             btnPart.menu = UIMenu(title: "", options: .displayInline, children: vmSettings.arrParts.map(\.label).enumerated().map { index, item in
                 UIAction(title: item, state: index == itemEdit.indexPART ? .on : .off) { [unowned self] _ in
                     itemEdit.indexPART = index
-                    itemEdit.PARTSTR = item
+                    itemEdit.partstr = item
                     configMenuPart()
                 }
             })
@@ -57,16 +57,16 @@ class WordsTextbookDetailViewController: UITableViewController {
         }
         configMenuPart()
 
-        tfID.text = itemEdit.ID
-        tfTextbookName.text = itemEdit.TEXTBOOKNAME
+        tfID.text = itemEdit.id
+        tfTextbookName.text = itemEdit.textbookname
         _ = itemEdit.UNITSTR_ <~> tfUnit.rx.textInput
         _ = itemEdit.PARTSTR_ <~> tfPart.rx.textInput
-        _ = itemEdit.SEQNUM <~> tfSeqNum.rx.textInput
-        tfWordID.text = itemEdit.WORDID
-        _ = itemEdit.WORD <~> tfWord.rx.textInput
-        _ = itemEdit.NOTE <~> tfNote.rx.textInput
-        tfFamiID.text = itemEdit.FAMIID
-        _ = itemEdit.ACCURACY ~> tfAccuracy.rx.text
+        _ = itemEdit.seqnum <~> tfSeqNum.rx.textInput
+        tfWordID.text = itemEdit.wordid
+        _ = itemEdit.word <~> tfWord.rx.textInput
+        _ = itemEdit.note <~> tfNote.rx.textInput
+        tfFamiID.text = itemEdit.famiid
+        _ = itemEdit.accuracy ~> tfAccuracy.rx.text
         _ = vmEdit.isOKEnabled ~> btnDone.rx.isEnabled
     }
 

@@ -12,48 +12,48 @@ import RxRelay
 
 @objcMembers
 class MUnitWord: NSObject, Codable, MWordProtocol {
-    dynamic var ID = 0
-    dynamic var LANGID = 0
-    dynamic var TEXTBOOKID = 0
-    dynamic var TEXTBOOKNAME = ""
-    dynamic var UNIT = 0
-    dynamic var PART = 0
-    dynamic var SEQNUM = 0
-    dynamic var WORDID = 0
-    dynamic var WORD = ""
-    dynamic var NOTE = ""
-    dynamic var FAMIID = 0
-    dynamic var CORRECT = 0
-    dynamic var TOTAL = 0
+    dynamic var id = 0
+    dynamic var langid = 0
+    dynamic var textbookid = 0
+    dynamic var textbookname = ""
+    dynamic var unit = 0
+    dynamic var part = 0
+    dynamic var seqnum = 0
+    dynamic var wordid = 0
+    dynamic var word = ""
+    dynamic var note = ""
+    dynamic var famiid = 0
+    dynamic var correct = 0
+    dynamic var total = 0
 
     enum CodingKeys : String, CodingKey {
-        case ID
-        case LANGID
-        case TEXTBOOKID
-        case TEXTBOOKNAME
-        case UNIT
-        case PART
-        case SEQNUM
-        case WORDID
-        case WORD
-        case NOTE
-        case FAMIID
-        case CORRECT
-        case TOTAL
+        case id
+        case langid
+        case textbookid
+        case textbookname
+        case unit
+        case part
+        case seqnum
+        case wordid
+        case word
+        case note
+        case famiid
+        case correct
+        case total
     }
 
     unowned var textbook: MTextbook!
-    var UNITSTR: String { textbook.UNITSTR(UNIT) }
-    var PARTSTR: String { textbook.PARTSTR(PART) }
-    var UNITPARTSEQNUM: String { "\(UNITSTR)\n\(PARTSTR)\n\(SEQNUM)" }
-    var WORDNOTE: String { WORD + (NOTE.isEmpty ? "" : "(\(NOTE))") }
-    var ACCURACY: String { CommonApi.getAccuracy(CORRECT: CORRECT, TOTAL: TOTAL) }
+    var unitstr: String { textbook.unitstr(unit) }
+    var partstr: String { textbook.partstr(part) }
+    var unitpartseqnum: String { "\(unitstr)\n\(partstr)\n\(seqnum)" }
+    var wordnote: String { word + (note.isEmpty ? "" : "(\(note))") }
+    var accuracy: String { CommonApi.getAccuracy(correct: correct, total: total) }
 
-    public override var description: String { "\(SEQNUM) \(WORD)" + (NOTE.isEmpty ? "" : "(\(NOTE))") }
+    public override var description: String { "\(seqnum) \(word)" + (note.isEmpty ? "" : "(\(note))") }
 
     static func getDataByTextbook(_ textbook: MTextbook, unitPartFrom: Int, unitPartTo: Int) -> Single<[MUnitWord]> {
-        // SQL: SELECT * FROM VUNITWORDS WHERE TEXTBOOKID=? AND UNITPART BETWEEN ? AND ? ORDER BY UNITPART,SEQNUM
-        let url = "\(CommonApi.urlAPI)VUNITWORDS?filter=TEXTBOOKID,eq,\(textbook.ID)&filter=UNITPART,bt,\(unitPartFrom),\(unitPartTo)&order=UNITPART&order=SEQNUM"
+        // SQL: SELECT * FROM vunitwords WHERE textbookid=? AND unitpart BETWEEN ? AND ? ORDER BY unitpart,seqnum
+        let url = "\(CommonApi.urlAPI)vunitwords?filter=textbookid,eq,\(textbook.id)&filter=unitpart,bt,\(unitPartFrom),\(unitPartTo)&order=unitpart&order=seqnum"
         let o: Single<[MUnitWord]> = RestApi.getRecords(url: url)
         return o.do(onSuccess: { arr in
             arr.forEach { $0.textbook = textbook }
@@ -61,11 +61,11 @@ class MUnitWord: NSObject, Codable, MWordProtocol {
     }
 
     static func getDataByTextbook(_ textbook: MTextbook) -> Single<[MUnitWord]> {
-        // SQL: SELECT * FROM VUNITWORDS WHERE TEXTBOOKID=? ORDER BY WORDID
-        let url = "\(CommonApi.urlAPI)VUNITWORDS?filter=TEXTBOOKID,eq,\(textbook.ID)&order=WORDID"
+        // SQL: SELECT * FROM vunitwords WHERE textbookid=? ORDER BY wordid
+        let url = "\(CommonApi.urlAPI)vunitwords?filter=textbookid,eq,\(textbook.id)&order=wordid"
         let o: Single<[MUnitWord]> = RestApi.getRecords(url: url)
         return o.map { arr in
-            Dictionary(grouping: arr, by: \.WORDID).values.compactMap { $0[0] }
+            Dictionary(grouping: arr, by: \.wordid).values.compactMap { $0[0] }
         }.do(onSuccess: { arr in
             arr.forEach { $0.textbook = textbook }
         })
@@ -74,114 +74,114 @@ class MUnitWord: NSObject, Codable, MWordProtocol {
     private static func setTextbook(_ o: Single<[MUnitWord]>, arrTextbooks: [MTextbook]) -> Single<[MUnitWord]> {
         return o.do(onSuccess: { arr in
             arr.forEach { row in
-                row.textbook = arrTextbooks.first { $0.ID == row.TEXTBOOKID }!
+                row.textbook = arrTextbooks.first { $0.id == row.textbookid }!
             }
         })
     }
 
     static func getDataByLang(_ langid: Int, arrTextbooks: [MTextbook]) -> Single<[MUnitWord]> {
-        // SQL: SELECT * FROM VTEXTBOOKWORDS WHERE LANGID=?
-        let url = "\(CommonApi.urlAPI)VUNITWORDS?filter=LANGID,eq,\(langid)&order=TEXTBOOKID&order=UNIT&order=PART&order=SEQNUM"
+        // SQL: SELECT * FROM vtextbookwords WHERE langid=?
+        let url = "\(CommonApi.urlAPI)vunitwords?filter=langid,eq,\(langid)&order=textbookid&order=unit&order=part&order=seqnum"
         return setTextbook(RestApi.getRecords(url: url), arrTextbooks: arrTextbooks)
     }
 
     static func getDataById(_ id: Int, arrTextbooks: [MTextbook]) -> Single<MUnitWord?> {
-        // SQL: SELECT * FROM VUNITWORDS WHERE ID=?
-        let url = "\(CommonApi.urlAPI)VUNITWORDS?filter=ID,eq,\(id)"
+        // SQL: SELECT * FROM vunitwords WHERE id=?
+        let url = "\(CommonApi.urlAPI)vunitwords?filter=id,eq,\(id)"
         return setTextbook(RestApi.getRecords(url: url), arrTextbooks: arrTextbooks).map { $0.isEmpty ? nil : $0[0] }
     }
 
     static func getDataByLangWord(langid: Int, word: String, arrTextbooks: [MTextbook]) -> Single<[MUnitWord]> {
-        // SQL: SELECT * FROM VUNITWORDS WHERE LANGID=? AND WORD=?
-        let url = "\(CommonApi.urlAPI)VUNITWORDS?filter=LANGID,eq,\(langid)&filter=WORD,eq,\(word.urlEncoded())"
+        // SQL: SELECT * FROM vunitwords WHERE langid=? AND word=?
+        let url = "\(CommonApi.urlAPI)vunitwords?filter=langid,eq,\(langid)&filter=word,eq,\(word.urlEncoded())"
         // Api is case insensitive
-        return setTextbook(RestApi.getRecords(url: url).map { $0.filter { $0.WORD == word } }, arrTextbooks: arrTextbooks)
+        return setTextbook(RestApi.getRecords(url: url).map { $0.filter { $0.word == word } }, arrTextbooks: arrTextbooks)
     }
 
     static func update(_ id: Int, seqnum: Int) -> Single<()> {
-        // SQL: UPDATE UNITWORDS SET SEQNUM=? WHERE ID=?
-        let url = "\(CommonApi.urlAPI)UNITWORDS/\(id)"
-        let body = ["SEQNUM": seqnum]
+        // SQL: UPDATE unitwords SET seqnum=? WHERE id=?
+        let url = "\(CommonApi.urlAPI)unitwords/\(id)"
+        let body = ["seqnum": seqnum]
         return RestApi.update(url: url, body: body).map { print($0) }
     }
 
     static func update(item: MUnitWord) -> Single<String> {
-        // SQL: CALL UNITWORDS_UPDATE
-        let url = "\(CommonApi.urlSP)UNITWORDS_UPDATE"
+        // SQL: CALL unitwords_update
+        let url = "\(CommonApi.urlSP)unitwords_update"
         let parameters = item.toParameters(isSP: true)
         return RestApi.callSP(url: url, parameters: parameters).map { print($0); return $0.result }
     }
 
     static func create(item: MUnitWord) -> Single<Int> {
-        // SQL: CALL UNITWORDS_CREATE
-        let url = "\(CommonApi.urlSP)UNITWORDS_CREATE"
+        // SQL: CALL unitwords_create
+        let url = "\(CommonApi.urlSP)unitwords_create"
         let parameters = item.toParameters(isSP: true)
-        return RestApi.callSP(url: url, parameters: parameters).map { print($0); return Int($0.NEW_ID!)! }
+        return RestApi.callSP(url: url, parameters: parameters).map { print($0); return Int($0.new_id!)! }
     }
 
     static func delete(item: MUnitWord) -> Single<()> {
-        // SQL: CALL UNITWORDS_DELETE
-        let url = "\(CommonApi.urlSP)UNITWORDS_DELETE"
+        // SQL: CALL unitwords_delete
+        let url = "\(CommonApi.urlSP)unitwords_delete"
         let parameters = item.toParameters(isSP: true)
         return RestApi.callSP(url: url, parameters: parameters).map { print($0) }
     }
 }
 
 class MUnitWordEdit {
-    let ID: String
-    let TEXTBOOKNAME: String
+    let id: String
+    let textbookname: String
     let UNITSTR_: BehaviorRelay<String>
-    var UNITSTR: String { get { UNITSTR_.value } set { UNITSTR_.accept(newValue) } }
+    var unitstr: String { get { UNITSTR_.value } set { UNITSTR_.accept(newValue) } }
     let indexUNIT_: BehaviorRelay<Int>
     var indexUNIT: Int { get { indexUNIT_.value } set { indexUNIT_.accept(newValue) } }
     let PARTSTR_: BehaviorRelay<String>
-    var PARTSTR: String { get { PARTSTR_.value } set { PARTSTR_.accept(newValue) } }
+    var partstr: String { get { PARTSTR_.value } set { PARTSTR_.accept(newValue) } }
     let indexPART_: BehaviorRelay<Int>
     var indexPART: Int { get { indexPART_.value } set { indexPART_.accept(newValue) } }
-    let SEQNUM: BehaviorRelay<String>
-    let WORDID: String
-    let WORD: BehaviorRelay<String>
-    let NOTE: BehaviorRelay<String>
-    let FAMIID: String
-    var CORRECT: Int
-    var TOTAL: Int
-    let ACCURACY: BehaviorRelay<String>
-    let WORDS = BehaviorRelay(value: "")
+    let seqnum: BehaviorRelay<String>
+    let wordid: String
+    let word: BehaviorRelay<String>
+    let note: BehaviorRelay<String>
+    let famiid: String
+    var correct: Int
+    var total: Int
+    let accuracy: BehaviorRelay<String>
+    let words = BehaviorRelay(value: "")
 
     init(x: MUnitWord) {
-        ID = "\(x.ID)"
-        TEXTBOOKNAME = x.TEXTBOOKNAME
-        UNITSTR_ = BehaviorRelay(value: x.UNITSTR)
-        indexUNIT_ = BehaviorRelay(value: x.textbook.arrUnits.firstIndex { $0.value == x.UNIT } ?? -1)
-        PARTSTR_ = BehaviorRelay(value: x.PARTSTR)
-        indexPART_ = BehaviorRelay(value: x.textbook.arrParts.firstIndex { $0.value == x.PART } ?? -1)
-        SEQNUM = BehaviorRelay(value: String(x.SEQNUM))
-        WORDID = "\(x.WORDID)"
-        WORD = BehaviorRelay(value: x.WORD)
-        NOTE = BehaviorRelay(value: x.NOTE)
-        FAMIID = "\(x.FAMIID)"
-        CORRECT = x.CORRECT
-        TOTAL = x.TOTAL
-        ACCURACY = BehaviorRelay(value: x.ACCURACY)
+        id = "\(x.id)"
+        textbookname = x.textbookname
+        UNITSTR_ = BehaviorRelay(value: x.unitstr)
+        indexUNIT_ = BehaviorRelay(value: x.textbook.arrUnits.firstIndex { $0.value == x.unit } ?? -1)
+        PARTSTR_ = BehaviorRelay(value: x.partstr)
+        indexPART_ = BehaviorRelay(value: x.textbook.arrParts.firstIndex { $0.value == x.part } ?? -1)
+        seqnum = BehaviorRelay(value: String(x.seqnum))
+        wordid = "\(x.wordid)"
+        word = BehaviorRelay(value: x.word)
+        note = BehaviorRelay(value: x.note)
+        famiid = "\(x.famiid)"
+        correct = x.correct
+        total = x.total
+        accuracy = BehaviorRelay(value: x.accuracy)
     }
 
     func clearAccuracy() {
-        CORRECT = 0
-        TOTAL = 0
-        ACCURACY.accept(CommonApi.getAccuracy(CORRECT: CORRECT, TOTAL: TOTAL))
+        correct = 0
+        total = 0
+        accuracy.accept(CommonApi.getAccuracy(correct: correct, total: total))
     }
 
     func save(to x: MUnitWord) {
         if indexUNIT != -1 {
-            x.UNIT = x.textbook.arrUnits[indexUNIT].value
+            x.unit = x.textbook.arrUnits[indexUNIT].value
         }
         if indexPART != -1 {
-            x.PART = x.textbook.arrUnits[indexPART].value
+            x.part = x.textbook.arrUnits[indexPART].value
         }
-        x.SEQNUM = Int(SEQNUM.value)!
-        x.WORD = WORD.value
-        x.NOTE = NOTE.value
-        x.CORRECT = CORRECT
-        x.TOTAL = TOTAL
+        x.seqnum = Int(seqnum.value)!
+        x.word = word.value
+        x.note = note.value
+        x.correct = correct
+        x.total = total
     }
 }

@@ -18,7 +18,7 @@ class LoginViewModel: NSObject {
     func login(username: String, password: String) -> Single<String> {
         MUser.getData(username: username, password: password)
             .map {
-                $0.isEmpty ? "" : $0[0].USERID
+                $0.isEmpty ? "" : $0[0].userid
             }
     }
 }
